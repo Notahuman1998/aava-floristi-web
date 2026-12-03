@@ -1,605 +1,727 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aava Floristi & Spa | Kukkakauppa, Kynnet & Hyvinvointi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: '#1B3B2B',
-                        sage: '#DCE6D5',
-                        sageDark: '#5A7D65',
-                        cream: '#FAF7F2',
-                        blossom: '#F9DCE3',
-                        neonPink: '#E04F80',
-                        gold: '#C9A24D',
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aava Floristi & Spa in Finland: fresh seasonal bouquets, lush houseplants, gel nails, spa pedicures, massage, and warm coffee under one roof since 2016.">
+  <title>Aava Floristi &amp; Spa | Flowers, Plants, Nails &amp; Wellness in Finland</title>
+
+  <link rel="preload" as="image" href="./assets/images/hero-atelier.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlTheme = params.get('theme');
+        var saved = urlTheme || localStorage.getItem('aava-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
         }
-    </script>
-    <style>
-        .arch-frame {
-            border-radius: 160px 160px 24px 24px;
-        }
-        .neon-badge {
-            box-shadow: 0 0 15px rgba(224, 79, 128, 0.35);
-        }
-        .leaf-pattern {
-            background-image: radial-gradient(#5A7D65 0.75px, transparent 0.75px);
-            background-size: 24px 24px;
-        }
-    </style>
+      } catch (_) {}
+    })();
+  </script>
 </head>
-<body class="bg-cream text-forest font-sans antialiased selection:bg-blossom selection:text-forest">
+<body>
+  <a href="#main-content" class="skip-link" data-en="Skip to main content" data-fi="Siirry sisältöön">Skip to main content</a>
 
-    <!-- Language & Wireframe Helper Bar -->
-    <div class="bg-forest text-cream text-xs py-2.5 px-4 border-b border-white/10">
-        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-2">
-                <span class="bg-neonPink text-white px-2 py-0.5 rounded-full font-semibold tracking-wide text-[10px] uppercase">2-in-1 Prototype</span>
-                <span class="text-sage hidden sm:inline">Florist + Nails & Spa Concept (Toggle language EN / FI!)</span>
-            </div>
-            <div class="flex items-center gap-4 ml-auto">
-                <button onclick="toggleLang('en')" id="btn-en" class="font-bold underline text-blossom">EN (English)</button>
-                <span class="opacity-40">|</span>
-                <button onclick="toggleLang('fi')" id="btn-fi" class="opacity-75 hover:opacity-100 transition">FI (Suomi)</button>
-            </div>
+  <!-- Official Phosphor Icons (@phosphor-icons/core regular) SVG Symbol Sprite -->
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+    <symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+    <symbol id="ph-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="ph-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+    <symbol id="ph-coffee" viewBox="0 0 256 256"><path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z"/></symbol>
+    <symbol id="ph-flower-tulip" viewBox="0 0 256 256"><path d="M208,48a87.48,87.48,0,0,0-35.36,7.43c-15.1-25.37-39.92-38-41.06-38.59a8,8,0,0,0-7.16,0c-1.14.58-26,13.22-41.06,38.59A87.48,87.48,0,0,0,48,48a8,8,0,0,0-8,8V96a88.11,88.11,0,0,0,80,87.63v35.43L83.58,200.84a8,8,0,1,0-7.16,14.32l48,24a8,8,0,0,0,7.16,0l48-24a8,8,0,0,0-7.16-14.32L136,219.06V183.63A88.11,88.11,0,0,0,216,96V56A8,8,0,0,0,208,48ZM120,167.56A72.1,72.1,0,0,1,56,96V64.44A72.1,72.1,0,0,1,120,136Zm8-68.2A88.4,88.4,0,0,0,97.36,63.19c9.57-15.79,24-25.9,30.64-30,6.65,4.08,21.08,14.19,30.64,30A88.46,88.46,0,0,0,128,99.36ZM200,96a72.1,72.1,0,0,1-64,71.56V136a72.1,72.1,0,0,1,64-71.56Z"/></symbol>
+    <symbol id="ph-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol>
+    <symbol id="ph-leaf" viewBox="0 0 256 256"><path d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49c.57,15.92,5.21,32,13.79,47.85l-19.51,19.5a8,8,0,0,0,11.32,11.32l19.5-19.51C81,210.73,97.09,215.37,113,215.94q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.93,116.21,223.45,40.07ZM153.75,189.5c-22.75,13.78-49.68,14-76.71.77l88.63-88.62a8,8,0,0,0-11.32-11.32L65.73,179c-13.19-27-13-54,.77-76.71,22.09-36.47,74.6-56.44,141.31-54.06C210.2,114.89,190.22,167.41,153.75,189.5Z"/></symbol>
+    <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+    <symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+    <symbol id="ph-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+    <symbol id="ph-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol>
+    <symbol id="ph-star" viewBox="0 0 256 256"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol>
+    <symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="ph-whatsapp-logo" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+    <symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  </svg>
+
+  <!-- Single-Line Architectural Header (72px) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-mark" aria-label="Aava Floristi & Spa home">
+        <span class="brand-name">Aava</span>
+        <span class="brand-sub">Floristi &amp; Spa</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Kasvit">Flowers &amp; Plants</a>
+        <a href="#spa" data-en="Nails, Spa & Kahvi" data-fi="Kynnet, Spa & Kahvi">Nails, Spa &amp; Kahvi</a>
+        <a href="#about" data-en="Our Story" data-fi="Tarinamme">Our Story</a>
+        <a href="#visit" data-en="Opening Hours" data-fi="Aukioloajat">Opening Hours</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-en" class="lang-btn" aria-pressed="true">EN</button>
+          <button type="button" id="btn-fi" class="lang-btn" aria-pressed="false">FI</button>
         </div>
+
+        <button type="button" id="theme-toggle" class="btn-ghost-icon" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#ph-moon"/></svg>
+          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#ph-sun"/></svg>
+        </button>
+
+        <a href="#visit" class="btn btn-primary btn-sm header-cta">
+          <span data-en="Book & Order" data-fi="Varaa & Tilaa">Book &amp; Order</span>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" class="btn-ghost-icon mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg class="icon" aria-hidden="true"><use href="#ph-list"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Navigation -->
-    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-forest/10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-full bg-forest text-blossom flex items-center justify-center font-serif text-2xl font-bold group-hover:bg-neonPink group-hover:text-white transition">
-                    A
-                </div>
-                <div>
-                    <span class="font-serif text-2xl font-bold tracking-tight block leading-none">Aava <span class="text-neonPink italic">floristi</span></span>
-                    <span class="text-[11px] uppercase tracking-widest text-gold font-bold">&amp; Nails • Spa • Est. 2016</span>
-                </div>
+  <!-- Accessible Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile menu">
+    <nav class="mobile-nav-list" aria-label="Mobile navigation">
+      <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Kasvit">Flowers &amp; Plants</a>
+      <a href="#spa" data-en="Nails, Spa & Kahvi" data-fi="Kynnet, Spa & Kahvi">Nails, Spa &amp; Kahvi</a>
+      <a href="#about" data-en="Our Story" data-fi="Tarinamme">Our Story</a>
+      <a href="#visit" data-en="Opening Hours" data-fi="Aukioloajat">Opening Hours</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a href="#visit" class="btn btn-primary" style="width: 100%;">
+        <span data-en="Book & Order" data-fi="Varaa & Tilaa">Book &amp; Order</span>
+      </a>
+      <a href="tel:+358401234567" class="contact-link">
+        <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
+        <span class="tabular-nums">+358 40 123 4567</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- SECTION 1: Asymmetric Split Editorial Hero (3 text elements max, fits desktop viewport) -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title hero-enter" style="--delay: 0ms;">
+            <span data-en="Fresh blooms and" data-fi="Tuoreet kukat ja">Fresh blooms and</span>
+            <span class="hero-title-accent" data-en="quiet nail spa care." data-fi="kynsi- ja spa-studio.">quiet nail spa care.</span>
+          </h1>
+
+          <p class="hero-subtext hero-enter" style="--delay: 90ms;" data-en="Hand-tied Nordic bouquets, lush houseplants, gel nails, pedicures, massage, and warm coffee under one roof since 2016." data-fi="Sidotut kimput, viherkasvit, geelikynnet, jalkahoidot, hieronta ja kuppi kahvia saman katon alla vuodesta 2016.">
+            Hand-tied Nordic bouquets, lush houseplants, gel nails, pedicures, massage, and warm coffee under one roof since 2016.
+          </p>
+
+          <div class="hero-actions hero-enter" style="--delay: 180ms;">
+            <a href="#visit" class="btn btn-primary">
+              <span data-en="Book & Order" data-fi="Varaa & Tilaa">Book &amp; Order</span>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
             </a>
-
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-                <a href="#flowers" class="hover:text-neonPink transition" data-en="🌷 Flowers & Plants" data-fi="🌷 Kukat & Kasvit">🌷 Flowers & Plants</a>
-                <a href="#spa" class="hover:text-neonPink transition" data-en="💅 Nails, Spa & Kahvi" data-fi="💅 Kynnet, Spa & Kahvi">💅 Nails, Spa & Kahvi</a>
-                <a href="#about" class="hover:text-neonPink transition" data-en="Our Story" data-fi="Tarinamme">Our Story</a>
-                <a href="#visit" class="hover:text-neonPink transition" data-en="Opening Hours" data-fi="Aukioloajat">Opening Hours</a>
-            </nav>
-
-            <a href="#visit" class="bg-forest hover:bg-neonPink text-white text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-sm flex items-center gap-2">
-                <span>📍</span>
-                <span data-en="Visit / Book" data-fi="Ota Yhteyttä">Visit / Book</span>
+            <a href="#flowers" class="btn btn-secondary">
+              <span data-en="Explore Flowers" data-fi="Tutustu kukkiin">Explore Flowers</span>
             </a>
+          </div>
         </div>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden py-12 md:py-20 px-4 sm:px-6">
-        <!-- Decorative soft pink & green blobs -->
-        <div class="absolute -top-20 -left-20 w-96 h-96 bg-sage rounded-full blur-3xl opacity-60 pointer-events-none"></div>
-        <div class="absolute top-32 right-0 w-96 h-96 bg-blossom rounded-full blur-3xl opacity-60 pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center relative z-10">
-            <!-- Left Column: Copy -->
-            <div class="md:col-span-7 space-y-6">
-                <!-- Dual-Service Pill Badge -->
-                <div class="inline-flex flex-wrap items-center gap-2 bg-white border border-neonPink/30 px-4 py-1.5 rounded-full shadow-sm">
-                    <span class="w-2.5 h-2.5 rounded-full bg-neonPink animate-pulse"></span>
-                    <span class="text-xs font-semibold text-forest tracking-wide" data-en="10+ Years in Finland • Flower Boutique + Nail & Spa Studio" data-fi="Jo yli 10 vuotta • Kukkakauppa + Kynsi- & Spa-studio">10+ Years in Finland • Flower Boutique + Nail & Spa Studio</span>
-                </div>
-
-                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.08] text-forest">
-                    <span data-en="Fresh Blooms, Lush Greens &amp;" data-fi="Tuoreet kukat, viherkasvit &amp;">Fresh Blooms, Lush Greens &amp;</span>
-                    <span class="text-neonPink italic block mt-1" data-en="Beautiful Nails &amp; Spa." data-fi="Kauniit kynnet &amp; Spa.">Beautiful Nails &amp; Spa.</span>
-                </h1>
-
-                <p class="text-lg text-forest/80 max-w-xl leading-relaxed" data-en="Welcome to Aava Floristi & Spa! Pick up vibrant tulips, classic roses, and healthy Ficus plants—or step into our cozy beauty corner for professional gel nails, pedicures, relaxing massage, and a warm cup of coffee." data-fi="Tervetuloa Aava Floristi & Spahan! Meiltä löydät upeat tulppaanit, ruusut ja viherkasvit – sekä saman katon alta kauniit geelikynnet, jalkahoidot, rentouttavat hieronnat ja kupposen kahvia.">
-                    Welcome to Aava Floristi & Spa! Pick up vibrant tulips, classic roses, and healthy Ficus plants—or step into our cozy beauty corner for professional gel nails, pedicures, relaxing massage, and a warm cup of coffee.
-                </p>
-
-                <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="#flowers" class="bg-forest hover:bg-neonPink text-white font-semibold px-7 py-4 rounded-full transition shadow-md flex items-center gap-2">
-                        <span data-en="Explore Flowers & Plants" data-fi="Kukat & Viherkasvit">Explore Flowers & Plants</span>
-                        <span>🌷</span>
-                    </a>
-                    <a href="#spa" class="bg-neonPink hover:bg-forest text-white font-semibold px-7 py-4 rounded-full transition shadow-md neon-badge flex items-center gap-2">
-                        <span>💅</span>
-                        <span data-en="Nails & Spa Menu" data-fi="Kynnet & Spa Hinnasto">Nails & Spa Menu</span>
-                    </a>
-                </div>
-
-                <!-- Quick Trust Badges -->
-                <div class="pt-6 grid grid-cols-3 gap-4 border-t border-forest/10 max-w-lg">
-                    <div>
-                        <p class="font-serif text-2xl font-bold text-forest">10+ yrs</p>
-                        <p class="text-xs text-forest/70" data-en="Trusted Local Shop" data-fi="Paikallista osaamista">Trusted Local Shop</p>
-                    </div>
-                    <div>
-                        <p class="font-serif text-2xl font-bold text-neonPink">2-in-1</p>
-                        <p class="text-xs text-forest/70" data-en="Flowers + Nails & Spa" data-fi="Kukat + Kynnet & Spa">Flowers + Nails & Spa</p>
-                    </div>
-                    <div>
-                        <p class="font-serif text-2xl font-bold text-forest">4.9 ★</p>
-                        <p class="text-xs text-forest/70" data-en="Happy Google Reviews" data-fi="Tyytyväiset asiakkaat">Happy Google Reviews</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Column: Visual Arch Showcase -->
-            <div class="md:col-span-5 relative">
-                <div class="arch-frame bg-sage p-3 shadow-xl border border-forest/10 relative">
-                    <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80" alt="Colorful Florist Bouquets" class="arch-frame w-full h-[460px] object-cover">
-                    
-                    <!-- Floating Playful Neon Tag (Inspired by their store sign) -->
-                    <div class="absolute -bottom-5 -left-4 bg-forest text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold/40 flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-full bg-neonPink/20 border border-neonPink flex items-center justify-center text-xl">
-                            💅
-                        </div>
-                        <div>
-                            <p class="font-serif italic text-blossom text-lg leading-none">Floristi • Nails • Spa</p>
-                            <p class="text-[11px] text-sage mt-1" data-en="Walk-ins & Bookings Welcome!" data-fi="Tervetuloa ostoksille ja hoitoihin!">Walk-ins & Bookings Welcome!</p>
-                        </div>
-                    </div>
-
-                    <!-- Floating Plant Badge -->
-                    <div class="absolute top-10 -right-4 bg-white/95 backdrop-blur px-4 py-2.5 rounded-full shadow-lg border border-forest/10 flex items-center gap-2">
-                        <span>🪴</span>
-                        <span class="text-xs font-bold text-forest" data-en="Fresh Tulips, Roses & Ficus" data-fi="Tulppaanit, Ruusut & Viherkasvit">Fresh Tulips, Roses & Ficus</span>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-media hero-enter" style="--delay: 140ms;">
+          <img
+            src="./assets/images/hero-atelier.jpg"
+            alt="Sculptural ceramic vessel filled with berry-rose garden roses, crisp white tulips, and eucalyptus on a pale stone workbench"
+            width="896"
+            height="1200"
+            decoding="async"
+            fetchpriority="high"
+          >
         </div>
+      </div>
     </section>
 
-    <!-- Category Filter & Showcase Section -->
-    <section id="flowers" class="py-16 px-4 sm:px-6 bg-white border-y border-forest/10">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-neonPink" data-en="Part 1 • Flower & Plant Market" data-fi="Osa 1 • Kukkakauppa & Viherkasvit">Part 1 • Flower & Plant Market</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-bold mt-1" data-en="What's Blooming in Our Shop" data-fi="Mitä myymälässämme kukkii">What's Blooming in Our Shop</h2>
-                </div>
-                <!-- Interactive Filter Tabs -->
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="filterItems('all')" class="filter-btn active-tab bg-forest text-white text-xs font-semibold px-4 py-2.5 rounded-full transition" data-target="all" data-en="All Favorites" data-fi="Kaikki Suosikit">All Favorites</button>
-                    <button onclick="filterItems('bouquets')" class="filter-btn bg-cream hover:bg-blossom text-forest text-xs font-semibold px-4 py-2.5 rounded-full transition" data-target="bouquets" data-en="Roses & Tulips" data-fi="Ruusut & Tulppaanit">Roses & Tulips</button>
-                    <button onclick="filterItems('plants')" class="filter-btn bg-cream hover:bg-sage text-forest text-xs font-semibold px-4 py-2.5 rounded-full transition" data-target="plants" data-en="Ficus & Houseplants" data-fi="Ficus & Viherkasvit">Ficus & Houseplants</button>
-                    <button onclick="filterItems('gifts')" class="filter-btn bg-cream hover:bg-blossom text-forest text-xs font-semibold px-4 py-2.5 rounded-full transition" data-target="gifts" data-en="Gifts & Teddy Bears" data-fi="Lahjat & Nallet">Gifts & Teddy Bears</button>
-                </div>
-            </div>
-
-            <!-- Product Grid (Informational, Not E-commerce) -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="flower-grid">
-                
-                <!-- Card 1: Roses & Mixed Bouquets -->
-                <div class="flower-card group bg-cream rounded-3xl overflow-hidden border border-forest/10 hover:shadow-xl transition duration-300 flex flex-col" data-category="bouquets">
-                    <div class="relative h-64 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Red and Pink Roses" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-neonPink text-white text-xs font-bold px-3 py-1 rounded-full" data-en="Bestseller" data-fi="Suosikki">Bestseller</span>
-                        <span class="absolute bottom-3 right-3 bg-white/95 text-forest text-xs font-bold px-3 py-1 rounded-full shadow" data-en="From €25 – €45" data-fi="Alk. 25 € – 45 €">From €25 – €45</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold" data-en="Romantic Roses & Hand-Tied Bouquets" data-fi="Romanttiset Ruusut & Sidotut Kimput">Romantic Roses & Hand-Tied Bouquets</h3>
-                            <p class="text-sm text-forest/75 mt-2" data-en="Velvety red and pastel pink roses paired with baby's breath, carnations, and seasonal greenery. Ready to grab or custom-made while you wait!" data-fi="Samettisen punaisia ja vaaleanpunaisia ruusuja, neilikoita sekä tuoretta vihreää. Valmiina tiskiltä tai toiveidesi mukaan sidottuna!">Velvety red and pastel pink roses paired with baby's breath, carnations, and seasonal greenery. Ready to grab or custom-made while you wait!</p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-forest/10 flex items-center justify-between text-xs font-semibold text-sageDark">
-                            <span data-en="✓ Freshly wrapped in store" data-fi="✓ Kauniisti paketoituna">✓ Freshly wrapped in store</span>
-                            <span class="text-neonPink">🌹</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Vibrant Tulips -->
-                <div class="flower-card group bg-cream rounded-3xl overflow-hidden border border-forest/10 hover:shadow-xl transition duration-300 flex flex-col" data-category="bouquets">
-                    <div class="relative h-64 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" alt="Spring Tulips" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-forest text-blossom text-xs font-bold px-3 py-1 rounded-full" data-en="Finnish Favorite" data-fi="Kevään Värit">Finnish Favorite</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold" data-en="Crisp Seasonal Tulips & Lisianthus" data-fi="Raikkaat Tulppaanit & Eustomat">Crisp Seasonal Tulips & Lisianthus</h3>
-                            <p class="text-sm text-forest/75 mt-2" data-en="Brighten up your home table with colorful tulips, purple lisianthus, and cheerful chrysanthemums in every shade of spring." data-fi="Tuo kevään värejä maljakkoon! Värikkäät tulppaanit, violetit eustomat ja upeat krysanteemit piristävät jokaista kotia.">Brighten up your home table with colorful tulips, purple lisianthus, and cheerful chrysanthemums in every shade of spring.</p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-forest/10 flex items-center justify-between text-xs font-semibold text-sageDark">
-                            <span data-en="✓ Single stems or full bundles" data-fi="✓ Yksittäin tai isoina kimppuina">✓ Single stems or full bundles</span>
-                            <span class="text-neonPink">🌷</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Ficus & Lush Green Plants -->
-                <div class="flower-card group bg-cream rounded-3xl overflow-hidden border border-forest/10 hover:shadow-xl transition duration-300 flex flex-col" data-category="plants">
-                    <div class="relative h-64 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=700&q=80" alt="Ficus and Monstera Plants" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-sageDark text-white text-xs font-bold px-3 py-1 rounded-full" data-en="Easy Care Greens" data-fi="Viherkasvit">Easy Care Greens</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold" data-en="Ficus, Monstera & Potted Orchids" data-fi="Ficus, Peikonlehti & Orkideat">Ficus, Monstera & Potted Orchids</h3>
-                            <p class="text-sm text-forest/75 mt-2" data-en="Looking for long-lasting greenery? We stock healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids." data-fi="Etsitkö pitkäikäistä vihreyttä? Valikoimastamme löydät elinvoimaiset Ficus-kasvit, peikonlehdet, flamingokukat sekä upeat orkideat.">Looking for long-lasting greenery? We stock healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids.</p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-forest/10 flex items-center justify-between text-xs font-semibold text-sageDark">
-                            <span data-en="✓ Free care tips included!" data-fi="✓ Hoito-ohjeet kaupan päälle!">✓ Free care tips included!</span>
-                            <span>🪴</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: Playful Gifts & Teddy Bouquets (From Store Photo!) -->
-                <div class="flower-card group bg-cream rounded-3xl overflow-hidden border border-forest/10 hover:shadow-xl transition duration-300 flex flex-col" data-category="gifts">
-                    <div class="relative h-64 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80" alt="Gift Cards and Teddy Bears" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 bg-blossom text-forest text-xs font-bold px-3 py-1 rounded-full" data-en="Playful Extras" data-fi="Ihanat Lahjat">Playful Extras</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold" data-en="Teddy Bear Picks, Cards & Vases" data-fi="Söpöt Nallet, Kortit & Maljakot">Teddy Bear Picks, Cards & Vases</h3>
-                            <p class="text-sm text-forest/75 mt-2" data-en="Add a playful touch to your bouquet with our adorable heart-holding teddy bears, greeting cards, decorative ribbons, and ceramic pots." data-fi="Viimeistele kukkakimppu suloisella sydän-nallella, onnittelukortilla tai kauniilla suojaruukulla. Täydellinen yllätys läheiselle!">Add a playful touch to your bouquet with our adorable heart-holding teddy bears, greeting cards, decorative ribbons, and ceramic pots.</p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-forest/10 flex items-center justify-between text-xs font-semibold text-sageDark">
-                            <span data-en="✓ Combine with a Nail/Spa Gift Card!" data-fi="✓ Yhdistä vaikka Kynsi/Spa-lahjakorttiin!">✓ Combine with a Nail/Spa Gift Card!</span>
-                            <span>🧸</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 5: Event & Celebration Flowers -->
-                <div class="flower-card group bg-cream rounded-3xl overflow-hidden border border-forest/10 hover:shadow-xl transition duration-300 flex flex-col" data-category="bouquets">
-                    <div class="relative h-64 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" alt="Celebration Flowers" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold" data-en="Celebrations, Graduations & Weddings" data-fi="Juhlakukat, Valmistujaiset & Häät">Celebrations, Graduations & Weddings</h3>
-                            <p class="text-sm text-forest/75 mt-2" data-en="From Mother's Day (Äitienpäivä) and graduations to heartfelt sympathy arrangements, our 10+ years of floristry ensure every petal is right." data-fi="Olipa kyseessä äitienpäivä, valmistujaisruusut, hääkimppu tai surusidonta, yli 10 vuoden kokemuksemme takaa kauniin lopputuloksen.">From Mother's Day (Äitienpäivä) and graduations to heartfelt sympathy arrangements, our 10+ years of floristry ensure every petal is right.</p>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-forest/10 flex items-center justify-between text-xs font-semibold text-sageDark">
-                            <span data-en="✓ Pre-order by phone or in store" data-fi="✓ Ennakkotilaukset helposti">✓ Pre-order by phone or in store</span>
-                            <span>✨</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 6: Custom Request Card -->
-                <div class="flower-card bg-forest text-cream rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden" data-category="plants gifts bouquets">
-                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-neonPink/20 rounded-full blur-2xl"></div>
-                    <div>
-                        <span class="bg-blossom text-forest text-xs font-bold px-3 py-1 rounded-full" data-en="Custom Orders" data-fi="Toivekimput">Custom Orders</span>
-                        <h3 class="font-serif text-3xl font-bold mt-4 text-white" data-en="Tell Us Your Budget & Color Vibe!" data-fi="Kerro budjettisi ja lempivärisi!">Tell Us Your Budget & Color Vibe!</h3>
-                        <p class="text-sm text-sage mt-3 leading-relaxed" data-en="Not sure which flowers to pick? Just tell us the occasion and your budget at the counter—we will hand-craft a stunning custom bouquet right in front of you." data-fi="Etkö ole varma mitä valita? Kerro meille tilaisuus ja toivomasi hintaluokka – sidomme sinulle upean kimpun odottaessasi!">Not sure which flowers to pick? Just tell us the occasion and your budget at the counter—we will hand-craft a stunning custom bouquet right in front of you.</p>
-                    </div>
-                    <a href="#visit" class="mt-6 bg-neonPink hover:bg-white hover:text-forest text-white text-center font-semibold py-3.5 rounded-full transition shadow-lg">
-                        <span data-en="Come Visit Our Counter →" data-fi="Poikkea Myymäläämme →">Come Visit Our Counter →</span>
-                    </a>
-                </div>
-
-            </div>
+    <!-- SECTION 2: Quiet Credibility Band (Placed under Hero, not inside it) -->
+    <section class="credibility-band" aria-label="Studio highlights">
+      <div class="container credibility-grid">
+        <div class="credibility-item hero-enter" style="--delay: 220ms;">
+          <span class="credibility-value tabular-nums" data-en="10+ years" data-fi="Yli 10 vuotta">10+ years</span>
+          <span class="credibility-label" data-en="Local floristry since 2016" data-fi="Paikallista osaamista vuodesta 2016">Local floristry since 2016</span>
         </div>
+        <div class="credibility-item hero-enter" style="--delay: 260ms;">
+          <span class="credibility-value" data-en="2-in-1 Studio" data-fi="2-in-1 Studio">2-in-1 Studio</span>
+          <span class="credibility-label" data-en="Flowers, plants, nails & spa" data-fi="Kukat, kasvit, kynnet & spa">Flowers, plants, nails &amp; spa</span>
+        </div>
+        <div class="credibility-item hero-enter" style="--delay: 300ms;">
+          <span class="credibility-value tabular-nums">4.9 / 5</span>
+          <span class="credibility-label" data-en="Local Google reviews" data-fi="Google-arvostelut">Local Google reviews</span>
+        </div>
+        <div class="credibility-item hero-enter" style="--delay: 340ms;">
+          <span class="credibility-value" data-en="Walk-ins welcome" data-fi="Walk-in & ajanvaraus">Walk-ins welcome</span>
+          <span class="credibility-label">MobilePay &amp; S-Pankki</span>
+        </div>
+      </div>
     </section>
 
-    <!-- The Nails, Spa & Kahvi Section (Upgraded 2-in-1 Beauty Zone!) -->
-    <section id="spa" class="py-16 md:py-24 px-4 sm:px-6 bg-forest text-cream relative overflow-hidden">
-        <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-            <!-- Left 7 Cols: Copy + Clean Price Menu -->
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold text-gold text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider">
-                    <span>💅</span>
-                    <span data-en="Part 2 • Aava Nails, Spa & Kahvi" data-fi="Osa 2 • Aava Kynnet, Spa & Kahvi">Part 2 • Aava Nails, Spa & Kahvi</span>
-                </div>
-                <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight" data-en="Beautiful Nails & Pure Relaxation Surrounded by Flowers." data-fi="Kauniit kynnet ja hemmottelua kukkien keskellä.">
-                    Beautiful Nails & Pure Relaxation Surrounded by Flowers.
-                </h2>
-                <p class="text-sage leading-relaxed" data-en="What makes Aava truly unique? Under the same roof as our fragrant flower boutique, we offer professional nail care, pedicures, and soothing spa massages—plus a warm cup of coffee (Kahvi) while you relax." data-fi="Mikä tekee Aavasta ainutlaatuisen? Tuoksuvan kukkakauppamme yhteydessä palvelee ammattitaitoinen kynsi- ja hoitolastudio. Hemmottele itseäsi geelikynsillä, jalkahoidolla tai hieronnalla tuoreen kahvikupposen äärellä.">
-                    What makes Aava truly unique? Under the same roof as our fragrant flower boutique, we offer professional nail care, pedicures, and soothing spa massages—plus a warm cup of coffee (Kahvi) while you relax.
-                </p>
-
-                <!-- Sample Nails & Spa Price Menu Box -->
-                <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 space-y-4">
-                    <div class="flex justify-between items-center border-b border-white/10 pb-3">
-                        <h3 class="font-serif text-2xl font-bold text-blossom" data-en="Nails & Spa Service Menu" data-fi="Kynnet & Spa Palveluhinnasto">Nails & Spa Service Menu</h3>
-                        <span class="text-[11px] bg-neonPink/30 text-blossom px-2.5 py-1 rounded-full border border-neonPink/40" data-en="Sample Prices (Editable)" data-fi="Esimerkkihinnat">Sample Prices (Editable)</span>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-4 text-sm">
-                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-start gap-2">
-                            <div>
-                                <p class="font-bold text-white" data-en="💅 Gel Nails / Extensions" data-fi="💅 Rakennekynnet / Geelikynnet">💅 Gel Nails / Extensions</p>
-                                <p class="text-xs text-sage/80 mt-0.5" data-en="New set or maintenance (Huolto)" data-fi="Uudet kynnet tai geelikynsien huolto">New set or maintenance (Huolto)</p>
-                            </div>
-                            <span class="font-bold text-gold shrink-0">55€ – 75€</span>
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-start gap-2">
-                            <div>
-                                <p class="font-bold text-white" data-en="✨ Gel Polish Manicure" data-fi="✨ Kestolakkaus / Manikyyri">✨ Gel Polish Manicure</p>
-                                <p class="text-xs text-sage/80 mt-0.5" data-en="Long-lasting shine & nail shaping" data-fi="Kaunis kiilto ja kynsien muotoilu">Long-lasting shine & nail shaping</p>
-                            </div>
-                            <span class="font-bold text-gold shrink-0">40€ – 50€</span>
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-start gap-2">
-                            <div>
-                                <p class="font-bold text-white" data-en="🦶 Spa Pedicure" data-fi="🦶 Rentouttava Jalkahoito">🦶 Spa Pedicure</p>
-                                <p class="text-xs text-sage/80 mt-0.5" data-en="Foot bath, care, massage & polish" data-fi="Jalkakylpy, hoito, lakkaus & hieronta">Foot bath, care, massage & polish</p>
-                            </div>
-                            <span class="font-bold text-gold shrink-0">55€</span>
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex justify-between items-start gap-2">
-                            <div>
-                                <p class="font-bold text-white" data-en="💆‍♀️ Relaxing Spa Massage" data-fi="💆‍♀️ Rentouttava Hieronta">💆‍♀️ Relaxing Spa Massage</p>
-                                <p class="text-xs text-sage/80 mt-0.5" data-en="Back, neck, shoulders & aroma oils" data-fi="Selkä-, niska- ja hartiahieronta">Back, neck, shoulders & aroma oils</p>
-                            </div>
-                            <span class="font-bold text-gold shrink-0">45€ / 45m</span>
-                        </div>
-                    </div>
-
-                    <!-- Cross-Sell Gift Card Highlight -->
-                    <div class="bg-neonPink/20 border border-neonPink/40 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span class="text-white font-medium" data-en="🎁 Gift Idea: Buy a Nail/Spa Gift Card together with a fresh bouquet!" data-fi="🎁 Lahjaidea: Osta Kynsi- tai Spa-lahjakortti tuoreen kukkakimpun kera!">🎁 Gift Idea: Buy a Nail/Spa Gift Card together with a fresh bouquet!</span>
-                        <a href="#visit" class="text-blossom font-bold underline" data-en="Ask in store →" data-fi="Kysy lisää →">Ask in store →</a>
-                    </div>
-                </div>
-
-                <div class="pt-2 flex flex-wrap gap-4">
-                    <a href="#visit" class="inline-block bg-blossom hover:bg-neonPink text-forest hover:text-white font-bold px-7 py-3.5 rounded-full transition shadow-lg">
-                        <span data-en="Book Nails or Spa by Phone / WhatsApp →" data-fi="Varaa Kynsi- tai Spa-aika →">Book Nails or Spa by Phone / WhatsApp →</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Right 5 Cols: Photo Collage of Nails, Spa Door & Kahvi -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div class="space-y-4">
-                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Professional Gel Manicure and Nails" class="rounded-3xl h-60 w-full object-cover border-2 border-blossom/40 shadow-lg">
-                    <div class="bg-white/10 backdrop-blur p-5 rounded-3xl border border-white/10">
-                        <p class="font-serif text-xl font-bold text-blossom" data-en="Peaceful Spa Room" data-fi="Rauhallinen Hoitohuone">Peaceful Spa Room</p>
-                        <p class="text-xs text-sage mt-1" data-en="Step behind our floral door to unwind and recharge." data-fi="Astu kukkaoven taakse ja jätä kiire ulkopuolelle.">Step behind our floral door to unwind and recharge.</p>
-                    </div>
-                </div>
-                <div class="space-y-4 pt-8">
-                    <div class="bg-neonPink/20 backdrop-blur p-5 rounded-3xl border border-neonPink/40">
-                        <p class="font-serif text-xl font-bold text-white">KAHVI ☕</p>
-                        <p class="text-xs text-blossom mt-1" data-en="Enjoy warm coffee during your nail appointment or bouquet wrap." data-fi="Nauti kupponen kahvia kynsihuollon tai kimpun sidonnan aikana.">Enjoy warm coffee during your nail appointment or bouquet wrap.</p>
-                    </div>
-                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80" alt="Relaxing Spa Massage" class="rounded-3xl h-60 w-full object-cover border-2 border-gold/30 shadow-lg">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Our Story Section (10 Years + Finnish-Vietnamese Hospitality) -->
-    <section id="about" class="py-16 md:py-24 px-4 sm:px-6 leaf-pattern">
-        <div class="max-w-5xl mx-auto bg-white rounded-[32px] p-8 md:p-12 shadow-lg border border-forest/10 grid md:grid-cols-12 gap-8 items-center">
-            <div class="md:col-span-5">
-                <div class="bg-blossom/50 p-6 rounded-3xl border border-neonPink/20 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="text-3xl">🇫🇮 ❤️ 🇻🇳</span>
-                        <span class="bg-forest text-gold text-xs font-bold px-3 py-1 rounded-full">Est. ~2016</span>
-                    </div>
-                    <h3 class="font-serif text-3xl font-bold text-forest" data-en="10 Years of Heartfelt Service" data-fi="10 Vuotta Lämminhenkistä Palvelua">10 Years of Heartfelt Service</h3>
-                    <p class="text-sm text-forest/80 leading-relaxed" data-en="Look for the lucky waving cat and the bright pink neon 'Floristi' sign at our counter! For a decade, Aava Floristi & Spa has been a colorful oasis even during Finland's darkest winter days." data-fi="Tunnistat meidät iloisesta neonpinkistä 'Floristi'-valokyltistä ja tiskin onnenkissasta! Jo kymmenen vuoden ajan olemme tuoneet väriä ja lämpöä suomalaiseen arkeen ja juhlaan.">
-                        Look for the lucky waving cat and the bright pink neon 'Floristi' sign at our counter! For a decade, Aava Floristi & Spa has been a colorful oasis even during Finland's darkest winter days.
-                    </p>
-                    <div class="pt-2 flex flex-wrap gap-2">
-                        <span class="text-xs bg-white px-3 py-1 rounded-full border border-forest/10 font-medium">✓ MobilePay & S-Pankki</span>
-                        <span class="text-xs bg-white px-3 py-1 rounded-full border border-forest/10 font-medium">✓ Tmi - Trian</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="md:col-span-7 space-y-4">
-                <span class="text-xs font-bold uppercase tracking-widest text-sageDark" data-en="About Our Boutique" data-fi="Meidän Tarinamme">About Our Boutique</span>
-                <h2 class="font-serif text-4xl font-bold text-forest" data-en="More Than Just a Flower Shop—It’s a Complete Oasis." data-fi="Enemmän kuin kukkakauppa – täyden palvelun keidas.">More Than Just a Flower Shop—It’s a Complete Oasis.</h2>
-                <p class="text-forest/80 leading-relaxed" data-en="Whether you are picking up a €15 bunch of weekend tulips, looking for a statement Ficus tree for your living room, or treating yourself to fresh gel nails and a massage, we welcome you like an old friend." data-fi="Tulitpa sitten hakemaan viikonlopputulppaaneja, näyttävää viherkasvia olohuoneeseen tai hemmottelemaan itseäsi kauniilla geelikynsillä ja hieronnalla, meillä sinua palvellaan aina hymyssä suin.">
-                    Whether you are picking up a €15 bunch of weekend tulips, looking for a statement Ficus tree for your living room, or treating yourself to fresh gel nails and a massage, we welcome you like an old friend.
-                </p>
-                <div class="grid sm:grid-cols-2 gap-4 pt-3">
-                    <div class="p-4 rounded-2xl bg-cream border border-forest/10">
-                        <p class="font-bold text-forest text-sm" data-en="🌿 Hand-Picked Quality" data-fi="🌿 Huolella Valitut Kukat">🌿 Hand-Picked Quality</p>
-                        <p class="text-xs text-forest/70 mt-1" data-en="We condition our stems daily so your roses and carnations stay fresh in the vase for as long as possible." data-fi="Huollamme leikkokukat päivittäin, jotta kimpustasi on iloa maljakossa mahdollisimman pitkään.">We condition our stems daily so your roses and carnations stay fresh in the vase for as long as possible.</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-cream border border-forest/10">
-                        <p class="font-bold text-forest text-sm" data-en="💅 Care & Beauty" data-fi="💅 Kauneutta & Hyvinvointia">💅 Care & Beauty</p>
-                        <p class="text-xs text-forest/70 mt-1" data-en="Careful nail artistry and relaxing treatments in a cozy, fragrant botanical environment." data-fi="Huolellista kynsimuotoilua ja rentouttavia hoitoja keskellä tuoksuvaa kukkakeidasta.">Careful nail artistry and relaxing treatments in a cozy, fragrant botanical environment.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visit Us / Footer Contact Section -->
-    <section id="visit" class="py-16 md:py-24 px-4 sm:px-6 bg-cream">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-neonPink" data-en="Welcome In!" data-fi="Tervetuloa Ostoksille!">Welcome In!</span>
-                <h2 class="font-serif text-4xl sm:text-5xl font-bold mt-1" data-en="Visit Aava Floristi & Spa" data-fi="Tule Käymään Myymälässämme">Visit Aava Floristi & Spa</h2>
-                <p class="text-sm text-forest/75 mt-2" data-en="Stop by to browse our fresh flower buckets in person, or call/message us to reserve a bouquet, Nail appointment, or Spa time." data-fi="Poikkea valitsemaan tuoreet kukat paikan päältä tai varaa kimppu, kynsihuolto tai Spa-aika etukäteen.">Stop by to browse our fresh flower buckets in person, or call/message us to reserve a bouquet, Nail appointment, or Spa time.</p>
-            </div>
-
-            <div class="grid md:grid-cols-12 gap-8 items-stretch">
-                <!-- Left: Opening Hours & Contact Info -->
-                <div class="md:col-span-5 bg-white p-8 rounded-3xl shadow-md border border-forest/10 flex flex-col justify-between space-y-6">
-                    <div class="space-y-6">
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold text-forest flex items-center gap-2">
-                                <span>🕒</span>
-                                <span data-en="Opening Hours" data-fi="Aukioloajat">Opening Hours</span>
-                            </h3>
-                            <div class="mt-4 space-y-2.5 text-sm">
-                                <div class="flex justify-between py-1.5 border-b border-forest/10">
-                                    <span class="font-medium" data-en="Monday – Friday" data-fi="Maanantai – Perjantai">Monday – Friday</span>
-                                    <span class="font-bold text-forest">09:30 – 18:00</span>
-                                </div>
-                                <div class="flex justify-between py-1.5 border-b border-forest/10">
-                                    <span class="font-medium" data-en="Saturday" data-fi="Lauantai">Saturday</span>
-                                    <span class="font-bold text-forest">10:00 – 16:00</span>
-                                </div>
-                                <div class="flex justify-between py-1.5 border-b border-forest/10">
-                                    <span class="font-medium" data-en="Sunday" data-fi="Sunnuntai">Sunday</span>
-                                    <span class="font-bold text-neonPink">11:00 – 15:00</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <h3 class="font-serif text-2xl font-bold text-forest flex items-center gap-2">
-                                <span>📍</span>
-                                <span data-en="Address & Contact" data-fi="Osoite & Yhteystiedot">Address & Contact</span>
-                            </h3>
-                            <p class="text-sm text-forest/80 mt-2">
-                                <strong>Aava Floristi &amp; Spa (Tmi - Trian)</strong><br>
-                                [Insert Street Address Here], Finland<br>
-                                <span class="text-xs text-forest/60">(Edit with exact city/postcode)</span>
-                            </p>
-                            <div class="mt-4 space-y-2 text-sm">
-                                <p class="flex items-center gap-2 font-semibold">
-                                    <span>📞</span>
-                                    <a href="tel:+358401234567" class="hover:text-neonPink underline">+358 40 123 4567</a>
-                                </p>
-                                <p class="flex items-center gap-2">
-                                    <span>💬</span>
-                                    <span data-en="WhatsApp orders & Nail/Spa bookings welcome!" data-fi="Tavoitat meidät myös WhatsAppilla!">WhatsApp orders & Nail/Spa bookings welcome!</span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-sage/60 p-4 rounded-2xl flex items-center justify-between">
-                        <div>
-                            <p class="text-xs font-bold text-forest" data-en="Love our flowers or nails?" data-fi="Piditkö palvelustamme?">Love our flowers or nails?</p>
-                            <p class="text-[11px] text-forest/75" data-en="Leave us a review on Google!" data-fi="Jätä meille arvostelu Googlessa!">Leave us a review on Google!</p>
-                        </div>
-                        <span class="bg-white px-3 py-1.5 rounded-full text-xs font-bold shadow-sm">G ★★★★★</span>
-                    </div>
-                </div>
-
-                <!-- Right: Quick Inquiry Form -->
-                <div class="md:col-span-7 bg-white p-8 rounded-3xl shadow-md border border-forest/10 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-serif text-2xl font-bold text-forest" data-en="Pre-Order Flowers or Book Nails & Spa" data-fi="Tilaa Kukkia tai Varaa Kynsi- / Spa-aika">Pre-Order Flowers or Book Nails & Spa</h3>
-                        <p class="text-xs text-forest/70 mt-1" data-en="Want to pre-order a custom bouquet for pickup or book a gel manicure / pedicure / massage? Send us a message!" data-fi="Haluatko tilata kimpun noudettavaksi tai varata ajan geelikynsiin, jalkahoitoon tai hierontaan? Laita viestiä!">Want to pre-order a custom bouquet for pickup or book a gel manicure / pedicure / massage? Send us a message!</p>
-
-                        <form onsubmit="handleForm(event)" class="mt-5 space-y-4">
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider mb-1" data-en="Your Name" data-fi="Nimesi">Your Name</label>
-                                    <input type="text" required placeholder="Anna Meikäläinen" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-neonPink">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider mb-1" data-en="Phone Number" data-fi="Puhelinnumero">Phone Number</label>
-                                    <input type="tel" required placeholder="+358 40..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-neonPink">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider mb-1" data-en="What are you interested in?" data-fi="Mitä asiasi koskee?">What are you interested in?</label>
-                                <select class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-neonPink">
-                                    <option data-en="🌷 Pre-order a Bouquet for Pickup" data-fi="🌷 Kukkakimpun ennakkotilaus noudolla">🌷 Pre-order a Bouquet for Pickup</option>
-                                    <option data-en="💅 Book Gel Nails / Manicure / Pedicure" data-fi="💅 Ajanvaraus: Geelikynnet / Manikyyri / Jalkahoito">💅 Book Gel Nails / Manicure / Pedicure</option>
-                                    <option data-en="💆‍♀️ Book Spa & Massage Appointment" data-fi="💆‍♀️ Ajanvaraus: Spa & Hieronta">💆‍♀️ Book Spa & Massage Appointment</option>
-                                    <option data-en="🪴 Ask about Ficus / Houseplants" data-fi="🪴 Tiedustelu viherkasveista (esim. Ficus)">🪴 Ask about Ficus / Houseplants</option>
-                                    <option data-en="💍 Event / Funeral / Wedding Flowers" data-fi="💍 Juhla-, hää- tai surusidonta">💍 Event / Funeral / Wedding Flowers</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider mb-1" data-en="Message (Preferred date/time, colors, or service)" data-fi="Viesti (Toivottu päivä/aika, kukka- tai kynsitoiveet)">Message (Preferred date/time, colors, or service)</label>
-                                <textarea rows="3" required placeholder="E.g. Gel nails maintenance on Friday around 14:00, OR Pink roses bouquet around 35€..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-forest/15 text-sm focus:outline-none focus:border-neonPink"></textarea>
-                            </div>
-
-                            <button type="submit" class="w-full bg-forest hover:bg-neonPink text-white font-bold py-3.5 rounded-full transition shadow-md">
-                                <span data-en="Send Inquiry to Store" data-fi="Lähetä Viesti Myymälään">Send Inquiry to Store</span>
-                            </button>
-                            <p id="form-feedback" class="hidden text-center text-xs font-bold text-sageDark bg-sage/50 py-2 rounded-lg">
-                                ✓ Kiitos! Demo message sent. (Can be connected to Email or WhatsApp!)
-                            </p>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-forest text-sage py-10 px-4 sm:px-6 border-t border-white/10 text-xs">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <span class="font-serif text-xl font-bold text-white">Aava <span class="text-neonPink italic">floristi</span> &amp; Spa</span>
-                <span class="opacity-50">•</span>
-                <span>Kukat • Kynnet • Spa (Tmi - Trian)</span>
-            </div>
-            <p class="opacity-75" data-en="© 2026 Aava Floristi & Spa. Handcrafted with love in Finland." data-fi="© 2026 Aava Floristi & Spa. Kukkien iloa, kauniita kynsiä ja hyvinvointia.">
-                © 2026 Aava Floristi & Spa. Handcrafted with love in Finland.
+    <!-- SECTION 3: Flowers & Plants (Asymmetric 12-Col Editorial Bento, exact 6 items) -->
+    <section id="flowers" class="section">
+      <div class="container">
+        <div class="flowers-top" data-reveal>
+          <div class="section-header">
+            <h2 class="section-title" data-en="What is blooming in the shop" data-fi="Mitä myymälässämme kukkii">What is blooming in the shop</h2>
+            <p class="section-lead" data-en="Fresh stems conditioned every morning, ready to pick up or hand-tied while you wait." data-fi="Huollamme leikkokukat joka aamu. Valmiina tiskiltä tai toiveidesi mukaan sidottuna.">
+              Fresh stems conditioned every morning, ready to pick up or hand-tied while you wait.
             </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter floral categories">
+            <button type="button" class="filter-btn" data-target="all" aria-pressed="true" data-en="All Favorites" data-fi="Kaikki suosikit">All Favorites</button>
+            <button type="button" class="filter-btn" data-target="bouquets" aria-pressed="false" data-en="Roses & Tulips" data-fi="Ruusut & tulppaanit">Roses &amp; Tulips</button>
+            <button type="button" class="filter-btn" data-target="plants" aria-pressed="false" data-en="Ficus & Houseplants" data-fi="Ficus & viherkasvit">Ficus &amp; Houseplants</button>
+            <button type="button" class="filter-btn" data-target="gifts" aria-pressed="false" data-en="Gifts & Vases" data-fi="Lahjat & maljakot">Gifts &amp; Vases</button>
+          </div>
         </div>
-    </footer>
 
-    <script>
-        // Category Filter Logic
-        function filterItems(category) {
-            const cards = document.querySelectorAll('.flower-card');
-            const buttons = document.querySelectorAll('.filter-btn');
+        <div id="flower-grid" class="bento-grid">
+          <!-- Cell 1 (7-col horizontal split feature) -->
+          <article class="flower-card bento-tile bento-wide" data-category="bouquets" data-reveal style="--reveal-delay: 0ms;">
+            <div class="bento-media">
+              <img
+                src="./assets/images/roses-bouquet.jpg"
+                alt="Hand-tied bouquet of crimson, berry-rose, and blush roses wrapped in matte stone paper"
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="bento-body">
+              <div>
+                <div class="bento-heading-row">
+                  <h3 class="bento-title" data-en="Roses & Hand-Tied Bouquets" data-fi="Ruusut & sidotut kimput">Roses &amp; Hand-Tied Bouquets</h3>
+                  <span class="bento-price tabular-nums" data-en="From 25€ - 45€" data-fi="Alk. 25€ - 45€">From 25€ - 45€</span>
+                </div>
+                <p class="bento-desc" data-en="Velvety red and pastel pink roses paired with carnations, baby's breath, and fresh greenery. Ready at the counter or tied to order." data-fi="Samettisen punaisia ja vaaleanpunaisia ruusuja, neilikoita sekä tuoretta vihreää. Valmiina tiskiltä tai toiveidesi mukaan sidottuna.">
+                  Velvety red and pastel pink roses paired with carnations, baby's breath, and fresh greenery. Ready at the counter or tied to order.
+                </p>
+              </div>
+              <div class="bento-meta">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-check"/></svg>
+                <span data-en="Freshly wrapped in store" data-fi="Kauniisti paketoituna myymälässä">Freshly wrapped in store</span>
+              </div>
+            </div>
+          </article>
 
-            buttons.forEach(btn => {
-                if (btn.dataset.target === category) {
-                    btn.classList.remove('bg-cream', 'text-forest');
-                    btn.classList.add('bg-forest', 'text-white');
-                } else {
-                    btn.classList.remove('bg-forest', 'text-white');
-                    btn.classList.add('bg-cream', 'text-forest');
-                }
-            });
+          <!-- Cell 2 (5-col tinted vertical tile) -->
+          <article class="flower-card bento-tile bento-narrow bento-tile-tinted" data-category="bouquets" data-reveal style="--reveal-delay: 70ms;">
+            <div class="bento-media">
+              <img
+                src="./assets/images/tulips-spring.jpg"
+                alt="Seasonal tulips in rose, coral, and ivory with purple lisianthus in a clear glass vase"
+                width="1200"
+                height="896"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="bento-body">
+              <div>
+                <h3 class="bento-title" data-en="Seasonal Tulips & Lisianthus" data-fi="Raikkaat tulppaanit & eustomat">Seasonal Tulips &amp; Lisianthus</h3>
+                <p class="bento-desc" data-en="Crisp colorful tulips, violet lisianthus, and chrysanthemums picked to brighten everyday Finnish tables." data-fi="Värikkäät tulppaanit, violetit eustomat ja krysanteemit tuovat raikkautta arkeen ja maljakkoon.">
+                  Crisp colorful tulips, violet lisianthus, and chrysanthemums picked to brighten everyday Finnish tables.
+                </p>
+              </div>
+              <div class="bento-meta">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-flower-tulip"/></svg>
+                <span data-en="Single stems or full bundles" data-fi="Yksittäin tai isoina kimppuina">Single stems or full bundles</span>
+              </div>
+            </div>
+          </article>
 
-            cards.forEach(card => {
-                if (category === 'all' || card.dataset.category.includes(category)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
+          <!-- Cell 3 (5-col vertical botanical tile) -->
+          <article class="flower-card bento-tile bento-narrow bento-tile-tinted" data-category="plants" data-reveal style="--reveal-delay: 0ms;">
+            <div class="bento-media">
+              <img
+                src="./assets/images/ficus-plants.jpg"
+                alt="Sculptural Ficus tree, Monstera plant, and white Phalaenopsis orchid in ceramic pots beside a sunny window"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="bento-body">
+              <div>
+                <h3 class="bento-title" data-en="Ficus, Monstera & Orchids" data-fi="Ficus, peikonlehti & orkideat">Ficus, Monstera &amp; Orchids</h3>
+                <p class="bento-desc" data-en="Healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids selected for long life indoors." data-fi="Elinvoimaiset Ficus-kasvit, peikonlehdet, flamingokukat ja kukkivat orkideat pitkäaikaiseen vihreyteen.">
+                  Healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids selected for long life indoors.
+                </p>
+              </div>
+              <div class="bento-meta">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-leaf"/></svg>
+                <span data-en="Care guidance included" data-fi="Hoito-ohjeet kaupan päälle">Care guidance included</span>
+              </div>
+            </div>
+          </article>
 
-        // Bilingual Language Switcher (EN / FI)
-        function toggleLang(lang) {
-            const elements = document.querySelectorAll('[data-en]');
-            elements.forEach(el => {
-                el.textContent = el.getAttribute(`data-${lang}`);
-            });
+          <!-- Cell 4 (7-col horizontal split gift tile) -->
+          <article class="flower-card bento-tile bento-wide" data-category="gifts" data-reveal style="--reveal-delay: 70ms;">
+            <div class="bento-media">
+              <img
+                src="./assets/images/gifts-ceramics.jpg"
+                alt="Matte stoneware vase with ranunculus, plush teddy bear gift pick, and ribbon-tied greeting cards"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="bento-body">
+              <div>
+                <h3 class="bento-title" data-en="Teddy Bear Picks, Cards & Vases" data-fi="Nallet, kortit & maljakot">Teddy Bear Picks, Cards &amp; Vases</h3>
+                <p class="bento-desc" data-en="Finish a bouquet with our heart-holding teddy bear picks, greeting cards, decorative ribbons, and matte ceramic pots." data-fi="Viimeistele kimppu suloisella sydän-nallella, onnittelukortilla, nauhoilla tai kauniilla suojaruukulla.">
+                  Finish a bouquet with our heart-holding teddy bear picks, greeting cards, decorative ribbons, and matte ceramic pots.
+                </p>
+              </div>
+              <div class="bento-meta">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
+                <span data-en="Pair with a Nail or Spa Gift Card" data-fi="Yhdistä Kynsi- tai Spa-lahjakorttiin">Pair with a Nail or Spa Gift Card</span>
+              </div>
+            </div>
+          </article>
 
-            const btnEn = document.getElementById('btn-en');
-            const btnFi = document.getElementById('btn-fi');
+          <!-- Cell 5 (7-col horizontal split celebration tile) -->
+          <article class="flower-card bento-tile bento-wide" data-category="bouquets" data-reveal style="--reveal-delay: 0ms;">
+            <div class="bento-media">
+              <img
+                src="./assets/images/celebrations-floral.jpg"
+                alt="Airy white and dusty-rose celebration bouquet finished with silk ribbon on a stone plinth"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="bento-body">
+              <div>
+                <h3 class="bento-title" data-en="Celebrations, Graduations & Weddings" data-fi="Juhlakukat, valmistujaiset & häät">Celebrations, Graduations &amp; Weddings</h3>
+                <p class="bento-desc" data-en="From Mother's Day and graduation roses to wedding bouquets and sympathy arrangements, crafted with ten years of floristry." data-fi="Äitienpäivä, valmistujaisruusut, hääkimput ja surusidonta yli kymmenen vuoden kokemuksella.">
+                  From Mother's Day and graduation roses to wedding bouquets and sympathy arrangements, crafted with ten years of floristry.
+                </p>
+              </div>
+              <div class="bento-meta">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-sparkle"/></svg>
+                <span data-en="Pre-order by phone or in store" data-fi="Ennakkotilaukset puhelimitse tai myymälässä">Pre-order by phone or in store</span>
+              </div>
+            </div>
+          </article>
 
-            if (lang === 'fi') {
-                btnFi.className = 'font-bold underline text-blossom';
-                btnEn.className = 'opacity-75 hover:opacity-100 transition';
-            } else {
-                btnEn.className = 'font-bold underline text-blossom';
-                btnFi.className = 'opacity-75 hover:opacity-100 transition';
-            }
-        }
+          <!-- Cell 6 (5-col accent-washed bespoke counter tile for visual variation) -->
+          <article class="flower-card bento-tile bento-narrow bento-tile-accent" data-category="bouquets plants gifts" data-reveal style="--reveal-delay: 70ms;">
+            <div>
+              <h3 class="bento-title" data-en="Custom bouquets built to your budget" data-fi="Toivekimppu budjettisi mukaan">Custom bouquets built to your budget</h3>
+              <p class="bento-desc" data-en="Unsure which stems to pick? Share the occasion, favorite colors, and budget at our counter and we will bind a custom bouquet while you wait." data-fi="Etkö ole varma mitä valita? Kerro meille tilaisuus, lempivärit ja hintaluokka, niin sidomme sinulle upean kimpun odottaessasi.">
+                Unsure which stems to pick? Share the occasion, favorite colors, and budget at our counter and we will bind a custom bouquet while you wait.
+              </p>
+            </div>
+            <div>
+              <a href="#visit" class="btn btn-primary">
+                <span data-en="Book & Order" data-fi="Varaa & Tilaa">Book &amp; Order</span>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
 
-        // Demo Form Submission
-        function handleForm(e) {
-            e.preventDefault();
-            const feedback = document.getElementById('form-feedback');
-            feedback.classList.remove('hidden');
-            e.target.reset();
-        }
-    </script>
+        <div id="flower-empty" class="bento-empty" role="status">
+          <p data-en="No items match this filter right now." data-fi="Tällä rajauksella ei löytynyt tuotteita.">No items match this filter right now.</p>
+          <button type="button" id="reset-filter-btn" class="btn btn-secondary btn-sm" data-en="Show all items" data-fi="Näytä kaikki">Show all items</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Nails, Spa & Kahvi (Sticky Editorial Column + Interactive Ledger, Same Theme) -->
+    <section id="spa" class="section section-surface">
+      <div class="container spa-layout">
+        <div class="spa-sticky" data-reveal>
+          <div class="section-header">
+            <h2 class="section-title" data-en="Nails, spa care, and warm coffee behind the floral door." data-fi="Kynnet, spa-hoidot ja lämmin kahvi kukkien keskellä.">Nails, spa care, and warm coffee behind the floral door.</h2>
+            <p class="section-lead" data-en="Under the same roof as our flower boutique, step into a quiet corner for gel nails, pedicures, massage, and a fresh cup of kahvi." data-fi="Tuoksuvan kukkakaupan yhteydessä palvelee rauhallinen kynsi- ja hoitolastudio. Hemmottele itseäsi geelikynsillä, jalkahoidolla tai hieronnalla kahvikupposen äärellä.">
+              Under the same roof as our flower boutique, step into a quiet corner for gel nails, pedicures, massage, and a fresh cup of kahvi.
+            </p>
+          </div>
+
+          <div class="spa-diptych">
+            <figure class="spa-photo-figure">
+              <div class="spa-photo-frame spa-photo-portrait">
+                <img
+                  src="./assets/images/nails-spa-kahvi.jpg"
+                  alt="Glossy sheer-rose manicured hands holding a speckled ceramic cup of warm coffee next to eucalyptus"
+                  width="896"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="spa-photo-caption" data-en="Gel manicure and fresh kahvi" data-fi="Geelikynnet ja tuore kahvi">Gel manicure and fresh kahvi</figcaption>
+            </figure>
+
+            <figure class="spa-photo-figure spa-photo-figure-offset">
+              <div class="spa-photo-frame spa-photo-landscape">
+                <img
+                  src="./assets/images/spa-massage-room.jpg"
+                  alt="Calm Nordic spa bench with folded grey linen towels, botanical aroma oil, massage stones, and eucalyptus"
+                  width="1200"
+                  height="896"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="spa-photo-caption" data-en="Quiet treatment room" data-fi="Rauhallinen hoitohuone">Quiet treatment room</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="spa-ledger-wrap" data-reveal style="--reveal-delay: 80ms;">
+          <div>
+            <div class="spa-ledger-header">
+              <h3 class="spa-ledger-title" data-en="Treatment Menu" data-fi="Palveluhinnasto">Treatment Menu</h3>
+              <span class="spa-ledger-note" data-en="Sample guide prices, confirmed on booking" data-fi="Ohjeelliset esimerkkihinnat">Sample guide prices, confirmed on booking</span>
+            </div>
+
+            <ul class="spa-ledger">
+              <li class="spa-row">
+                <div>
+                  <h4 class="spa-row-title" data-en="Gel Nails & Extensions" data-fi="Rakennekynnet / Geelikynnet">Gel Nails &amp; Extensions</h4>
+                  <p class="spa-row-desc" data-en="Full new set or maintenance (Huolto) shaped to your style." data-fi="Uudet rakennekynnet tai huolellinen geelikynsien huolto.">Full new set or maintenance (Huolto) shaped to your style.</p>
+                </div>
+                <div class="spa-row-right">
+                  <span class="spa-price tabular-nums">55€ - 75€</span>
+                  <button type="button" class="spa-select-btn" data-select-treatment="gel-nails" data-service-option="nails">
+                    <span data-en="Select" data-fi="Valitse">Select</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-up-right"/></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="spa-row">
+                <div>
+                  <h4 class="spa-row-title" data-en="Gel Polish Manicure" data-fi="Kestolakkaus / Manikyyri">Gel Polish Manicure</h4>
+                  <p class="spa-row-desc" data-en="Cuticle care, precise nail shaping, and lasting glossy polish." data-fi="Kynsien muotoilu, siistiminen ja pitkäkestoinen kiilto.">Cuticle care, precise nail shaping, and lasting glossy polish.</p>
+                </div>
+                <div class="spa-row-right">
+                  <span class="spa-price tabular-nums">40€ - 50€</span>
+                  <button type="button" class="spa-select-btn" data-select-treatment="gel-manicure" data-service-option="nails">
+                    <span data-en="Select" data-fi="Valitse">Select</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-up-right"/></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="spa-row">
+                <div>
+                  <h4 class="spa-row-title" data-en="Spa Pedicure" data-fi="Rentouttava Jalkahoito">Spa Pedicure</h4>
+                  <p class="spa-row-desc" data-en="Warm foot bath, skin care, relaxing foot massage, and polish." data-fi="Lämmin jalkakylpy, ihonhoito, lakkaus ja rentouttava hieronta.">Warm foot bath, skin care, relaxing foot massage, and polish.</p>
+                </div>
+                <div class="spa-row-right">
+                  <span class="spa-price tabular-nums">55€</span>
+                  <button type="button" class="spa-select-btn" data-select-treatment="spa-pedicure" data-service-option="nails">
+                    <span data-en="Select" data-fi="Valitse">Select</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-up-right"/></svg>
+                  </button>
+                </div>
+              </li>
+
+              <li class="spa-row">
+                <div>
+                  <h4 class="spa-row-title" data-en="Relaxing Spa Massage" data-fi="Rentouttava Hieronta">Relaxing Spa Massage</h4>
+                  <p class="spa-row-desc" data-en="Unhurried back, neck, and shoulder release with botanical oils." data-fi="Selkä-, niska- ja hartiahieronta rauhoittavilla öljyillä.">Unhurried back, neck, and shoulder release with botanical oils.</p>
+                </div>
+                <div class="spa-row-right">
+                  <span class="spa-price tabular-nums">45€ / 45 min</span>
+                  <button type="button" class="spa-select-btn" data-select-treatment="spa-massage" data-service-option="spa">
+                    <span data-en="Select" data-fi="Valitse">Select</span>
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-up-right"/></svg>
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="spa-perks">
+            <div class="spa-perk">
+              <div class="spa-perk-head">
+                <svg class="icon" aria-hidden="true"><use href="#ph-coffee"/></svg>
+                <span data-en="Warm Kahvi Included" data-fi="Kuppi kahvia hoidon ohessa">Warm Kahvi Included</span>
+              </div>
+              <p data-en="Enjoy a fresh cup of coffee during your nail treatment or while we wrap your bouquet." data-fi="Nauti kupponen lämmintä kahvia kynsihuollon tai kukkakimpun sidonnan aikana.">
+                Enjoy a fresh cup of coffee during your nail treatment or while we wrap your bouquet.
+              </p>
+            </div>
+
+            <div class="spa-perk">
+              <div class="spa-perk-head">
+                <svg class="icon" aria-hidden="true"><use href="#ph-gift"/></svg>
+                <span data-en="Bouquet & Spa Gift Cards" data-fi="Kukka- ja Spa-lahjakortit">Bouquet &amp; Spa Gift Cards</span>
+              </div>
+              <p data-en="Combine a Nail or Spa gift voucher with freshly wrapped seasonal flowers for a thoughtful gift." data-fi="Yhdistä Kynsi- tai Spa-lahjakortti tuoreeseen kukkakimppuun valmiiksi lahjaksi.">
+                Combine a Nail or Spa gift voucher with freshly wrapped seasonal flowers for a thoughtful gift.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Our Story (Full-Width Architectural Interior + Asymmetric Narrative) -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="story-panorama" data-reveal>
+          <img
+            src="./assets/images/boutique-story.jpg"
+            alt="Sunlit interior of Aava Floristi & Spa with birch plant shelves, galvanized buckets of roses and tulips, a white waving cat on the counter, and a pink Floristi wall sign"
+            width="1376"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <div class="story-content">
+          <div class="story-aside" data-reveal style="--reveal-delay: 0ms;">
+            <h2 class="section-title" data-en="Ten years of Finnish-Vietnamese warmth." data-fi="Kymmenen vuotta lämminhenkistä palvelua.">Ten years of Finnish-Vietnamese warmth.</h2>
+            <div class="story-facts">
+              <span>Est. 2016</span>
+              <span>Tmi - Trian</span>
+              <span>MobilePay &amp; S-Pankki</span>
+            </div>
+          </div>
+
+          <div class="story-prose" data-reveal style="--reveal-delay: 80ms;">
+            <p data-en="Look for the waving cat on our counter and the pink Floristi light sign on the wall. For a decade, Aava Floristi & Spa has brought fresh color and personal care to Finland, even through the darkest winter days." data-fi="Tunnistat meidät tiskin onnenkissasta ja seinän pinkistä Floristi-valokyltistä. Jo kymmenen vuoden ajan olemme tuoneet väriä, tuoreita kukkia ja lämpöä suomalaiseen arkeen ja juhlaan.">
+              Look for the waving cat on our counter and the pink Floristi light sign on the wall. For a decade, Aava Floristi &amp; Spa has brought fresh color and personal care to Finland, even through the darkest winter days.
+            </p>
+            <p data-en="Whether you stop in for a weekend bunch of tulips, a statement Ficus tree for your living room, or a quiet afternoon of gel nails and massage, we greet every guest like a neighbor." data-fi="Tulitpa hakemaan viikonlopputulppaaneja, näyttävää Ficus-kasvia olohuoneeseen tai hemmottelemaan itseäsi geelikynsillä ja hieronnalla, palvelemme sinua aina rauhassa ja hymyssä suin.">
+              Whether you stop in for a weekend bunch of tulips, a statement Ficus tree for your living room, or a quiet afternoon of gel nails and massage, we greet every guest like a neighbor.
+            </p>
+
+            <div class="story-pillars">
+              <div class="story-pillar">
+                <h3 class="story-pillar-title">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-leaf"/></svg>
+                  <span data-en="Daily Stem Conditioning" data-fi="Päivittäinen kukkien huolto">Daily Stem Conditioning</span>
+                </h3>
+                <p data-en="Every rose, tulip, and carnation is freshly cut and conditioned daily so your bouquet lasts longer in the vase." data-fi="Huollamme leikkokukat päivittäin, jotta kimppusi pysyy raikkaana maljakossa mahdollisimman pitkään.">
+                  Every rose, tulip, and carnation is freshly cut and conditioned daily so your bouquet lasts longer in the vase.
+                </p>
+              </div>
+
+              <div class="story-pillar">
+                <h3 class="story-pillar-title">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-sparkle"/></svg>
+                  <span data-en="Unhurried Beauty Care" data-fi="Huolellista kauneudenhoitoa">Unhurried Beauty Care</span>
+                </h3>
+                <p data-en="Precise nail artistry and restorative massage in a calm, naturally fragrant botanical space." data-fi="Tarkkaa kynsimuotoilua ja rentouttavia hoitoja rauhallisessa, kukkien tuoksuisessa ympäristössä.">
+                  Precise nail artistry and restorative massage in a calm, naturally fragrant botanical space.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Visit, Opening Hours & Quick Request Form -->
+    <section id="visit" class="section section-surface">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2 class="section-title" data-en="Visit the shop or send a request" data-fi="Tule käymään tai lähetä pyyntö">Visit the shop or send a request</h2>
+          <p class="section-lead" data-en="Stop by to choose from our fresh flower buckets, or reserve a custom bouquet, nail time, or spa treatment ahead." data-fi="Poikkea valitsemaan tuoreet kukat paikan päältä tai varaa kimppu, kynsihuolto tai Spa-aika etukäteen.">
+            Stop by to choose from our fresh flower buckets, or reserve a custom bouquet, nail time, or spa treatment ahead.
+          </p>
+        </div>
+
+        <div class="visit-grid">
+          <!-- Left: Hours, Address, Direct Contact & Google Score -->
+          <div class="visit-info" data-reveal style="--reveal-delay: 0ms;">
+            <div class="info-block">
+              <div class="info-block-head">
+                <h3 class="info-block-title">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-clock"/></svg>
+                  <span data-en="Opening Hours" data-fi="Aukioloajat">Opening Hours</span>
+                </h3>
+                <span id="live-hours-status" class="live-status">
+                  <span class="live-status-dot" aria-hidden="true"></span>
+                  <span id="live-hours-text">Open now</span>
+                </span>
+              </div>
+
+              <ul class="hours-list">
+                <li class="hours-row">
+                  <span class="hours-day" data-en="Monday - Friday" data-fi="Maanantai - Perjantai">Monday - Friday</span>
+                  <span class="hours-time tabular-nums">09:30 - 18:00</span>
+                </li>
+                <li class="hours-row">
+                  <span class="hours-day" data-en="Saturday" data-fi="Lauantai">Saturday</span>
+                  <span class="hours-time tabular-nums">10:00 - 16:00</span>
+                </li>
+                <li class="hours-row">
+                  <span class="hours-day" data-en="Sunday" data-fi="Sunnuntai">Sunday</span>
+                  <span class="hours-time tabular-nums">11:00 - 15:00</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <h3 class="info-block-title">
+                <svg class="icon" aria-hidden="true"><use href="#ph-map-pin"/></svg>
+                <span data-en="Address & Contact" data-fi="Osoite & Yhteystiedot">Address &amp; Contact</span>
+              </h3>
+
+              <address class="address-block">
+                <strong>Aava Floristi &amp; Spa (Tmi - Trian)</strong><br>
+                <span>[Insert Street Address Here], Finland</span>
+                <span class="address-hint" data-en="Replace with exact street, city, and postcode before publishing." data-fi="Lisää tarkka katuosoite ja postinumero ennen julkaisua.">Replace with exact street, city, and postcode before publishing.</span>
+              </address>
+
+              <div class="contact-links">
+                <a href="tel:+358401234567" class="contact-link">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
+                  <span class="tabular-nums">+358 40 123 4567</span>
+                </a>
+                <span class="contact-link">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
+                  <span data-en="WhatsApp orders & Nail/Spa bookings welcome" data-fi="Tavoitat meidät myös WhatsAppilla">WhatsApp orders &amp; Nail/Spa bookings welcome</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="review-strip">
+              <div>
+                <div class="review-score tabular-nums">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-star"/></svg>
+                  <span>4.9 / 5</span>
+                </div>
+                <p class="review-note" data-en="Rated by local customers on Google Reviews" data-fi="Paikallisten asiakkaiden arvio Googlessa">Rated by local customers on Google Reviews</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Elevated Inquiry Form (Labels above inputs, inline errors, full state cycle) -->
+          <div class="form-panel" data-reveal style="--reveal-delay: 80ms;">
+            <h3 class="form-panel-title" data-en="Pre-Order Flowers or Book Nails & Spa" data-fi="Tilaa kukkia tai varaa kynsi- tai Spa-aika">Pre-Order Flowers or Book Nails &amp; Spa</h3>
+            <p class="form-panel-lead" data-en="Tell us your preferred pickup day, bouquet colors, or treatment time and we will confirm directly." data-fi="Kerro toivomasi noutopäivä, kukka- tai kynsitoiveet sekä sopiva ajankohta.">
+              Tell us your preferred pickup day, bouquet colors, or treatment time and we will confirm directly.
+            </p>
+
+            <form id="inquiry-form" class="inquiry-form" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="inquiry-name" class="field-label" data-en="Your Name" data-fi="Nimesi">Your Name</label>
+                  <input
+                    id="inquiry-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    placeholder="Sanna Korhonen"
+                    data-placeholder-en="Sanna Korhonen"
+                    data-placeholder-fi="Sanna Korhonen"
+                    aria-describedby="err-name"
+                    class="field-control"
+                  >
+                  <span id="err-name" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="inquiry-phone" class="field-label" data-en="Phone Number" data-fi="Puhelinnumero">Phone Number</label>
+                  <input
+                    id="inquiry-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                    placeholder="+358 40 512 8490"
+                    data-placeholder-en="+358 40 512 8490"
+                    data-placeholder-fi="+358 40 512 8490"
+                    aria-describedby="err-phone"
+                    class="field-control"
+                  >
+                  <span id="err-phone" class="field-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inquiry-service" class="field-label" data-en="What are you interested in?" data-fi="Mitä asiasi koskee?">What are you interested in?</label>
+                <div class="select-wrap">
+                  <select id="inquiry-service" name="service" class="field-control">
+                    <option value="bouquet" data-en="Pre-order a Bouquet for Pickup" data-fi="Kukkakimpun ennakkotilaus noudolla">Pre-order a Bouquet for Pickup</option>
+                    <option value="nails" data-en="Book Gel Nails, Manicure, or Pedicure" data-fi="Ajanvaraus: Geelikynnet, manikyyri tai jalkahoito">Book Gel Nails, Manicure, or Pedicure</option>
+                    <option value="spa" data-en="Book Spa & Massage Appointment" data-fi="Ajanvaraus: Spa & hieronta">Book Spa &amp; Massage Appointment</option>
+                    <option value="plants" data-en="Ask about Ficus or Houseplants" data-fi="Tiedustelu viherkasveista (esim. Ficus)">Ask about Ficus or Houseplants</option>
+                    <option value="events" data-en="Event, Funeral, or Wedding Flowers" data-fi="Juhla-, hää- tai surusidonta">Event, Funeral, or Wedding Flowers</option>
+                  </select>
+                  <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="inquiry-message" class="field-label" data-en="Message" data-fi="Viesti">Message</label>
+                <span id="message-helper" class="field-helper" data-en="Include preferred date, time, color mood, or budget." data-fi="Mainitse toivottu päivä, aika, sävytoiveet tai budjetti.">Include preferred date, time, color mood, or budget.</span>
+                <textarea
+                  id="inquiry-message"
+                  name="message"
+                  rows="3"
+                  required
+                  placeholder="Example: Gel nails maintenance on Friday at 14:00, or a pink rose bouquet around 35€."
+                  data-placeholder-en="Example: Gel nails maintenance on Friday at 14:00, or a pink rose bouquet around 35€."
+                  data-placeholder-fi="Esim. Geelikynsien huolto perjantaina klo 14:00 tai vaaleanpunainen ruusukimppu n. 35€."
+                  aria-describedby="message-helper err-message"
+                  class="field-control"
+                ></textarea>
+                <span id="err-message" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" id="form-submit-btn" class="btn btn-primary form-submit-btn">
+                  <span id="form-submit-label" data-en="Send Request" data-fi="Lähetä pyyntö">Send Request</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+                </button>
+
+                <div id="form-feedback" class="form-feedback" role="status" aria-live="polite">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-check"/></svg>
+                  <span id="form-feedback-text"></span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <a href="#" class="brand-mark">
+          <span class="brand-name">Aava</span>
+          <span class="brand-sub">Floristi &amp; Spa</span>
+        </a>
+        <span class="footer-legal" data-en="© 2026 Aava Floristi & Spa (Tmi - Trian). Handcrafted in Finland." data-fi="© 2026 Aava Floristi & Spa (Tmi - Trian). Kukkien iloa, kauniita kynsiä ja hyvinvointia.">
+          © 2026 Aava Floristi &amp; Spa (Tmi - Trian). Handcrafted in Finland.
+        </span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Kasvit">Flowers &amp; Plants</a>
+        <a href="#spa" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
+        <a href="#about" data-en="Our Story" data-fi="Tarinamme">Our Story</a>
+        <a href="#visit" data-en="Book & Order" data-fi="Varaa & Tilaa">Book &amp; Order</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js" defer></script>
 </body>
 </html>
