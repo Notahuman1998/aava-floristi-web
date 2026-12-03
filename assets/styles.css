@@ -1,49 +1,58 @@
-/* Aava Floristi & Spa - Studio Menu Folio Design System
- * Tactile double-sided studio folio: linen-cream left page, eucalyptus-mist right page,
- * central fold spine, stitched Gift Card pocket, and CMS-driven campaign modal.
+/* Aava Floristi & Spa — Nordic Evening Conservatory (v3 Design System)
+ * Deep forest-espresso twilight ground, warm ivory editorial typography,
+ * luminous linen-ivory stitched 2-in-1 Gift Card voucher, subtle pink
+ * Floristi storefront glow, plus optional Daylight Conservatory toggle.
  */
 
 :root {
-  /* Daylight Studio Folio Stock (default) */
-  --folio-left: #F3EFE7;
-  --folio-right: #DCE6DF;
-  --folio-card: #FAF8F3;
-  --folio-hover: #EAE4D8;
+  /* Default: Nordic Evening Conservatory */
+  --ground-deep: #151A17;
+  --ground-surface: #1B221E;
+  --ground-elevated: #232C27;
+  --ground-card: #1A211D;
 
-  --ink-primary: #1A221E;
-  --ink-secondary: #3C4A43;
-  --ink-muted: #505F57;
+  --ink-primary: #F5F1E8;
+  --ink-secondary: #C5CEC7;
+  --ink-muted: #9BA79F;
 
-  --spine-rule: rgba(26, 34, 30, 0.24);
-  --hairline: rgba(26, 34, 30, 0.14);
-  --hairline-strong: rgba(26, 34, 30, 0.28);
+  --spine-rule: rgba(245, 241, 232, 0.16);
+  --hairline: rgba(245, 241, 232, 0.11);
+  --hairline-strong: rgba(245, 241, 232, 0.24);
 
-  /* Committed Action Accent (Berry Rose, >= 5.5:1 on solid CTA, >= 5.2:1 text on #DCE6DF) */
-  --accent: #B9355E;
-  --accent-hover: #9B284C;
-  --accent-text: #9E264E;
-  --accent-soft: rgba(185, 53, 94, 0.10);
+  /* Tactile Linen-Ivory Paper Surfaces (Voucher Card, Request Panel, Modal) */
+  --voucher-paper: #F4EFE6;
+  --voucher-field: #FFFFFF;
+  --voucher-ink: #1A221E;
+  --voucher-secondary: #3C4A43;
+  --voucher-muted: #505F57;
+  --voucher-hairline: rgba(26, 34, 30, 0.24);
+  --voucher-hairline-strong: rgba(26, 34, 30, 0.34);
+
+  /* Signature Accents (Berry Rose solid CTA + Soft Pink Floristi Glow Text on Dark) */
+  --accent: #A82E55;
+  --accent-hover: #8E2346;
   --accent-ink: #FFFFFF;
+  --accent-glow: #E8789B;
+  --accent-text: #F08DAE;
+  --accent-soft: rgba(232, 120, 155, 0.14);
 
   /* Semantic Status */
-  --status-open: #1F6E49;
-  --status-open-soft: rgba(31, 110, 73, 0.11);
-  --status-error: #B2243B;
-  --status-error-soft: rgba(178, 36, 59, 0.10);
+  --status-open: #5DD196;
+  --status-open-soft: rgba(93, 209, 150, 0.15);
+  --status-error: #C22A42;
 
-  /* Tinted Modal Depth Only (Folio cards & pockets stay flat printed stationery) */
-  --shadow-modal: 0 28px 64px -16px rgba(26, 34, 30, 0.34);
+  /* Modal Depth */
+  --shadow-modal: 0 32px 76px -12px rgba(4, 8, 6, 0.72);
+  --shadow-inset: 0 24px 48px -12px rgba(4, 8, 6, 0.62);
 
-  /* Expressive Editorial Serif + Real Nordic Grotesque */
+  /* Typography */
   --font-display: 'Brygada 1918', Georgia, serif;
   --font-body: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
 
-  /* Folio Corner Geometry */
+  /* Geometry & Rhythm */
   --radius-frame: 8px;
   --radius-control: 6px;
   --radius-pill: 9999px;
-
-  /* Rhythm & Motion */
   --header-h: 72px;
   --container-max: 1360px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -55,33 +64,42 @@
   --z-modal: 80;
 }
 
-/* Optional Evening Folio Mode (manual toggle) */
-[data-theme="dark"] {
-  --folio-left: #191B18;
-  --folio-right: #141E1A;
-  --folio-card: #212521;
-  --folio-hover: #292F2A;
+/* Optional Daylight Conservatory Mode (manual Sun/Moon toggle) */
+[data-theme="light"] {
+  --ground-deep: #F3EFE7;
+  --ground-surface: #E4ECE6;
+  --ground-elevated: #EAE4D8;
+  --ground-card: #FAF8F3;
 
-  --ink-primary: #F1EFE9;
-  --ink-secondary: #C2C8C2;
-  --ink-muted: #98A39B;
+  --ink-primary: #1A221E;
+  --ink-secondary: #3C4A43;
+  --ink-muted: #505F57;
 
-  --spine-rule: rgba(241, 239, 233, 0.20);
-  --hairline: rgba(241, 239, 233, 0.13);
-  --hairline-strong: rgba(241, 239, 233, 0.28);
+  --spine-rule: rgba(26, 34, 30, 0.22);
+  --hairline: rgba(26, 34, 30, 0.13);
+  --hairline-strong: rgba(26, 34, 30, 0.28);
 
-  --accent: #E3658F;
-  --accent-hover: #EE7EA4;
-  --accent-text: #ED7EA4;
-  --accent-soft: rgba(227, 101, 143, 0.16);
-  --accent-ink: #121714;
+  --voucher-paper: #FAF8F3;
+  --voucher-field: #F3EFE7;
+  --voucher-ink: #1A221E;
+  --voucher-secondary: #3C4A43;
+  --voucher-muted: #505F57;
+  --voucher-hairline: rgba(26, 34, 30, 0.24);
+  --voucher-hairline-strong: rgba(26, 34, 30, 0.32);
 
-  --status-open: #52CA8E;
-  --status-open-soft: rgba(82, 202, 142, 0.15);
-  --status-error: #F27286;
-  --status-error-soft: rgba(242, 114, 134, 0.15);
+  --accent: #B9355E;
+  --accent-hover: #9B284C;
+  --accent-ink: #FFFFFF;
+  --accent-glow: #B9355E;
+  --accent-text: #9E264E;
+  --accent-soft: rgba(185, 53, 94, 0.10);
 
-  --shadow-modal: 0 32px 72px -12px rgba(0, 6, 4, 0.72);
+  --status-open: #1F6E49;
+  --status-open-soft: rgba(31, 110, 73, 0.12);
+  --status-error: #B2243B;
+
+  --shadow-modal: 0 28px 64px -16px rgba(26, 34, 30, 0.32);
+  --shadow-inset: 0 18px 36px -12px rgba(26, 34, 30, 0.24);
 }
 
 /* Reset & Browser Surface Theming */
@@ -98,14 +116,14 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--folio-left);
+  background-color: var(--ground-deep);
   color: var(--ink-primary);
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.58;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  caret-color: var(--accent);
+  caret-color: var(--accent-glow);
   overflow-x: clip;
 }
 
@@ -118,12 +136,12 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--folio-left);
+  background: var(--ground-deep);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--hairline-strong);
   border-radius: var(--radius-pill);
-  border: 2px solid var(--folio-left);
+  border: 2px solid var(--ground-deep);
 }
 
 h1, h2, h3, h4 {
@@ -156,7 +174,7 @@ button, input, select, textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-glow);
   outline-offset: 3px;
 }
 
@@ -177,8 +195,8 @@ button, input, select, textarea {
   top: -100px;
   left: 16px;
   z-index: 100;
-  background: var(--ink-primary);
-  color: var(--folio-card);
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
   padding: 10px 18px;
   border-radius: var(--radius-control);
   font-weight: 600;
@@ -210,7 +228,7 @@ button, input, select, textarea {
   margin-inline: auto;
 }
 
-/* Folio Buttons (Tactile Press-Impression States, Zero Wrap, Strict AA Contrast) */
+/* Tactile Press-Impression Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -253,12 +271,12 @@ button, input, select, textarea {
 }
 
 .btn-secondary {
-  background-color: var(--folio-card);
+  background-color: var(--ground-card);
   color: var(--ink-primary);
   border-color: var(--hairline-strong);
 }
 .btn-secondary:hover {
-  background-color: var(--folio-hover);
+  background-color: var(--ground-elevated);
   border-color: var(--ink-primary);
 }
 
@@ -282,7 +300,7 @@ button, input, select, textarea {
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
 }
 .btn-icon:hover {
-  background: var(--folio-card);
+  background: var(--ground-elevated);
   border-color: var(--ink-primary);
 }
 .btn-icon:active {
@@ -290,22 +308,16 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   FOLIO HEADER (Full-bleed split ground matching the two-page spread below)
+   HEADER BAR
    ========================================================================== */
 .folio-header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
   height: var(--header-h);
-  background: var(--folio-left);
+  background: var(--ground-deep);
   border-bottom: 1px solid var(--spine-rule);
   padding: 0 clamp(1rem, 3vw, 2.5rem);
-}
-
-@media (min-width: 1040px) {
-  .folio-header {
-    background: linear-gradient(to right, var(--folio-left) 0 50%, var(--folio-right) 50% 100%);
-  }
 }
 
 .folio-header-inner {
@@ -318,17 +330,25 @@ button, input, select, textarea {
 
 .brand-lockup {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.55rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+.brand-rose-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  flex-shrink: 0;
+}
+
 .brand-wordmark {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
 
@@ -361,9 +381,10 @@ button, input, select, textarea {
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
-.desktop-nav a:hover {
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="page"] {
   color: var(--ink-primary);
-  border-bottom-color: var(--accent);
+  border-bottom-color: var(--accent-glow);
 }
 
 .header-utility {
@@ -400,7 +421,7 @@ button, input, select, textarea {
 .lang-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -408,11 +429,11 @@ button, input, select, textarea {
 .lang-btn {
   border: 0;
   background: transparent;
-  padding: 0.45rem 0.55rem;
+  padding: 0.45rem 0.5rem;
   border-radius: var(--radius-control);
   color: var(--ink-muted);
   cursor: pointer;
-  transition: color 0.18s ease, background-color 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .lang-btn:hover {
@@ -431,10 +452,11 @@ button, input, select, textarea {
   user-select: none;
 }
 
-.theme-icon-sun { display: none; }
-.theme-icon-moon { display: inline-block; }
-[data-theme="dark"] .theme-icon-sun { display: inline-block; }
-[data-theme="dark"] .theme-icon-moon { display: none; }
+/* Default Evening mode shows Sun (click to switch to Daylight); Light mode shows Moon */
+.theme-icon-sun { display: inline-block; }
+.theme-icon-moon { display: none; }
+[data-theme="light"] .theme-icon-sun { display: none; }
+[data-theme="light"] .theme-icon-moon { display: inline-block; }
 
 .mobile-menu-btn {
   display: inline-flex;
@@ -461,7 +483,7 @@ button, input, select, textarea {
   position: fixed;
   inset: var(--header-h) 0 0 0;
   z-index: var(--z-drawer);
-  background: var(--folio-left);
+  background: var(--ground-deep);
   border-top: 1px solid var(--spine-rule);
   padding: 2rem clamp(1.25rem, 4vw, 2rem);
   flex-direction: column;
@@ -476,9 +498,9 @@ button, input, select, textarea {
 }
 .mobile-nav-list a {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 600;
-  padding: 1rem 0.75rem;
+  padding: 0.95rem 0.75rem;
   border-bottom: 1px solid var(--hairline);
 }
 .mobile-drawer-footer {
@@ -489,53 +511,289 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   SECTION 1: FULL-BLEED STUDIO MENU FOLIO SPREAD (Signature Opening Viewport)
-   - Continuous 50/50 split ground + 1px central fold spine
-   - 3-column desktop grid guarantees ZERO overlap between ledgers and center pocket
+   SEASONAL HERO CAMPAIGN BANNER (Designer-Managed via data/campaign.json)
    ========================================================================== */
-.folio-opening {
-  position: relative;
-  border-bottom: 1px solid var(--spine-rule);
-  background: var(--folio-left);
-  padding: 12px 0;
+.campaign-hero-banner {
+  display: none;
+  background: #1E2C24;
+  color: #F6F2EA;
+  border-bottom: 1px solid rgba(245, 241, 232, 0.16);
+  padding: 0.75rem clamp(1.25rem, 3.2vw, 2.5rem);
 }
 
-.folio-opening-grid {
+[data-theme="light"] .campaign-hero-banner {
+  background: #1C2922;
+  color: #F6F2EA;
+}
+
+.campaign-hero-banner.is-visible {
+  display: block;
+}
+
+.campaign-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+}
+
+.campaign-hero-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.campaign-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #F5B8CB;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.campaign-hero-text {
+  color: #F6F2EA;
+}
+
+.campaign-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.campaign-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-control);
+  border: 1px solid #A82E55;
+  background: #A82E55;
+  color: #FFFFFF;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.campaign-hero-cta:hover {
+  background: #8E2346;
+  border-color: #8E2346;
+}
+
+.campaign-hero-cta:active {
+  transform: translateY(1px);
+}
+
+.campaign-hero-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(246, 242, 234, 0.24);
+  background: transparent;
+  color: #F6F2EA;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.campaign-hero-dismiss:hover {
+  background: rgba(246, 242, 234, 0.14);
+}
+
+/* ==========================================================================
+   SECTION 1: NORDIC EVENING CONSERVATORY HERO (Option B Architecture)
+   ========================================================================== */
+.conservatory-hero {
   position: relative;
+  background:
+    radial-gradient(48% 54% at 86% 24%, rgba(232, 120, 155, 0.12) 0%, rgba(232, 120, 155, 0) 70%),
+    var(--ground-deep);
+  border-bottom: 1px solid var(--spine-rule);
+}
+
+[data-theme="light"] .conservatory-hero {
+  background: var(--ground-deep);
+}
+
+.conservatory-hero-grid {
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3.2vw, 2.5rem) clamp(2rem, 3.5vw, 2.8rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
 }
 
-.folio-page {
-  padding: clamp(1.75rem, 3vw, 2.4rem) clamp(1.25rem, 3vw, 2.25rem);
+@media (min-width: 1020px) {
+  .conservatory-hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    min-height: min(calc(100dvh - var(--header-h) - 110px), 700px);
+  }
+}
+
+.hero-editorial-col {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 1.1rem;
+  gap: 1.35rem;
+  align-items: flex-start;
 }
 
-.folio-page-left {
-  background: var(--folio-left);
-}
-
-.folio-page-right {
-  background: var(--folio-right);
-  border-top: 1px solid var(--spine-rule);
-}
-
-.folio-page-title {
-  font-size: clamp(2.15rem, 2.95vw, 2.75rem);
+.hero-display-title {
+  font-size: clamp(2.45rem, 4.35vw, 4.15rem);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.03;
   letter-spacing: -0.028em;
+  max-width: 15ch;
 }
 
-/* Folio Underline Tabs (Left Page) */
+.hero-lead {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  color: var(--ink-secondary);
+  max-width: 48ch;
+  line-height: 1.62;
+}
+
+/* Signature Tactile Linen-Ivory 2-in-1 Voucher Card */
+.gift-pocket {
+  width: 100%;
+  max-width: 496px;
+  margin-top: 0.35rem;
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
+  border: 1px solid var(--voucher-hairline);
+  border-radius: var(--radius-frame);
+  padding: 9px;
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
+}
+
+.gift-pocket.is-pulsed {
+  transform: translateY(-3px);
+  border-color: var(--accent-glow);
+}
+
+.gift-pocket-inner {
+  border: 1px dashed var(--voucher-hairline);
+  border-radius: 5px;
+  padding: 1.35rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.gift-pocket-title {
+  font-size: clamp(1.35rem, 1.75vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--voucher-ink);
+  text-align: center;
+}
+
+.gift-pocket-selectors {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 460px) {
+  .gift-pocket-selectors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pocket-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.pocket-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--voucher-secondary);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.folio-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--voucher-field);
+  border: 1px solid var(--voucher-hairline-strong);
+  border-radius: var(--radius-control);
+  padding: 0.62rem 1.85rem 0.62rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--voucher-ink);
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.folio-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.select-caret {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--voucher-muted);
+}
+
+.gift-pocket-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--voucher-secondary);
+}
+
+.gift-pocket-total strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--voucher-ink);
+}
+
+.gift-pocket-cta {
+  width: 100%;
+}
+
+/* Right Column: Conservatory Layered Dual Photo Stage */
+.hero-conservatory-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hero-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
 .folio-tabs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.5rem;
+  gap: 0.2rem 0.5rem;
   border-bottom: 1px solid var(--hairline-strong);
   padding-bottom: 0.25rem;
 }
@@ -543,8 +801,8 @@ button, input, select, textarea {
 .folio-tab-btn {
   border: 0;
   background: transparent;
-  padding: 0.55rem 0.75rem;
-  font-size: 0.9375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--ink-secondary);
   cursor: pointer;
@@ -563,282 +821,166 @@ button, input, select, textarea {
   border-bottom-color: var(--accent-text);
 }
 
-.folio-photo-plate {
-  border-radius: var(--radius-control);
+.hero-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.hero-plate-main {
+  border-radius: var(--radius-frame);
   overflow: hidden;
-  border: 1px solid var(--spine-rule);
-  background: var(--folio-card);
+  border: 1px solid var(--hairline-strong);
+  background: var(--ground-surface);
 }
 
-.folio-photo-plate img {
+.hero-plate-main img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: opacity 0.25s ease, transform 0.55s var(--ease-out-expo);
+  transition: transform 0.55s var(--ease-out-expo);
 }
 
-.folio-photo-plate:hover img {
+.hero-plate-main:hover img {
   transform: scale(1.02);
 }
 
-/* Folio Hairline Price Ledgers */
-.folio-ledger {
+.hero-plate-inset {
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--ground-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-plate-inset-media {
+  overflow: hidden;
+}
+
+.hero-plate-inset-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.hero-plate-inset:hover .hero-plate-inset-media img {
+  transform: scale(1.03);
+}
+
+.hero-inset-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--ground-surface);
+  border-top: 1px solid var(--hairline);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.hero-inset-link:hover {
+  color: var(--accent-text);
+  background: var(--ground-elevated);
+}
+
+@media (min-width: 700px) {
+  .hero-collage {
+    display: block;
+    padding-right: 19%;
+    padding-bottom: 10%;
+  }
+
+  .hero-plate-main img {
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .hero-plate-inset {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 45%;
+    box-shadow: var(--shadow-inset);
+    z-index: 3;
+  }
+
+  .hero-plate-inset-media img {
+    aspect-ratio: 3 / 3.45;
+  }
+}
+
+/* Bottom Hero Guide Pricing Strip */
+.hero-price-strip {
+  border-top: 1px solid var(--spine-rule);
+  background: var(--ground-surface);
+  padding: 0.95rem clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+.hero-price-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
 }
 
-.folio-ledger-item {
-  border-bottom: 1px solid var(--hairline-strong);
-}
-
-.folio-ledger-trigger {
-  width: 100%;
+.hero-price-item a,
+.hero-price-item button {
   border: 0;
   background: transparent;
-  padding: 0.85rem 0.75rem;
-  display: flex;
+  padding: 0.25rem 0;
+  display: inline-flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  text-align: left;
-  cursor: pointer;
-  border-radius: var(--radius-control);
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.folio-ledger-trigger:hover {
-  background-color: rgba(26, 34, 30, 0.05);
-}
-
-[data-theme="dark"] .folio-ledger-trigger:hover {
-  background-color: rgba(241, 239, 233, 0.06);
-}
-
-.folio-ledger-name {
-  font-size: 1rem;
+  gap: 0.45rem;
+  font-size: 0.9rem;
   font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.hero-price-item a:hover,
+.hero-price-item button:hover {
   color: var(--ink-primary);
 }
 
-.folio-ledger-price {
-  font-size: 0.9375rem;
+.hero-price-val {
   font-weight: 600;
   color: var(--ink-primary);
-  white-space: nowrap;
 }
 
-.folio-ledger-sub {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-}
-
-.folio-kahvi-note {
-  padding: 0.7rem 0.75rem 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.975rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
+.hero-price-kahvi {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.folio-kahvi-note .icon {
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
   color: var(--accent-text);
 }
 
-/* Center Stitched 2-in-1 Gift Card Pocket (Flat Stitched Stationery) */
-.folio-pocket-slot {
-  padding: 1.5rem clamp(1.25rem, 3.5vw, 2rem);
-  background: linear-gradient(to bottom, var(--folio-left) 0 50%, var(--folio-right) 50% 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: var(--z-pocket);
-}
-
-.gift-pocket {
-  width: 100%;
-  max-width: 440px;
-  background: var(--folio-card);
-  border: 1px solid var(--spine-rule);
-  border-radius: var(--radius-frame);
-  padding: 9px;
-  transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
-}
-
-.gift-pocket.is-pulsed {
-  transform: translateY(-3px);
-  border-color: var(--accent-text);
-}
-
-.gift-pocket-inner {
-  border: 1px dashed var(--spine-rule);
-  border-radius: 5px;
-  padding: 1.35rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  text-align: center;
-}
-
-.gift-pocket-title {
-  font-size: clamp(1.4rem, 1.85vw, 1.7rem);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.02em;
-}
-
-.gift-pocket-selectors {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.65rem;
-  text-align: left;
-}
-
-@media (min-width: 460px) {
-  .gift-pocket-selectors {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.pocket-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.pocket-label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
-}
-
-.select-wrap {
-  position: relative;
-}
-
-.folio-select {
-  width: 100%;
-  appearance: none;
-  -webkit-appearance: none;
-  background: var(--folio-left);
-  border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-control);
-  padding: 0.65rem 1.85rem 0.65rem 0.65rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--ink-primary);
-  cursor: pointer;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.folio-select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.select-caret {
-  position: absolute;
-  right: 0.7rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: var(--ink-muted);
-}
-
-.gift-pocket-total {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.5rem;
-  padding-top: 0.25rem;
-  font-size: 0.9375rem;
-  color: var(--ink-secondary);
-}
-
-.gift-pocket-total strong {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.gift-pocket-cta {
-  width: 100%;
-}
-
-/* Desktop 3-column Folio Spread over continuous 50/50 background + central spine */
-@media (min-width: 1040px) {
-  .folio-opening {
-    background: linear-gradient(to right, var(--folio-left) 0 50%, var(--folio-right) 50% 100%);
-  }
-
-  .folio-opening::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 1px;
-    background: var(--spine-rule);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .folio-opening-grid {
-    max-width: var(--container-max);
-    margin-inline: auto;
-    grid-template-columns: minmax(0, 1fr) clamp(340px, 27.5vw, 404px) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .folio-page {
-    background: transparent;
-    border-top: 0;
-    padding: 1.75rem clamp(1.25rem, 2.2vw, 2rem) 1.75rem;
-    justify-content: flex-start;
-  }
-
-  .folio-page-left {
-    padding-right: clamp(1rem, 1.6vw, 1.5rem);
-  }
-
-  .folio-page-right {
-    padding-left: clamp(1rem, 1.6vw, 1.5rem);
-  }
-
-  .folio-pocket-slot {
-    background: transparent;
-    padding: 1.75rem 0.25rem 1.75rem;
-    align-items: flex-end;
-  }
-
-  .gift-pocket {
-    max-width: none;
-  }
-}
-
 /* ==========================================================================
-   SHARED FOLIO SECTIONS BELOW THE OPENING SPREAD
+   SHARED ALTERNATING CONSERVATORY SECTIONS
    ========================================================================== */
 .folio-section {
-  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 3.2vw, 2.5rem);
+  padding: clamp(3.75rem, 6.8vw, 6rem) clamp(1.25rem, 3.2vw, 2.5rem);
   border-bottom: 1px solid var(--spine-rule);
 }
 
-.folio-section-linen {
-  background: var(--folio-left);
+.folio-section-deep {
+  background: var(--ground-deep);
 }
 
-.folio-section-mist {
-  background: var(--folio-right);
+.folio-section-surface {
+  background: var(--ground-surface);
 }
 
 .section-heading-row {
@@ -848,15 +990,24 @@ button, input, select, textarea {
   margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
+@media (min-width: 960px) {
+  .section-heading-split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
 .section-title {
-  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-size: clamp(1.85rem, 2.6vw, 2.45rem);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
 
 .section-lead {
-  font-size: 1.0625rem;
+  margin-top: 0.65rem;
+  font-size: 1.03rem;
   color: var(--ink-secondary);
   max-width: 58ch;
   line-height: 1.62;
@@ -872,10 +1023,10 @@ button, input, select, textarea {
 }
 
 .filter-pill {
-  padding: 0.62rem 1.15rem;
+  padding: 0.6rem 1.1rem;
   border-radius: var(--radius-control);
   border: 1px solid var(--hairline-strong);
-  background: var(--folio-card);
+  background: var(--ground-card);
   color: var(--ink-secondary);
   font-size: 0.875rem;
   font-weight: 600;
@@ -896,7 +1047,7 @@ button, input, select, textarea {
 .filter-pill[aria-pressed="true"] {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
-  color: var(--folio-card);
+  color: var(--ground-deep);
 }
 
 .folio-catalog-grid {
@@ -931,17 +1082,17 @@ button, input, select, textarea {
 }
 
 .catalog-plate {
-  background: var(--folio-card);
+  background: var(--ground-deep);
   border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.22s ease, transform 0.22s var(--ease-out-expo);
+  transition: border-color 0.22s ease;
 }
 
 .catalog-plate:hover {
-  border-color: var(--ink-primary);
+  border-color: var(--hairline-strong);
 }
 
 .catalog-plate.is-hidden {
@@ -951,7 +1102,7 @@ button, input, select, textarea {
 .catalog-media {
   overflow: hidden;
   border-bottom: 1px solid var(--hairline);
-  background: var(--folio-left);
+  background: var(--ground-card);
 }
 
 .catalog-media img {
@@ -966,7 +1117,7 @@ button, input, select, textarea {
 }
 
 .catalog-body {
-  padding: 1.4rem 1.5rem;
+  padding: 1.35rem 1.45rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -983,7 +1134,7 @@ button, input, select, textarea {
 }
 
 .catalog-title {
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -1043,17 +1194,17 @@ button, input, select, textarea {
   color: var(--accent-ink);
 }
 
-/* Custom Budget Bouquet Stitched Strip */
+/* Stitched Custom Bouquet / Gift Bridge Strip */
 .custom-order-strip {
-  margin-top: 1.75rem;
-  background: var(--folio-card);
+  margin-top: 2rem;
+  background: var(--ground-card);
   border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   padding: 10px;
 }
 
 .custom-order-strip-inner {
-  border: 1px dashed var(--spine-rule);
+  border: 1px dashed var(--hairline-strong);
   border-radius: 5px;
   padding: clamp(1.35rem, 2.6vw, 2rem);
   display: flex;
@@ -1098,7 +1249,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   SECTION 3: FULL NAILS, SPA & KAHVI SPREAD (#spa)
+   SECTION 3: NAILS, SPA & KAHVI TEASER (#spa)
    ========================================================================== */
 .spa-spread {
   display: grid;
@@ -1116,12 +1267,12 @@ button, input, select, textarea {
 .spa-visual-stack {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .spa-room-figure {
   margin: 0;
-  background: var(--folio-card);
+  background: var(--ground-surface);
   border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   padding: 12px;
@@ -1142,7 +1293,70 @@ button, input, select, textarea {
   color: var(--ink-secondary);
 }
 
+/* Calm 3-Photo Nail Lookbook Teaser Box on Homepage */
+.lookbook-teaser-card {
+  background: var(--ground-surface);
+  border: 1px solid var(--spine-rule);
+  border-radius: var(--radius-frame);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lookbook-teaser-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lookbook-teaser-head h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.lookbook-teaser-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.lookbook-teaser-link:hover {
+  text-decoration: underline;
+}
+
+.lookbook-teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.lookbook-teaser-thumb {
+  display: block;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--ground-deep);
+}
+
+.lookbook-teaser-thumb img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.lookbook-teaser-thumb:hover img {
+  transform: scale(1.04);
+}
+
 .spa-ritual-notes {
+  margin-top: 0.25rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
@@ -1155,7 +1369,7 @@ button, input, select, textarea {
 }
 
 .ritual-card {
-  background: var(--folio-card);
+  background: var(--ground-surface);
   border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   padding: 1.25rem 1.35rem;
@@ -1219,7 +1433,7 @@ button, input, select, textarea {
 }
 
 .spa-detail-row:hover {
-  background-color: var(--folio-card);
+  background-color: var(--ground-surface);
 }
 
 @media (min-width: 640px) {
@@ -1257,10 +1471,183 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
+   DEDICATED SUB-PAGE: NAILS & SPA LOOKBOOK (nails.html)
+   ========================================================================== */
+.lookbook-hero {
+  background:
+    radial-gradient(45% 55% at 85% 22%, rgba(232, 120, 155, 0.11) 0%, rgba(232, 120, 155, 0) 70%),
+    var(--ground-deep);
+  border-bottom: 1px solid var(--spine-rule);
+  padding: clamp(2.25rem, 4.5vw, 3.75rem) clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+[data-theme="light"] .lookbook-hero {
+  background: var(--ground-deep);
+}
+
+.lookbook-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .lookbook-hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.lookbook-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.lookbook-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.lookbook-back-link:hover {
+  text-decoration: underline;
+}
+
+.lookbook-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.lookbook-hero-frame {
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background: var(--ground-surface);
+  max-width: 440px;
+  width: 100%;
+  justify-self: center;
+}
+
+@media (min-width: 960px) {
+  .lookbook-hero-frame {
+    justify-self: end;
+  }
+}
+
+.lookbook-hero-frame img {
+  width: 100%;
+  aspect-ratio: 3 / 3.6;
+  object-fit: cover;
+}
+
+.nail-gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 620px) {
+  .nail-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .nail-gallery-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.nail-plate {
+  background: var(--ground-deep);
+  border: 1px solid var(--spine-rule);
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease;
+}
+
+.nail-plate:hover {
+  border-color: var(--hairline-strong);
+}
+
+.nail-plate.is-hidden {
+  display: none;
+}
+
+.nail-plate-media {
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--ground-card);
+}
+
+.nail-plate-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.nail-plate:hover .nail-plate-media img {
+  transform: scale(1.03);
+}
+
+.nail-plate-body {
+  padding: 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.nail-plate-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.nail-plate-caption {
+  margin-top: 0.38rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+}
+
+.nail-plate-foot {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.nail-plate-price {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+#nail-menu .spa-ritual-notes {
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
    SECTION 4: OUR STORY (#about)
    ========================================================================== */
 .story-frame {
-  background: var(--folio-card);
+  background: var(--ground-deep);
   border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   padding: 12px;
@@ -1307,7 +1694,7 @@ button, input, select, textarea {
 }
 
 .story-text p {
-  font-size: 1.0625rem;
+  font-size: 1.05rem;
   color: var(--ink-secondary);
   line-height: 1.68;
   max-width: 60ch;
@@ -1347,7 +1734,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   SECTION 5: VISIT, HOURS & REQUEST LEDGER (#visit)
+   SECTION 5: VISIT, HOURS & LINEN-IVORY REQUEST PANEL (#visit)
    ========================================================================== */
 .visit-grid {
   display: grid;
@@ -1499,16 +1886,17 @@ a.contact-item:hover {
   color: var(--ink-muted);
 }
 
-/* Stitched Folio Order Form (Flat Stationery) */
+/* Tactile Linen-Ivory Request Panel (Echoes Hero Voucher Card) */
 .request-panel {
-  background: var(--folio-card);
-  border: 1px solid var(--spine-rule);
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
+  border: 1px solid var(--voucher-hairline);
   border-radius: var(--radius-frame);
   padding: 10px;
 }
 
 .request-panel-inner {
-  border: 1px dashed var(--hairline-strong);
+  border: 1px dashed var(--voucher-hairline);
   border-radius: 5px;
   padding: clamp(1.5rem, 3.2vw, 2.35rem);
 }
@@ -1516,12 +1904,13 @@ a.contact-item:hover {
 .request-panel-title {
   font-size: 1.55rem;
   font-weight: 600;
+  color: var(--voucher-ink);
 }
 
 .request-panel-lead {
   margin-top: 0.4rem;
   font-size: 0.9375rem;
-  color: var(--ink-secondary);
+  color: var(--voucher-secondary);
 }
 
 .inquiry-form {
@@ -1552,22 +1941,22 @@ a.contact-item:hover {
 .field-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--ink-primary);
+  color: var(--voucher-ink);
 }
 
 .field-input {
   width: 100%;
   padding: 0.8rem 0.95rem;
   border-radius: var(--radius-control);
-  border: 1px solid var(--hairline-strong);
-  background: var(--folio-left);
-  color: var(--ink-primary);
+  border: 1px solid var(--voucher-hairline-strong);
+  background: var(--voucher-field);
+  color: var(--voucher-ink);
   font-size: 0.9375rem;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .field-input::placeholder {
-  color: var(--ink-muted);
+  color: var(--voucher-muted);
   opacity: 1;
 }
 
@@ -1593,7 +1982,7 @@ textarea.field-input {
 
 .field-helper {
   font-size: 0.8125rem;
-  color: var(--ink-muted);
+  color: var(--voucher-muted);
 }
 
 .field-error {
@@ -1612,8 +2001,8 @@ textarea.field-input {
   gap: 0.7rem;
   padding: 1rem 1.15rem;
   border-radius: var(--radius-control);
-  background: var(--status-open-soft);
-  color: var(--status-open);
+  background: rgba(31, 110, 73, 0.12);
+  color: #19593B;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.5;
@@ -1623,10 +2012,10 @@ textarea.field-input {
 }
 
 /* ==========================================================================
-   FOLIO FOOTER
+   FOOTER
    ========================================================================== */
 .folio-footer {
-  background: var(--folio-left);
+  background: var(--ground-surface);
   padding: 2.25rem clamp(1.25rem, 3.2vw, 2.5rem);
 }
 
@@ -1647,7 +2036,7 @@ textarea.field-input {
 .footer-left {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 0.5rem 1.25rem;
 }
 
@@ -1673,7 +2062,7 @@ textarea.field-input {
 
 .campaign-reopen-btn {
   border: 1px solid var(--hairline-strong);
-  background: var(--folio-card);
+  background: var(--ground-deep);
   color: var(--ink-primary);
   padding: 0.5rem 0.95rem;
   border-radius: var(--radius-control);
@@ -1701,13 +2090,13 @@ textarea.field-input {
 }
 
 /* ==========================================================================
-   TOGGLEABLE SEASONAL CAMPAIGN POP-UP (Styled as Stitched Studio Folio Insert)
+   DESIGNER-MANAGED SEASONAL CAMPAIGN POP-UP (Linen-Ivory Stitched Insert)
    ========================================================================== */
 .campaign-backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
-  background: rgba(20, 27, 23, 0.56);
+  background: rgba(10, 14, 12, 0.68);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1727,8 +2116,9 @@ textarea.field-input {
 .campaign-dialog {
   width: 100%;
   max-width: 680px;
-  background: var(--folio-card);
-  border: 1px solid var(--spine-rule);
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
+  border: 1px solid var(--voucher-hairline);
   border-radius: var(--radius-frame);
   padding: 10px;
   box-shadow: var(--shadow-modal);
@@ -1747,7 +2137,7 @@ textarea.field-input {
 }
 
 .campaign-dialog-inner {
-  border: 1px dashed var(--spine-rule);
+  border: 1px dashed var(--voucher-hairline);
   border-radius: 5px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1761,7 +2151,7 @@ textarea.field-input {
 }
 
 .campaign-media {
-  background: var(--folio-left);
+  background: var(--ground-surface);
 }
 
 .campaign-media img {
@@ -1784,6 +2174,13 @@ textarea.field-input {
   position: absolute;
   top: 0.9rem;
   right: 0.9rem;
+  color: var(--voucher-ink);
+  border-color: var(--voucher-hairline-strong);
+}
+
+.campaign-close-btn:hover {
+  background: rgba(26, 34, 30, 0.08);
+  border-color: var(--voucher-ink);
 }
 
 .campaign-title {
@@ -1791,19 +2188,20 @@ textarea.field-input {
   font-weight: 600;
   line-height: 1.15;
   padding-right: 2.5rem;
+  color: var(--voucher-ink);
 }
 
 .campaign-body {
   font-size: 0.95rem;
-  color: var(--ink-secondary);
+  color: var(--voucher-secondary);
   line-height: 1.6;
 }
 
 .campaign-note {
   font-size: 0.8125rem;
-  color: var(--ink-muted);
+  color: var(--voucher-muted);
   padding-top: 0.75rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--voucher-hairline);
 }
 
 .campaign-actions {
@@ -1814,6 +2212,17 @@ textarea.field-input {
 
 .campaign-actions .btn {
   width: 100%;
+}
+
+.campaign-actions .btn-secondary {
+  background: #FFFFFF;
+  color: var(--voucher-ink);
+  border-color: var(--voucher-hairline-strong);
+}
+
+.campaign-actions .btn-secondary:hover {
+  background: #ECE6DA;
+  border-color: var(--voucher-ink);
 }
 
 /* ==========================================================================

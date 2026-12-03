@@ -1,30 +1,146 @@
 {
-  "enabled": true,
-  "showDelayMs": 1400,
-  "image": "/assets/images/celebrations-floral.jpg",
-  "imageAlt": {
-    "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
-    "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla"
-  },
-  "title": {
-    "en": "Seasonal Bouquet & Spa Gift Offer",
-    "fi": "Kauden kukka- & Spa-lahjaidea"
-  },
-  "body": {
-    "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
-    "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme."
-  },
-  "note": {
-    "en": "Available for walk-in pickup or advance reservation at our counter.",
-    "fi": "Saatavilla noudettavaksi tiskiltämme tai ennakkovarauksella."
-  },
-  "ctaLabel": {
-    "en": "Build 2-in-1 Gift Card",
-    "fi": "Kokoa 2-in-1 lahjakortti"
-  },
-  "prefillService": "giftcard",
-  "prefillNote": {
-    "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup date: ",
-    "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: "
+  "activeCampaign": "christmas",
+  "presets": {
+    "christmas": {
+      "enabled": true,
+      "showDelayMs": 1400,
+      "heroBanner": {
+        "enabled": true,
+        "label": {
+          "en": "Christmas Campaign",
+          "fi": "Joulukampanja"
+        },
+        "text": {
+          "en": "Holiday Amaryllis & Rose Bouquets paired with a Nail or Spa Gift Card, wrapped with silk ribbon in store.",
+          "fi": "Joulun amaryllis- & ruusukimput yhdessä Kynsi- tai Spa-lahjakortin kanssa, valmiina paketoituna myymälästä."
+        },
+        "ctaLabel": {
+          "en": "View Christmas Offer",
+          "fi": "Katso joulutarjous"
+        }
+      },
+      "popup": {
+        "image": "/assets/images/christmas-campaign.jpg",
+        "imageAlt": {
+          "en": "Nordic Christmas bouquet of crimson roses, red amaryllis, and spruce tied with burgundy silk ribbon beside a gift card envelope",
+          "fi": "Joulukimppu punaisista ruusuista, amarylliksestä ja havuista silkkirusetilla lahjakorttikuoren vieressä"
+        },
+        "title": {
+          "en": "Christmas Bouquet & Spa Gift Card",
+          "fi": "Joulun kukka- & Spa-lahjakortti"
+        },
+        "body": {
+          "en": "Pre-order a festive amaryllis & crimson rose bouquet paired with a Gel Manicure, Spa Pedicure, or Relaxing Massage voucher. Beautifully gift-wrapped with warm kahvi while you wait.",
+          "fi": "Tilaa ennakkoon juhlava amaryllis- ja ruusukimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti. Kauniisti lahjapaketoituna lämpimän kahvin kera."
+        },
+        "note": {
+          "en": "Holiday pre-orders open now. Reserve early for Christmas week pickup.",
+          "fi": "Joulun ennakkotilaukset ovat auki. Varaa noutoaika joulun pyhille hyvissä ajoin."
+        },
+        "ctaLabel": {
+          "en": "Reserve Christmas Gift Card",
+          "fi": "Varaa joululahjakortti"
+        },
+        "prefillService": "giftcard",
+        "prefillNote": {
+          "en": "Christmas Campaign request: Holiday Bouquet + Nail/Spa Gift Card. Preferred pickup date before Christmas: ",
+          "fi": "Joulukampanjapyyntö: Joulukimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä ennen joulua: "
+        }
+      }
+    },
+    "mothers-day": {
+      "enabled": true,
+      "showDelayMs": 1400,
+      "heroBanner": {
+        "enabled": true,
+        "label": {
+          "en": "Mother's Day Offer",
+          "fi": "Äitienpäivätarjous"
+        },
+        "text": {
+          "en": "Reserve hand-tied Mother's Day roses paired with a relaxing Spa Pedicure or Gel Manicure voucher.",
+          "fi": "Varaa äitienpäivän ruusukimppu yhdessä rentouttavan jalkahoidon tai kestolakkauksen lahjakortin kanssa."
+        },
+        "ctaLabel": {
+          "en": "View Offer",
+          "fi": "Katso tarjous"
+        }
+      },
+      "popup": {
+        "image": "/assets/images/celebrations-floral.jpg",
+        "imageAlt": {
+          "en": "Mother's Day garden rose bouquet tied with silk ribbon",
+          "fi": "Äitienpäivän ruusukimppu silkkirusetilla"
+        },
+        "title": {
+          "en": "Mother's Day 2-in-1 Gift Set",
+          "fi": "Äitienpäivän 2-in-1 lahjasetti"
+        },
+        "body": {
+          "en": "Surprise Mom with fresh hand-tied roses and a quiet Nail or Spa Gift Card from our studio. Ready for walk-in pickup or pre-order.",
+          "fi": "Yllätä äiti tuoreella ruusukimpulla sekä rauhallisella Kynsi- tai Spa-lahjakortilla. Saatavilla ennakkotilauksella ja noudolla."
+        },
+        "note": {
+          "en": "Pre-order early for Mother's Day weekend pickup.",
+          "fi": "Tee ennakkotilaus ajoissa äitienpäiväviikonlopun noutoa varten."
+        },
+        "ctaLabel": {
+          "en": "Reserve Mother's Day Set",
+          "fi": "Varaa äitienpäivälahja"
+        },
+        "prefillService": "giftcard",
+        "prefillNote": {
+          "en": "Mother's Day 2-in-1 Gift Set inquiry: Bouquet + Nail/Spa Gift Card. Preferred pickup date: ",
+          "fi": "Äitienpäivän 2-in-1 lahjasettipyyntö: Kukkakimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä: "
+        }
+      }
+    },
+    "seasonal-default": {
+      "enabled": true,
+      "showDelayMs": 1400,
+      "heroBanner": {
+        "enabled": false,
+        "label": {
+          "en": "Seasonal Offer",
+          "fi": "Kausikampanja"
+        },
+        "text": {
+          "en": "Pair any freshly wrapped seasonal bouquet with a Nail or Spa Gift Card in one visit.",
+          "fi": "Yhdistä tuore kukkakimppu ja Kynsi- tai Spa-lahjakortti yhdellä käynnillä."
+        },
+        "ctaLabel": {
+          "en": "See Offer",
+          "fi": "Katso tarjous"
+        }
+      },
+      "popup": {
+        "image": "/assets/images/celebrations-floral.jpg",
+        "imageAlt": {
+          "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
+          "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla"
+        },
+        "title": {
+          "en": "Seasonal Bouquet & Spa Gift Offer",
+          "fi": "Kauden kukka- & Spa-lahjaidea"
+        },
+        "body": {
+          "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
+          "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme."
+        },
+        "note": {
+          "en": "Available for walk-in pickup or advance reservation at our counter.",
+          "fi": "Saatavilla noudettavaksi tiskiltämme tai ennakkovarauksella."
+        },
+        "ctaLabel": {
+          "en": "Build 2-in-1 Gift Card",
+          "fi": "Kokoa 2-in-1 lahjakortti"
+        },
+        "prefillService": "giftcard",
+        "prefillNote": {
+          "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup date: ",
+          "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: "
+        }
+      }
+    }
   }
 }

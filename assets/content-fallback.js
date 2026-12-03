@@ -1,7 +1,4 @@
-/* Offline fallback mirror of data/*.json for file:// previews.
- * On any live web host (Cloudflare Pages, Netlify, GitHub Pages, localhost),
- * assets/app.js fetches ./data/*.json directly so Pages CMS edits show immediately.
- */
+/* Offline fallback mirror of data/*.json for file:// previews. */
 window.AAVA_FALLBACK_CONTENT = {
   "meta": {
     "brandName": "Aava Floristi & Spa",
@@ -58,33 +55,149 @@ window.AAVA_FALLBACK_CONTENT = {
     ]
   },
   "campaignPopup": {
-    "enabled": true,
-    "showDelayMs": 1400,
-    "image": "/assets/images/celebrations-floral.jpg",
-    "imageAlt": {
-      "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
-      "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla"
-    },
-    "title": {
-      "en": "Seasonal Bouquet & Spa Gift Offer",
-      "fi": "Kauden kukka- & Spa-lahjaidea"
-    },
-    "body": {
-      "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
-      "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme."
-    },
-    "note": {
-      "en": "Available for walk-in pickup or advance reservation at our counter.",
-      "fi": "Saatavilla noudettavaksi tiskiltämme tai ennakkovarauksella."
-    },
-    "ctaLabel": {
-      "en": "Build 2-in-1 Gift Card",
-      "fi": "Kokoa 2-in-1 lahjakortti"
-    },
-    "prefillService": "giftcard",
-    "prefillNote": {
-      "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup date: ",
-      "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: "
+    "activeCampaign": "christmas",
+    "presets": {
+      "christmas": {
+        "enabled": true,
+        "showDelayMs": 1400,
+        "heroBanner": {
+          "enabled": true,
+          "label": {
+            "en": "Christmas Campaign",
+            "fi": "Joulukampanja"
+          },
+          "text": {
+            "en": "Holiday Amaryllis & Rose Bouquets paired with a Nail or Spa Gift Card, wrapped with silk ribbon in store.",
+            "fi": "Joulun amaryllis- & ruusukimput yhdessä Kynsi- tai Spa-lahjakortin kanssa, valmiina paketoituna myymälästä."
+          },
+          "ctaLabel": {
+            "en": "View Christmas Offer",
+            "fi": "Katso joulutarjous"
+          }
+        },
+        "popup": {
+          "image": "/assets/images/christmas-campaign.jpg",
+          "imageAlt": {
+            "en": "Nordic Christmas bouquet of crimson roses, red amaryllis, and spruce tied with burgundy silk ribbon beside a gift card envelope",
+            "fi": "Joulukimppu punaisista ruusuista, amarylliksestä ja havuista silkkirusetilla lahjakorttikuoren vieressä"
+          },
+          "title": {
+            "en": "Christmas Bouquet & Spa Gift Card",
+            "fi": "Joulun kukka- & Spa-lahjakortti"
+          },
+          "body": {
+            "en": "Pre-order a festive amaryllis & crimson rose bouquet paired with a Gel Manicure, Spa Pedicure, or Relaxing Massage voucher. Beautifully gift-wrapped with warm kahvi while you wait.",
+            "fi": "Tilaa ennakkoon juhlava amaryllis- ja ruusukimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti. Kauniisti lahjapaketoituna lämpimän kahvin kera."
+          },
+          "note": {
+            "en": "Holiday pre-orders open now. Reserve early for Christmas week pickup.",
+            "fi": "Joulun ennakkotilaukset ovat auki. Varaa noutoaika joulun pyhille hyvissä ajoin."
+          },
+          "ctaLabel": {
+            "en": "Reserve Christmas Gift Card",
+            "fi": "Varaa joululahjakortti"
+          },
+          "prefillService": "giftcard",
+          "prefillNote": {
+            "en": "Christmas Campaign request: Holiday Bouquet + Nail/Spa Gift Card. Preferred pickup date before Christmas: ",
+            "fi": "Joulukampanjapyyntö: Joulukimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä ennen joulua: "
+          }
+        }
+      },
+      "mothers-day": {
+        "enabled": true,
+        "showDelayMs": 1400,
+        "heroBanner": {
+          "enabled": true,
+          "label": {
+            "en": "Mother's Day Offer",
+            "fi": "Äitienpäivätarjous"
+          },
+          "text": {
+            "en": "Reserve hand-tied Mother's Day roses paired with a relaxing Spa Pedicure or Gel Manicure voucher.",
+            "fi": "Varaa äitienpäivän ruusukimppu yhdessä rentouttavan jalkahoidon tai kestolakkauksen lahjakortin kanssa."
+          },
+          "ctaLabel": {
+            "en": "View Offer",
+            "fi": "Katso tarjous"
+          }
+        },
+        "popup": {
+          "image": "/assets/images/celebrations-floral.jpg",
+          "imageAlt": {
+            "en": "Mother's Day garden rose bouquet tied with silk ribbon",
+            "fi": "Äitienpäivän ruusukimppu silkkirusetilla"
+          },
+          "title": {
+            "en": "Mother's Day 2-in-1 Gift Set",
+            "fi": "Äitienpäivän 2-in-1 lahjasetti"
+          },
+          "body": {
+            "en": "Surprise Mom with fresh hand-tied roses and a quiet Nail or Spa Gift Card from our studio. Ready for walk-in pickup or pre-order.",
+            "fi": "Yllätä äiti tuoreella ruusukimpulla sekä rauhallisella Kynsi- tai Spa-lahjakortilla. Saatavilla ennakkotilauksella ja noudolla."
+          },
+          "note": {
+            "en": "Pre-order early for Mother's Day weekend pickup.",
+            "fi": "Tee ennakkotilaus ajoissa äitienpäiväviikonlopun noutoa varten."
+          },
+          "ctaLabel": {
+            "en": "Reserve Mother's Day Set",
+            "fi": "Varaa äitienpäivälahja"
+          },
+          "prefillService": "giftcard",
+          "prefillNote": {
+            "en": "Mother's Day 2-in-1 Gift Set inquiry: Bouquet + Nail/Spa Gift Card. Preferred pickup date: ",
+            "fi": "Äitienpäivän 2-in-1 lahjasettipyyntö: Kukkakimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä: "
+          }
+        }
+      },
+      "seasonal-default": {
+        "enabled": true,
+        "showDelayMs": 1400,
+        "heroBanner": {
+          "enabled": false,
+          "label": {
+            "en": "Seasonal Offer",
+            "fi": "Kausikampanja"
+          },
+          "text": {
+            "en": "Pair any freshly wrapped seasonal bouquet with a Nail or Spa Gift Card in one visit.",
+            "fi": "Yhdistä tuore kukkakimppu ja Kynsi- tai Spa-lahjakortti yhdellä käynnillä."
+          },
+          "ctaLabel": {
+            "en": "See Offer",
+            "fi": "Katso tarjous"
+          }
+        },
+        "popup": {
+          "image": "/assets/images/celebrations-floral.jpg",
+          "imageAlt": {
+            "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
+            "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla"
+          },
+          "title": {
+            "en": "Seasonal Bouquet & Spa Gift Offer",
+            "fi": "Kauden kukka- & Spa-lahjaidea"
+          },
+          "body": {
+            "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
+            "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme."
+          },
+          "note": {
+            "en": "Available for walk-in pickup or advance reservation at our counter.",
+            "fi": "Saatavilla noudettavaksi tiskiltämme tai ennakkovarauksella."
+          },
+          "ctaLabel": {
+            "en": "Build 2-in-1 Gift Card",
+            "fi": "Kokoa 2-in-1 lahjakortti"
+          },
+          "prefillService": "giftcard",
+          "prefillNote": {
+            "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup date: ",
+            "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: "
+          }
+        }
+      }
     }
   },
   "folioTabs": [
@@ -290,15 +403,20 @@ window.AAVA_FALLBACK_CONTENT = {
     }
   ],
   "spa": {
-    "heroImage": "/assets/images/nails-spa-kahvi.jpg",
+    "heroImage": "/assets/images/nail-berry-kahvi.jpg",
     "heroImageAlt": {
-      "en": "Glossy sheer-rose manicured hands holding a stoneware cup of warm coffee beside eucalyptus",
-      "fi": "Huolitellut geelikynnet lämpimän kahvikupin ja eukalyptuksen oksan äärellä"
+      "en": "Glossy berry-burgundy manicured hands cradling a stoneware cup of warm coffee by candlelight",
+      "fi": "Kiiltävät marjanpunaiset geelikynnet keraamisen kahvikupin ympärillä kynttilänvalossa"
     },
     "roomImage": "/assets/images/spa-massage-room.jpg",
     "roomImageAlt": {
       "en": "Serene Scandinavian spa corner with folded grey linen towels, botanical oil bottle, massage stones, and eucalyptus",
       "fi": "Rauhallinen skandinaavinen hoitohuone pellavapyyhkeineen, hierontaöljyineen ja eukalyptuksineen"
+    },
+    "studioImage": "/assets/images/nail-studio-corner.jpg",
+    "studioImageAlt": {
+      "en": "Candlelit Nordic manicure table at twilight with linen armrest, white ranunculus, and neutral gel polish bottles",
+      "fi": "Kynttilänvaloinen kynsistudiopöytä pellavatyynyllä, valkoisilla leinikeillä ja neutraaleilla geelilakoilla"
     },
     "treatments": [
       {
@@ -366,6 +484,160 @@ window.AAVA_FALLBACK_CONTENT = {
         "description": {
           "en": "Unhurried back, neck, and shoulder release with botanical aroma oils.",
           "fi": "Selkä-, niska- ja hartiahieronta rauhoittavilla öljyillä."
+        },
+        "price": "45€ / 45 min"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "sheer-rose-almond",
+        "category": "gel-nails",
+        "serviceOption": "nails",
+        "image": "/assets/images/nail-sheer-rose.jpg",
+        "imageAlt": {
+          "en": "Glossy sheer milky-rose almond gel nail extensions resting on warm linen beside a blush garden rose",
+          "fi": "Kiiltävät maitoroosat mantelinmuotoiset geelikynnet pellavalla roosan ruusun vieressä"
+        },
+        "title": {
+          "en": "Sheer Milky-Rose Almond",
+          "fi": "Maitoroosa geelikynsi"
+        },
+        "caption": {
+          "en": "Translucent milky-rose builder gel shaped into a soft almond silhouette with clean cuticle finish.",
+          "fi": "Luonnollinen, läpikuultava maitoroosa rakennegeeli pehmeään mantelinmuotoon viilattuna."
+        },
+        "price": "55€ - 75€"
+      },
+      {
+        "id": "nordic-micro-french",
+        "category": "manicure",
+        "serviceOption": "nails",
+        "image": "/assets/images/nail-micro-french.jpg",
+        "imageAlt": {
+          "en": "Minimalist micro-French gel manicure holding a fresh sprig of silver-green eucalyptus",
+          "fi": "Minimalistinen ranskalainen kestolakkaus tuoreen eukalyptuksen oksan kanssa"
+        },
+        "title": {
+          "en": "Nordic Micro-French",
+          "fi": "Hienostunut ranskalainen"
+        },
+        "caption": {
+          "en": "Sheer blush base with whisper-thin ivory tips on natural short-medium oval nails.",
+          "fi": "Luonnollinen vaaleanpunainen pohja ja erittäin siro norsunluunvalkoinen kärki luonnonkynnelle."
+        },
+        "price": "45€ - 55€"
+      },
+      {
+        "id": "winter-berry-kahvi",
+        "category": "manicure",
+        "serviceOption": "nails",
+        "image": "/assets/images/nail-berry-kahvi.jpg",
+        "imageAlt": {
+          "en": "Glossy deep berry-rose burgundy gel manicure cradling a stoneware cup of dark coffee by candlelight",
+          "fi": "Kiiltävä tumma marjanpunainen kestolakkaus keraamisen kahvikupin ympärillä kynttilänvalossa"
+        },
+        "title": {
+          "en": "Winter Berry & Kahvi",
+          "fi": "Talven marjanpunainen"
+        },
+        "caption": {
+          "en": "Rich glossy berry-burgundy gel polish paired with warm freshly brewed kahvi at our nail table.",
+          "fi": "Täyteläinen ja kiiltävä marjanpunainen kestolakkaus, jonka aikana nautit lämpimän kupillisen kahvia."
+        },
+        "price": "40€ - 50€"
+      },
+      {
+        "id": "glazed-champagne-pearl",
+        "category": "gel-nails",
+        "serviceOption": "nails",
+        "image": "/assets/images/nail-pearl-glaze.jpg",
+        "imageAlt": {
+          "en": "Luminous glazed-pearl champagne gel extensions beside a linen towel and amber botanical cuticle oil",
+          "fi": "Helmiäishohtoiset samppanjan sävyiset geelikynnet pellavapyyhkeen ja kynsinauhaöljyn vieressä"
+        },
+        "title": {
+          "en": "Glazed Champagne Pearl",
+          "fi": "Samppanjan helmiäiskiilto"
+        },
+        "caption": {
+          "en": "Luminous satin-pearl glaze over sculpted extensions, finished with botanical cuticle oil.",
+          "fi": "Kuulas helmiäishohde rakennekynnellä, viimeisteltynä ravitsevalla kasvipohjaisella kynsinauhaöljyllä."
+        },
+        "price": "60€ - 75€"
+      },
+      {
+        "id": "botanical-spa-pedicure",
+        "category": "pedicure-spa",
+        "serviceOption": "nails",
+        "image": "/assets/images/nail-spa-pedicure.jpg",
+        "imageAlt": {
+          "en": "Steaming ceramic foot bath filled with eucalyptus leaves and blush rose petals beside folded waffle linen towels",
+          "fi": "Lämmin keraaminen jalkakylpy eukalyptuksen lehdillä ja ruusun terälehdillä pyyhkeiden vieressä"
+        },
+        "title": {
+          "en": "Botanical Rose & Eucalyptus Pedicure",
+          "fi": "Kasvikylpy & Rentouttava jalkahoito"
+        },
+        "caption": {
+          "en": "Warm herbal soak with eucalyptus and rose petals, gentle skin care, soothing foot massage, and polish.",
+          "fi": "Lämmin yrtti- ja ruusujalkakylpy, huolellinen ihonhoito, rentouttava hieronta ja siisti lakkaus."
+        },
+        "price": "55€"
+      },
+      {
+        "id": "evening-nail-sanctuary",
+        "category": "pedicure-spa",
+        "serviceOption": "nails",
+        "image": "/assets/images/nail-studio-corner.jpg",
+        "imageAlt": {
+          "en": "Warm oak manicure table at twilight with linen armrest, white ranunculus, and soft table lamp",
+          "fi": "Tunnelmallinen puinen kynsistudiopöytä hämärän aikaan kukkien ja lämpimän valaisimen loisteessa"
+        },
+        "title": {
+          "en": "Quiet Sanctuary Behind the Flowers",
+          "fi": "Rauhallinen hoitonurkkaus kukkien takana"
+        },
+        "caption": {
+          "en": "Unhurried one-to-one appointments surrounded by greenery, fresh flowers, and soft evening light.",
+          "fi": "Kiireetön ja yksilöllinen hoitohetki viherkasvien, leikkokukkien ja rauhallisen tunnelman keskellä."
+        },
+        "price": "Walk-in & Booking"
+      },
+      {
+        "id": "sheer-blush-kahvi-ritual",
+        "category": "manicure",
+        "serviceOption": "nails",
+        "image": "/assets/images/nails-spa-kahvi.jpg",
+        "imageAlt": {
+          "en": "Sheer natural pink manicured hands holding a warm ceramic cup of coffee beside eucalyptus",
+          "fi": "Luonnollisen vaaleanpunaiset geelikynnet lämpimän kahvikupin ja eukalyptuksen äärellä"
+        },
+        "title": {
+          "en": "Natural Sheer Blush & Kahvi",
+          "fi": "Luonnollinen roosa & kahvihetki"
+        },
+        "caption": {
+          "en": "Clean everyday sheer pink manicure designed for effortless growth and lasting shine.",
+          "fi": "Huoliteltu ja ajaton luonnollinen kestolakkaus, joka kasvaa siististi ja kestää arjessa."
+        },
+        "price": "40€ - 50€"
+      },
+      {
+        "id": "quiet-spa-massage-room",
+        "category": "pedicure-spa",
+        "serviceOption": "spa",
+        "image": "/assets/images/spa-massage-room.jpg",
+        "imageAlt": {
+          "en": "Calm Scandinavian spa room with folded grey linen towels, botanical aroma oil, massage stones, and eucalyptus",
+          "fi": "Rauhallinen skandinaavinen hierontahuone pellavapyyhkeineen, hierontaöljyineen ja lämpimine kivineen"
+        },
+        "title": {
+          "en": "Aroma Back, Neck & Shoulder Massage",
+          "fi": "Aromahieronta selälle & hartioille"
+        },
+        "caption": {
+          "en": "45 minutes of calm muscular tension release with botanical oils in our private back room.",
+          "fi": "45 minuutin rauhoittava selkä-, niska- ja hartiahieronta luonnonöljyillä omassa hoitohuoneessamme."
         },
         "price": "45€ / 45 min"
       }

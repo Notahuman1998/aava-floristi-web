@@ -357,6 +357,57 @@ content:
           - name: fi
             label: Finnish (Suomi)
             type: string
+      - name: gallery
+        label: Nail & Spa Lookbook Gallery (nails.html)
+        description: Portfolio photos shown on the dedicated Nails & Spa Lookbook page.
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Photo Key
+            type: string
+          - name: category
+            label: Lookbook Filter Category
+            type: select
+            default: manicure
+            options:
+              values: [gel-nails, manicure, pedicure-spa]
+          - name: serviceOption
+            label: Booking Form Category
+            type: select
+            default: nails
+            options:
+              values: [nails, spa]
+          - name: image
+            label: Lookbook Photo
+            type: image
+            required: true
+          - name: title
+            label: Style Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: caption
+            label: Short Style Description
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+              - name: fi
+                label: Finnish (Suomi)
+                type: text
+          - name: price
+            label: Guide Price (e.g. 45€ - 55€)
+            type: string
       - name: treatments
         label: Treatments & Sample Guide Prices
         type: object
@@ -412,6 +463,59 @@ content:
             label: Sample Guide Price (e.g. 55€ or 40€ - 50€)
             type: string
             required: true
+      - name: gallery
+        label: Nail & Spa Lookbook Gallery (nails.html)
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Look Key
+            type: string
+          - name: category
+            label: Lookbook Filter Category
+            type: select
+            default: manicure
+            options:
+              values: [extensions, manicure, pedicure, sanctuary]
+          - name: image
+            label: Nail or Spa Photo
+            type: image
+            required: true
+          - name: imageAlt
+            label: Photo Description (Accessibility)
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+          - name: title
+            label: Look Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: tag
+            label: Price or Note Tag
+            type: object
+            fields:
+              - name: en
+                label: English (e.g. 55€ - 75€)
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
 
   - name: gift_story
     label: 2-in-1 Gift Card & Story Photo

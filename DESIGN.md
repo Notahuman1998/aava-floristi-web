@@ -1,37 +1,45 @@
 ---
 name: Aava Floristi & Spa
-description: Tactile double-sided Studio Menu Folio pairing warm linen-cream floristry with eucalyptus-mist nail and spa care.
+description: Nordic Evening Conservatory — deep forest-espresso twilight ground pairing warm ivory serif floristry with stitched linen-ivory 2-in-1 Gift Card stationery and a dedicated Nails & Spa Lookbook sub-page.
 colors:
-  berry-rose: "#B9355E"
-  berry-rose-deep: "#9B284C"
+  berry-rose: "#A82E55"
+  berry-rose-deep: "#8E2346"
+  conservatory-rose: "#F08DAE"
+  floristi-glow: "#E8789B"
   berry-rose-ink: "#9E264E"
+  forest-espresso: "#151A17"
+  conservatory-moss: "#1B221E"
+  conservatory-elevated: "#232C27"
+  conservatory-card: "#1A211D"
+  banner-evergreen: "#1E2C24"
+  warm-ivory: "#F5F1E8"
+  eucalyptus-ash: "#C5CEC7"
+  muted-sage-ash: "#9BA79F"
+  linen-voucher: "#F4EFE6"
   linen-cream: "#F3EFE7"
-  eucalyptus-mist: "#DCE6DF"
+  eucalyptus-mist: "#E4ECE6"
   voucher-paper: "#FAF8F3"
   pine-ink: "#1A221E"
   slate-pine: "#3C4A43"
   muted-sage-ink: "#505F57"
-  dark-linen: "#191B18"
-  dark-eucalyptus: "#141E1A"
-  camellia-rose: "#E3658F"
-  status-open: "#1F6E49"
-  status-error: "#B2243B"
+  status-open: "#5DD196"
+  status-error: "#C22A42"
 typography:
   display:
     fontFamily: "'Brygada 1918', Georgia, serif"
-    fontSize: "2.75rem"
+    fontSize: "4.15rem"
     fontWeight: 700
-    lineHeight: 1.06
+    lineHeight: 1.03
     letterSpacing: "-0.028em"
   headline:
     fontFamily: "'Brygada 1918', Georgia, serif"
-    fontSize: "1.75rem"
+    fontSize: "1.65rem"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   title:
     fontFamily: "'Brygada 1918', Georgia, serif"
-    fontSize: "1.35rem"
+    fontSize: "1.32rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.015em"
@@ -48,6 +56,8 @@ typography:
     lineHeight: 1.2
     letterSpacing: "0em"
 rounded:
+  inset: "4px"
+  stitch: "5px"
   control: "6px"
   frame: "8px"
   pill: "9999px"
@@ -86,9 +96,9 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Studio Menu Folio"**
+**Creative North Star: "Nordic Evening Conservatory" (`redesign-v3`)**
 
-Aava Floristi & Spa is designed as a tactile, double-sided Helsinki studio menu laid flat open on a counter. Instead of separating a flower boutique and a nail/spa studio into unrelated templates, the two businesses occupy opposing paper stocks across a crisp central spine—Warm Linen Cream on the floral side and Calm Eucalyptus Mist on the spa and kahvi side—united by stitched voucher pockets for combined 2-in-1 Gift Cards and seasonal offers.
+Aava Floristi & Spa opens inside a calm twilight Finnish flower conservatory: deep forest-espresso ground (`#151A17`), monumental warm ivory display serif (`Brygada 1918`), tactile linen-ivory (`#F4EFE6`) stitched 2-in-1 Gift Card stationery, an overlapping floral + candlelit kahvi/nails collage, and a subtle pink `Floristi` beacon dot. An optional **Daylight Conservatory** toggle switches surfaces cleanly to warm linen (`#F3EFE7`) and pale sage (`#E4ECE6`), while the dedicated **`nails.html` Lookbook** houses the 8-photo nail and spa gallery so the main flower page remains calm and focused.
 
 The system favors printed editorial restraint over SaaS chrome. Hierarchy comes from expressive high-contrast serif display headings paired with crisp Nordic grotesque tabular ledgers, flat hairline borders, and tactile press-impression states. It explicitly rejects generic glowing neon gradients, raw emoji icons, decorative section kickers/eyebrows, and nested glossy cards.
 
@@ -171,7 +181,7 @@ Sharp-tactile paper geometry locked to two tight corner radii: outer frames, cat
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep all editable shop copy, photos, prices, hours, and campaign pop-up toggles inside `data/*.json` managed by Pages CMS (`.pages.yml`), with `assets/content-fallback.js` synced for offline `file://` preview.
+- **Do** keep everyday shop data (`shop.json`, `flowers.json`, `spa.json`, `gift-story.json`) editable in place via Owner Edit Mode (including `nails.html?edit=1`) while keeping `data/campaign.json` designer-managed, and keep `assets/content-fallback.js` synced for offline `file://` preview.
 - **Do** maintain full Finnish (`FI`) and English (`EN`) parity across every heading, button, placeholder, error message, and campaign pop-up string.
 - **Do** preserve `>= 12px` internal padding directly on every bordered or tinted container and keep `tabular-nums` on all prices and opening hours.
 - **Do** keep all photography clean and un-stamped—never overlay price badges or category pills on top of photos.

@@ -12,19 +12,19 @@ body.aava-edit-active {
   border-radius: 4px;
   cursor: text;
   transition: background-color 0.16s ease, outline-color 0.16s ease;
-  outline: 1.5px dashed rgba(185, 53, 94, 0.34);
+  outline: 1.5px dashed rgba(240, 141, 174, 0.45);
   outline-offset: 3px;
 }
 
 .aava-editable:hover {
-  outline-color: var(--accent, #B9355E);
-  background-color: rgba(185, 53, 94, 0.06);
+  outline-color: var(--accent-glow, #F08DAE);
+  background-color: rgba(240, 141, 174, 0.10);
 }
 
 .aava-editable:focus {
-  outline: 2px solid var(--accent, #B9355E);
+  outline: 2px solid var(--accent-glow, #F08DAE);
   outline-offset: 3px;
-  background-color: rgba(185, 53, 94, 0.09);
+  background-color: rgba(240, 141, 174, 0.14);
 }
 
 /* Photo Replace Overlay Button */
@@ -69,11 +69,11 @@ body.aava-edit-active {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: var(--folio-hover, #EAE4D8);
-  border-bottom: 1px solid var(--hairline, rgba(26, 34, 30, 0.14));
+  background: var(--ground-elevated, #222B26);
+  border-bottom: 1px solid var(--hairline, rgba(245, 241, 232, 0.14));
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--ink-secondary, #3C4A43);
+  color: var(--ink-secondary, #C5CEC7);
 }
 
 .aava-card-cats {
@@ -88,9 +88,9 @@ body.aava-edit-active {
   font-family: var(--font-body, sans-serif);
   font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--ink-primary, #1A221E);
-  background: var(--folio-card, #FAF8F3);
-  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.28));
+  color: var(--ink-primary, #F5F1E8);
+  background: var(--ground-deep, #151A17);
+  border: 1px solid var(--hairline-strong, rgba(245, 241, 232, 0.24));
   border-radius: 5px;
   padding: 0.25rem 0.45rem;
 }
@@ -113,9 +113,9 @@ body.aava-edit-active {
   gap: 0.35rem;
   padding: 0.32rem 0.65rem;
   border-radius: 5px;
-  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.28));
-  background: var(--folio-card, #FAF8F3);
-  color: var(--ink-primary, #1A221E);
+  border: 1px solid var(--hairline-strong, rgba(245, 241, 232, 0.24));
+  background: var(--ground-deep, #151A17);
+  color: var(--ink-primary, #F5F1E8);
   font-family: var(--font-body, sans-serif);
   font-size: 0.78rem;
   font-weight: 600;
@@ -123,15 +123,26 @@ body.aava-edit-active {
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
+.gift-pocket .aava-mini-btn {
+  background: #FFFFFF;
+  color: #1A221E;
+  border-color: rgba(26, 34, 30, 0.28);
+}
+
 .aava-mini-btn:hover {
-  border-color: var(--accent, #B9355E);
-  color: var(--accent-text, #9E264E);
+  border-color: var(--accent-glow, #F08DAE);
+  color: var(--accent-text, #F08DAE);
+}
+
+.gift-pocket .aava-mini-btn:hover {
+  border-color: #9E264E;
+  color: #9E264E;
 }
 
 .aava-mini-btn-danger:hover {
-  border-color: #B2243B;
-  background: rgba(178, 36, 59, 0.08);
-  color: #B2243B;
+  border-color: #F27286;
+  background: rgba(242, 114, 134, 0.14);
+  color: #F27286;
 }
 
 .aava-add-row {
@@ -146,9 +157,9 @@ body.aava-edit-active {
   gap: 0.45rem;
   padding: 0.65rem 1.15rem;
   border-radius: 6px;
-  border: 1.5px dashed var(--accent, #B9355E);
-  background: rgba(185, 53, 94, 0.05);
-  color: var(--accent-text, #9E264E);
+  border: 1.5px dashed var(--accent-text, #F08DAE);
+  background: var(--accent-soft, rgba(232, 120, 155, 0.12));
+  color: var(--accent-text, #F08DAE);
   font-family: var(--font-body, sans-serif);
   font-size: 0.875rem;
   font-weight: 600;
@@ -157,7 +168,7 @@ body.aava-edit-active {
 }
 
 .aava-add-btn:hover {
-  background: rgba(185, 53, 94, 0.12);
+  background: rgba(232, 120, 155, 0.22);
 }
 
 .aava-pocket-edit-wrap {
@@ -311,12 +322,12 @@ body.aava-edit-active {
 .aava-modal-card {
   width: 100%;
   max-width: 440px;
-  background: var(--folio-card, #FAF8F3);
-  color: var(--ink-primary, #1A221E);
-  border: 1px solid var(--spine-rule, rgba(26, 34, 30, 0.24));
+  background: var(--voucher-paper, #F4EFE6);
+  color: var(--voucher-ink, #1A221E);
+  border: 1px solid var(--voucher-hairline, rgba(26, 34, 30, 0.24));
   border-radius: 8px;
   padding: 10px;
-  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.48);
 }
 
 .aava-modal-card-wide {
@@ -326,7 +337,7 @@ body.aava-edit-active {
 }
 
 .aava-modal-inner {
-  border: 1px dashed var(--spine-rule, rgba(26, 34, 30, 0.24));
+  border: 1px dashed var(--voucher-hairline, rgba(26, 34, 30, 0.24));
   border-radius: 5px;
   padding: 1.5rem;
   display: flex;
@@ -339,11 +350,12 @@ body.aava-edit-active {
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.15;
+  color: #1A221E;
 }
 
 .aava-modal-desc {
   font-size: 0.9rem;
-  color: var(--ink-secondary, #3C4A43);
+  color: #3E4B44;
   line-height: 1.5;
 }
 
@@ -351,9 +363,9 @@ body.aava-edit-active {
   width: 100%;
   padding: 0.72rem 0.85rem;
   border-radius: 6px;
-  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.28));
-  background: var(--folio-left, #F3EFE7);
-  color: var(--ink-primary, #1A221E);
+  border: 1px solid rgba(26, 34, 30, 0.28);
+  background: #FFFFFF;
+  color: #1A221E;
   font-family: var(--font-body, sans-serif);
   font-size: 0.95rem;
 }

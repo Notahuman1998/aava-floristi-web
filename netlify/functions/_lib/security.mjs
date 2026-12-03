@@ -5,9 +5,10 @@ export const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 export const MAX_IMAGE_BYTES = Math.floor(2.5 * 1024 * 1024); // 2.5 MB
 export const MAX_IMAGES_PER_PUBLISH = 10;
 
+// Strictly allow-listed everyday shop content files for Owner Edit Mode.
+// Seasonal campaigns (data/campaign.json) are managed separately by the designer.
 export const ALLOWED_JSON_FILES = new Set([
   "data/shop.json",
-  "data/campaign.json",
   "data/flowers.json",
   "data/spa.json",
   "data/gift-story.json",

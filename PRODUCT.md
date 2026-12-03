@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS (no WordPress, no heavy framework), structured around modular `data/*.json` files managed by Pages CMS (`.pages.yml`) and a built-in toggleable seasonal Campaign Pop-up, ready for free static hosting (Cloudflare Pages / Netlify) without changing the design.
+Static HTML/CSS/JS (no WordPress, no heavy framework), structured around modular `data/*.json` files managed by Netlify On-Page Owner Edit Mode (everyday content) and Pages CMS / Git presets (seasonal campaigns), across a main boutique landing page (`index.html`) and a dedicated Nail & Spa Lookbook gallery (`nails.html`).
 
 ## Users
 

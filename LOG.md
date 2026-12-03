@@ -4,7 +4,23 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ---
 
+## 2026-12-04
+
+### Nordic Evening Conservatory Redesign & Dedicated Nail Lookbook (`redesign-v3`)
+- Created `redesign-v3` branch implementing the approved **Nordic Evening Conservatory** direction (default `#151A17` forest-espresso twilight palette, warm `#F5F1E8` ivory display typography, tactile `#F4EFE6` linen-ivory stitched 2-in-1 Gift Card voucher & Request Panel, subtle pink `Floristi` storefront glow accent, overlapping bouquet + twilight kahvi hero collage, bottom tabular guide-price strip, plus optional Daylight Conservatory toggle).
+- Built dedicated bilingual sub-page `nails.html` (**Nails, Pedicure & Quiet Spa Lookbook**) with category filters (`All Looks`, `Gel Nails`, `Gel Manicure`, `Pedicure & Spa`), synced Treatment Menu & Guide Prices, and cross-page deep-link booking (`index.html?service=...&note=...#visit` and `?pair=...#gift-pocket`).
+- Added 6 newly generated Nordic studio nail, pedicure, and sanctuary photographs (`nail-sheer-rose.jpg`, `nail-micro-french.jpg`, `nail-berry-kahvi.jpg`, `nail-pearl-glaze.jpg`, `nail-spa-pedicure.jpg`, `nail-studio-corner.jpg`) paired with 2 existing studio nail/spa photos for a cohesive 8-look gallery in `data/spa.json` (and kept `index.html#spa` calm with a 3-thumbnail lookbook teaser).
+- Extended On-Page Owner Visual Editor (`assets/editor.js`, `assets/editor.css`) to `nails.html?edit=1` so the owner can swap photos, edit lookbook titles/captions/prices, change categories, and add/remove nail portfolio photos in place while keeping seasonal campaigns (`data/campaign.json`) designer-managed.
+- Restored `Roses & Bouquets` EN ledger detail to `25€ - 45€` in `data/flowers.json`, updated `.pages.yml` with the `gallery` list, and synced `assets/content-fallback.js`.
+
+---
+
 ## 2026-12-03
+
+### Designer-Managed Seasonal Campaigns & Christmas Event (`redesign-v2`)
+- Refactored `data/campaign.json` into a 1-word preset system (`activeCampaign`: `"christmas"`, `"mothers-day"`, `"seasonal-default"`, or `"none"`) so seasonal promotions can be swapped in seconds as a monthly Care Plan service.
+- Locked `data/campaign.json` out of client Owner Edit Mode both in UI (`assets/editor.js`) and server-side (`netlify/functions/_lib/security.mjs`, returns `400`).
+- Generated bespoke Nordic Christmas floral studio photography (`assets/images/christmas-campaign.jpg`) and added a full-width, dismissible **Hero Campaign Banner** (`#campaign-hero-banner`) above the opening spread paired with the **Christmas Bouquet & Spa Gift Card** pop-up (full EN/FI parity).
 
 ### Documentation & Handoff Hygiene (`redesign-v2`)
 - Added `README.md` documenting architecture, branches, folder structure, Owner Quick Guide, Netlify deployment steps, security model, and pre-launch checklist.

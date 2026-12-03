@@ -171,12 +171,23 @@
     if (data.spa) {
       maybePreview(document.getElementById('spa-hero-photo'), data.spa.heroImage);
       maybePreview(document.getElementById('spa-room-photo'), data.spa.roomImage);
+      maybePreview(document.getElementById('lookbook-studio-photo'), data.spa.studioImage);
+      if (Array.isArray(data.spa.gallery)) {
+        document.querySelectorAll('#nail-gallery-grid .nail-plate[data-nail-index]').forEach(function (card) {
+          var idx = parseInt(card.getAttribute('data-nail-index'), 10);
+          if (data.spa.gallery[idx]) {
+            maybePreview(card.querySelector('img'), data.spa.gallery[idx].image);
+          }
+        });
+        document.querySelectorAll('#spa-lookbook-teaser img').forEach(function (imgEl, i) {
+          if (data.spa.gallery[i]) {
+            maybePreview(imgEl, data.spa.gallery[i].image);
+          }
+        });
+      }
     }
     if (data.story) {
       maybePreview(document.getElementById('story-photo'), data.story.image);
-    }
-    if (data.campaignPopup) {
-      maybePreview(document.getElementById('campaign-img'), data.campaignPopup.image);
     }
     if (data.flowers) {
       document.querySelectorAll('#flower-grid .flower-card[data-flower-index]').forEach(function (card) {
@@ -310,13 +321,39 @@
       }
     }
 
-    // 2. Opening Folio Right Page: Spa hero photo + short ledger prices
+    // 2. Opening Hero Spa Inset Photo + Bottom Hero Price Strip
     var spaHero = document.getElementById('spa-hero-photo');
     if (spaHero && data.spa) {
       attachPhotoButton(spaHero.parentElement, 'Change Spa Photo', 'data/spa.json', function (newPath) {
         data.spa.heroImage = newPath;
       });
     }
+
+    var heroBouquetPrice = document.querySelector('#hero-price-list [data-hero-bouquet-price]');
+    if (heroBouquetPrice && data.folioTabs && data.folioTabs[0]) {
+      makeEditable(heroBouquetPrice, {
+        filePath: 'data/flowers.json',
+        getValue: function () { return data.folioTabs[0].ledgerDetail && data.folioTabs[0].ledgerDetail[getLang()]; },
+        setValue: function (v) { setLocalized(data.folioTabs[0], 'ledgerDetail', v); }
+      });
+    }
+
+    document.querySelectorAll('#hero-price-list .hero-price-item[data-spa-index]').forEach(function (li) {
+      var idx = parseInt(li.getAttribute('data-spa-index'), 10);
+      var tr = data.spa && data.spa.treatments && data.spa.treatments[idx];
+      if (!tr) return;
+      makeEditable(li.querySelector('.hero-strip-name'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return tr.shortTitle && tr.shortTitle[getLang()]; },
+        setValue: function (v) { setLocalized(tr, 'shortTitle', v); }
+      });
+      makeEditable(li.querySelector('.hero-price-val'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return tr.price; },
+        setValue: function (v) { tr.price = v; },
+        rerenderAfter: true
+      });
+    });
 
     document.querySelectorAll('#folio-spa-ledger .folio-ledger-item[data-spa-index]').forEach(function (li) {
       var idx = parseInt(li.getAttribute('data-spa-index'), 10);
@@ -545,6 +582,121 @@
       spaList.parentNode.insertBefore(addSpaWrap, spaList.nextSibling);
     }
 
+    // 5B. Dedicated nails.html Lookbook Hero & Gallery Cards
+    var lookbookHero = document.getElementById('lookbook-studio-photo');
+    if (lookbookHero && data.spa) {
+      attachPhotoButton(lookbookHero.parentElement, 'Change Studio Photo', 'data/spa.json', function (newPath) {
+        data.spa.studioImage = newPath;
+      });
+    }
+
+    document.querySelectorAll('#nail-gallery-grid .nail-plate[data-nail-index]').forEach(function (card) {
+      var idx = parseInt(card.getAttribute('data-nail-index'), 10);
+      var item = data.spa && Array.isArray(data.spa.gallery) && data.spa.gallery[idx];
+      if (!item) return;
+
+      attachPhotoButton(card.querySelector('.nail-plate-media'), 'Change Photo', 'data/spa.json', function (newPath) {
+        item.image = newPath;
+      });
+
+      makeEditable(card.querySelector('.nail-plate-title'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return item.title && item.title[getLang()]; },
+        setValue: function (v) { setLocalized(item, 'title', v); }
+      });
+      makeEditable(card.querySelector('.nail-plate-caption'), {
+        filePath: 'data/spa.json',
+        singleLine: false,
+        getValue: function () { return item.caption && item.caption[getLang()]; },
+        setValue: function (v) { setLocalized(item, 'caption', v); }
+      });
+      makeEditable(card.querySelector('.nail-plate-price'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return item.price; },
+        setValue: function (v) { item.price = v; }
+      });
+
+      if (!card.querySelector('.aava-card-bar')) {
+        var nBar = document.createElement('div');
+        nBar.className = 'aava-card-bar';
+
+        var nLeft = document.createElement('div');
+        nLeft.className = 'aava-card-cats';
+        var nLbl = document.createElement('span');
+        nLbl.textContent = 'Style:';
+        var nSel = document.createElement('select');
+        nSel.className = 'aava-mini-select';
+        [
+          ['gel-nails', 'Gel Nails'],
+          ['manicure', 'Gel Manicure'],
+          ['pedicure-spa', 'Pedicure & Spa']
+        ].forEach(function (opt) {
+          var o = document.createElement('option');
+          o.value = opt[0];
+          o.textContent = opt[1];
+          nSel.appendChild(o);
+        });
+        nSel.value = item.category || 'manicure';
+        nSel.addEventListener('change', function () {
+          item.category = nSel.value;
+          markDirty('data/spa.json');
+          STUDIO.rerender();
+        });
+        nLeft.appendChild(nLbl);
+        nLeft.appendChild(nSel);
+
+        var nDel = document.createElement('button');
+        nDel.type = 'button';
+        nDel.className = 'aava-mini-btn aava-mini-btn-danger';
+        nDel.textContent = 'Remove';
+        nDel.addEventListener('click', function () {
+          if (data.spa.gallery.length <= 1) {
+            showToast('Keep at least one photo in the Nail Lookbook.', true);
+            return;
+          }
+          if (!window.confirm('Remove "' + ((item.title && item.title[getLang()]) || 'this look') + '"?')) return;
+          data.spa.gallery.splice(idx, 1);
+          markDirty('data/spa.json');
+          STUDIO.rerender();
+        });
+
+        nBar.appendChild(nLeft);
+        nBar.appendChild(nDel);
+        card.insertBefore(nBar, card.firstChild);
+      }
+    });
+
+    var nailGrid = document.getElementById('nail-gallery-grid');
+    if (nailGrid && data.spa && Array.isArray(data.spa.gallery) && !document.getElementById('aava-add-nail-wrap')) {
+      var addNailWrap = document.createElement('div');
+      addNailWrap.id = 'aava-add-nail-wrap';
+      addNailWrap.className = 'aava-add-row';
+      var addNailBtn = document.createElement('button');
+      addNailBtn.type = 'button';
+      addNailBtn.className = 'aava-add-btn';
+      addNailBtn.textContent = '+ Add Nail Lookbook Photo';
+      addNailBtn.addEventListener('click', function () {
+        data.spa.gallery.push({
+          id: 'look-' + Date.now().toString(36).slice(-4),
+          category: 'manicure',
+          serviceOption: 'nails',
+          image: '/assets/images/nail-sheer-rose.jpg',
+          imageAlt: { en: 'Studio manicure look', fi: 'Studion kynsityyli' },
+          title: { en: 'New Nail Style', fi: 'Uusi kynsityyli' },
+          caption: {
+            en: 'Click here to describe this manicure or spa look.',
+            fi: 'Klikkaa tähän muokataksesi tyylin kuvausta.'
+          },
+          price: '45€ - 55€'
+        });
+        markDirty('data/spa.json');
+        STUDIO.rerender();
+        showToast('New lookbook card added. Click Change Photo to upload your photo.');
+      });
+      addNailWrap.appendChild(addNailBtn);
+      nailGrid.parentNode.insertBefore(addNailWrap, nailGrid.nextSibling);
+    }
+
     // 6. Our Story Photo
     var storyImg = document.getElementById('story-photo');
     if (storyImg && data.story) {
@@ -630,63 +782,6 @@
           group.appendChild(closeIn);
           timeSpan.appendChild(group);
         }
-      });
-    }
-
-    // 8. Seasonal Campaign Pop-up (Editable right inside the real dialog!)
-    if (data.campaignPopup) {
-      var campContent = document.querySelector('#campaign-dialog .campaign-content');
-      if (campContent) {
-        var oldBar = campContent.querySelector('.aava-campaign-bar');
-        if (oldBar) oldBar.remove();
-
-        var bar = document.createElement('div');
-        bar.className = 'aava-campaign-bar';
-
-        var toggleLabel = document.createElement('label');
-        toggleLabel.className = 'aava-toggle-label';
-        var chk = document.createElement('input');
-        chk.type = 'checkbox';
-        chk.checked = Boolean(data.campaignPopup.enabled);
-        chk.addEventListener('change', function () {
-          data.campaignPopup.enabled = chk.checked;
-          markDirty('data/campaign.json');
-          updateDockUI();
-          showToast(chk.checked ? 'Campaign Pop-up switched ON.' : 'Campaign Pop-up switched OFF.');
-        });
-        var txt = document.createElement('span');
-        txt.textContent = 'Show Pop-up to Visitors';
-        toggleLabel.appendChild(chk);
-        toggleLabel.appendChild(txt);
-
-        bar.appendChild(toggleLabel);
-        campContent.insertBefore(bar, campContent.firstChild);
-      }
-
-      attachPhotoButton(document.querySelector('#campaign-dialog .campaign-media'), 'Change Pop-up Photo', 'data/campaign.json', function (newPath) {
-        data.campaignPopup.image = newPath;
-      });
-
-      makeEditable(document.getElementById('campaign-title'), {
-        filePath: 'data/campaign.json',
-        getValue: function () { return data.campaignPopup.title && data.campaignPopup.title[getLang()]; },
-        setValue: function (v) { setLocalized(data.campaignPopup, 'title', v); }
-      });
-      makeEditable(document.getElementById('campaign-body'), {
-        filePath: 'data/campaign.json',
-        singleLine: false,
-        getValue: function () { return data.campaignPopup.body && data.campaignPopup.body[getLang()]; },
-        setValue: function (v) { setLocalized(data.campaignPopup, 'body', v); }
-      });
-      makeEditable(document.getElementById('campaign-cta-label'), {
-        filePath: 'data/campaign.json',
-        getValue: function () { return data.campaignPopup.ctaLabel && data.campaignPopup.ctaLabel[getLang()]; },
-        setValue: function (v) { setLocalized(data.campaignPopup, 'ctaLabel', v); }
-      });
-      makeEditable(document.getElementById('campaign-note'), {
-        filePath: 'data/campaign.json',
-        getValue: function () { return data.campaignPopup.note && data.campaignPopup.note[getLang()]; },
-        setValue: function (v) { setLocalized(data.campaignPopup, 'note', v); }
       });
     }
 
@@ -825,9 +920,6 @@
     if (dirtyFiles['data/shop.json']) {
       files['data/shop.json'] = data.meta;
     }
-    if (dirtyFiles['data/campaign.json']) {
-      files['data/campaign.json'] = data.campaignPopup;
-    }
     if (dirtyFiles['data/flowers.json']) {
       files['data/flowers.json'] = {
         folioTabs: data.folioTabs,
@@ -922,8 +1014,6 @@
     var dot = dockEl.querySelector('#aava-dock-dot');
     var status = dockEl.querySelector('#aava-dock-status');
     var langBtn = dockEl.querySelector('#aava-dock-lang');
-    var popDot = dockEl.querySelector('#aava-dock-pop-dot');
-    var popLabel = dockEl.querySelector('#aava-dock-pop-label');
     var discardBtn = dockEl.querySelector('#aava-dock-discard');
     var pubBtn = dockEl.querySelector('#aava-dock-publish');
 
@@ -936,9 +1026,6 @@
       }
     }
     if (langBtn) langBtn.textContent = 'Editing: ' + getLang().toUpperCase();
-    var popOn = Boolean(data && data.campaignPopup && data.campaignPopup.enabled);
-    if (popDot) popDot.className = 'aava-dock-dot' + (popOn ? '' : ' is-off');
-    if (popLabel) popLabel.textContent = popOn ? 'Pop-up: ON' : 'Pop-up: OFF';
     if (discardBtn) discardBtn.disabled = !dirty;
     if (pubBtn) pubBtn.disabled = !dirty;
   }
@@ -957,7 +1044,6 @@
       '</div>' +
       '<div class="aava-dock-group">' +
         '<button type="button" id="aava-dock-lang" class="aava-dock-btn">Editing: EN</button>' +
-        '<button type="button" id="aava-dock-popup" class="aava-dock-btn"><span id="aava-dock-pop-dot" class="aava-dock-dot"></span><span id="aava-dock-pop-label">Pop-up</span></button>' +
         '<button type="button" id="aava-dock-discard" class="aava-dock-btn" disabled>Discard</button>' +
         '<button type="button" id="aava-dock-publish" class="aava-dock-btn aava-dock-btn-primary" disabled>Save &amp; Publish</button>' +
         '<button type="button" id="aava-dock-exit" class="aava-dock-btn">Exit</button>' +
@@ -968,10 +1054,6 @@
     dockEl.querySelector('#aava-dock-lang').addEventListener('click', function () {
       STUDIO.setLang(getLang() === 'en' ? 'fi' : 'en');
       updateDockUI();
-    });
-
-    dockEl.querySelector('#aava-dock-popup').addEventListener('click', function () {
-      STUDIO.openCampaignEditor();
     });
 
     dockEl.querySelector('#aava-dock-discard').addEventListener('click', function () {

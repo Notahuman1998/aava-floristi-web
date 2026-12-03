@@ -8,25 +8,31 @@
   'use strict';
 
   var STORAGE_LANG = 'aava-lang';
-  var STORAGE_THEME = 'aava-theme';
+  var STORAGE_THEME = 'aava-theme-v3';
   var SESSION_POPUP_DISMISSED = 'aava-campaign-dismissed';
+  var SESSION_BANNER_DISMISSED = 'aava-banner-dismissed';
 
   var currentLang = 'en';
   var siteData = window.AAVA_FALLBACK_CONTENT || null;
   var activeFolioTab = 'bouquets';
   var activeFlowerCategory = 'all';
+  var activeNailCategory = 'all';
 
   var UI_COPY = {
     en: {
-      pageTitle: 'Aava Floristi & Spa | Studio Menu Folio - Flowers, Nails & Spa',
+      pageTitle: 'Aava Floristi & Spa | Flowers, Nails & Quiet Spa in Finland',
+      nailsPageTitle: 'Nails, Pedicure & Spa Lookbook | Aava Floristi & Spa',
       openPrefix: 'Open today',
       closedTodayPrefix: 'Closed now · Today',
       openBadge: 'Open now',
       closedBadge: 'Closed now',
-      guideTotal: 'Guide total',
+      guideTotal: 'Total',
       includeRequest: 'Inquire',
+      bookLook: 'Book this look',
       pairGiftCard: 'Pair in Gift Card',
       bookNow: 'Book',
+      bouquetsShort: 'Bouquets',
+      kahviIncluded: 'Warm Kahvi Included',
       submitting: 'Sending...',
       submitIdle: 'Send Request',
       errName: 'Please enter your name.',
@@ -35,11 +41,12 @@
       successLive: 'Thank you! Your request has been sent. We will confirm with you shortly.',
       successDemo: 'Thank you! Your request was recorded in this offline preview. Live submissions go to Netlify Forms.',
       submitError: 'Could not send right now. Please call or WhatsApp us directly.',
-      themeDark: 'Switch to evening dark mode',
-      themeLight: 'Switch to daylight folio mode',
+      themeDark: 'Switch to evening conservatory mode',
+      themeLight: 'Switch to daylight mode',
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       popupClose: 'Close seasonal offer',
+      bannerDismiss: 'Dismiss campaign banner',
       customBouquetPrefill: 'Custom bouquet request. Occasion, preferred colors, and budget: ',
       giftCardMessage: function (bouquet, treatment, total) {
         return '2-in-1 Gift Card request: ' + bouquet + ' + ' + treatment + ' (Guide total: ' + total + '€). Preferred pickup date: ';
@@ -49,18 +56,25 @@
       },
       spaMessage: function (title, price) {
         return 'Appointment request for ' + title + ' (' + price + '). Preferred day and time: ';
+      },
+      nailLookMessage: function (title) {
+        return 'Nail/Spa appointment inquiry inspired by "' + title + '". Preferred day and time: ';
       }
     },
     fi: {
       pageTitle: 'Aava Floristi & Spa | Kukkakauppa, Kynnet & Hyvinvointi',
+      nailsPageTitle: 'Kynnet, Jalkahoito & Spa-galleria | Aava Floristi & Spa',
       openPrefix: 'Avoinna tänään',
       closedTodayPrefix: 'Suljettu nyt · Tänään',
       openBadge: 'Avoinna nyt',
       closedBadge: 'Suljettu nyt',
-      guideTotal: 'Arvio yhteensä',
+      guideTotal: 'Yhteensä',
       includeRequest: 'Kysy lisää',
+      bookLook: 'Varaa tyyli',
       pairGiftCard: 'Liitä lahjakorttiin',
       bookNow: 'Varaa',
+      bouquetsShort: 'Kimput',
+      kahviIncluded: 'Lämmin kahvi sisältyy',
       submitting: 'Lähetetään...',
       submitIdle: 'Lähetä pyyntö',
       errName: 'Kirjoita nimesi.',
@@ -69,11 +83,12 @@
       successLive: 'Kiitos! Pyyntösi on lähetetty. Vahvistamme sinulle pian.',
       successDemo: 'Kiitos! Pyyntösi tallennettiin esikatselussa. Julkaistuna viestit lähetetään suoraan Netlify Forms -palveluun.',
       submitError: 'Lähetys epäonnistui juuri nyt. Voit soittaa tai lähettää WhatsApp-viestin suoraan.',
-      themeDark: 'Vaihda tummaan iltatilaan',
-      themeLight: 'Vaihda vaaleaan paperitilaan',
+      themeDark: 'Vaihda iltatilaan',
+      themeLight: 'Vaihda vaaleaan päivätilaan',
       menuOpen: 'Avaa valikko',
       menuClose: 'Sulje valikko',
       popupClose: 'Sulje kausikampanja',
+      bannerDismiss: 'Piilota kampanjapalkki',
       customBouquetPrefill: 'Toivekimppupyyntö. Tilaisuus, lempivärit ja budjetti: ',
       giftCardMessage: function (bouquet, treatment, total) {
         return '2-in-1 Lahjakorttipyyntö: ' + bouquet + ' + ' + treatment + ' (Arvio: ' + total + '€). Toivottu noutopäivä: ';
@@ -83,6 +98,9 @@
       },
       spaMessage: function (title, price) {
         return 'Ajanvarauspyyntö: ' + title + ' (' + price + '). Toivottu päivä ja aika: ';
+      },
+      nailLookMessage: function (title) {
+        return 'Kynsi-/Spa-ajanvaraus tyylillä "' + title + '". Toivottu päivä ja aika: ';
       }
     }
   };
@@ -285,27 +303,146 @@
 
   function renderOpeningSpaLedger() {
     if (!siteData || !siteData.spa || !siteData.spa.treatments) return;
-    var list = document.getElementById('folio-spa-ledger');
-    if (!list) return;
 
-    list.innerHTML = siteData.spa.treatments.map(function (item, idx) {
-      var id = safeItemId(item, 'spa', idx);
-      return (
-        '<li class="folio-ledger-item" data-spa-index="' + idx + '">' +
-          '<button type="button" class="folio-ledger-trigger" data-pair-treatment="' + escapeHtml(id) + '">' +
-            '<span class="folio-ledger-name">' + escapeHtml(t(item.shortTitle || item.title)) + '</span>' +
-            '<span class="folio-ledger-price tabular-nums">' + escapeHtml(item.price) + '</span>' +
-          '</button>' +
+    // 1. Legacy v2 ledger if present
+    var list = document.getElementById('folio-spa-ledger');
+    if (list) {
+      list.innerHTML = siteData.spa.treatments.map(function (item, idx) {
+        var id = safeItemId(item, 'spa', idx);
+        return (
+          '<li class="folio-ledger-item" data-spa-index="' + idx + '">' +
+            '<button type="button" class="folio-ledger-trigger" data-pair-treatment="' + escapeHtml(id) + '">' +
+              '<span class="folio-ledger-name">' + escapeHtml(t(item.shortTitle || item.title)) + '</span>' +
+              '<span class="folio-ledger-price tabular-nums">' + escapeHtml(item.price) + '</span>' +
+            '</button>' +
+          '</li>'
+        );
+      }).join('');
+
+      list.querySelectorAll('[data-pair-treatment]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (document.body.classList.contains('aava-edit-active')) return;
+          pairTreatmentInPocket(btn.getAttribute('data-pair-treatment'), false);
+        });
+      });
+    }
+
+    // 2. v3 Bottom Hero Pricing Strip
+    var heroStrip = document.getElementById('hero-price-list');
+    if (heroStrip) {
+      var bouquetDetail = (siteData.folioTabs && siteData.folioTabs[0]) ? t(siteData.folioTabs[0].ledgerDetail) : '25€ - 45€';
+      var rows = [
+        '<li class="hero-price-item">' +
+          '<a href="#flowers">' +
+            '<span>' + escapeHtml(UI_COPY[currentLang].bouquetsShort) + '</span>' +
+            '<span class="hero-price-val tabular-nums" data-hero-bouquet-price="1">' + escapeHtml(bouquetDetail) + '</span>' +
+          '</a>' +
         '</li>'
+      ];
+
+      siteData.spa.treatments.forEach(function (item, idx) {
+        var id = safeItemId(item, 'spa', idx);
+        rows.push(
+          '<li class="hero-price-item" data-spa-index="' + idx + '">' +
+            '<button type="button" data-pair-treatment="' + escapeHtml(id) + '">' +
+              '<span class="hero-strip-name">' + escapeHtml(t(item.shortTitle || item.title)) + '</span>' +
+              '<span class="hero-price-val tabular-nums">' + escapeHtml(item.price) + '</span>' +
+            '</button>' +
+          '</li>'
+        );
+      });
+
+      rows.push(
+        '<li class="hero-price-item">' +
+          '<span class="hero-price-kahvi">' +
+            '<svg class="icon icon-sm" aria-hidden="true"><use href="#ph-coffee"/></svg>' +
+            '<span>' + escapeHtml(UI_COPY[currentLang].kahviIncluded) + '</span>' +
+          '</span>' +
+        '</li>'
+      );
+
+      heroStrip.innerHTML = rows.join('');
+      heroStrip.querySelectorAll('[data-pair-treatment]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (document.body.classList.contains('aava-edit-active')) return;
+          pairTreatmentInPocket(btn.getAttribute('data-pair-treatment'), false);
+        });
+      });
+    }
+  }
+
+  function renderSpaLookbookTeaser() {
+    var teaser = document.getElementById('spa-lookbook-teaser');
+    if (!teaser || !siteData || !siteData.spa || !Array.isArray(siteData.spa.gallery)) return;
+    var preview = siteData.spa.gallery.slice(0, 3);
+    teaser.innerHTML = preview.map(function (item) {
+      return (
+        '<a href="nails.html" class="lookbook-teaser-thumb" aria-label="' + escapeHtml(t(item.title)) + '">' +
+          '<img src="' + escapeHtml(resolveImagePath(item.image)) + '" alt="' + escapeHtml(t(item.imageAlt || item.title)) + '" width="768" height="1024">' +
+        '</a>'
+      );
+    }).join('');
+  }
+
+  function renderNailLookbookGallery() {
+    var grid = document.getElementById('nail-gallery-grid');
+    if (!grid || !siteData || !siteData.spa || !Array.isArray(siteData.spa.gallery)) return;
+
+    grid.innerHTML = siteData.spa.gallery.map(function (item, idx) {
+      var id = safeItemId(item, 'nail', idx);
+      var cat = item.category || 'manicure';
+      return (
+        '<article class="nail-plate" data-nail-category="' + escapeHtml(cat) + '" data-nail-index="' + idx + '">' +
+          '<div class="nail-plate-media">' +
+            '<img src="' + escapeHtml(resolveImagePath(item.image)) + '" alt="' + escapeHtml(t(item.imageAlt || item.title)) + '" width="768" height="1024">' +
+          '</div>' +
+          '<div class="nail-plate-body">' +
+            '<div>' +
+              '<h3 class="nail-plate-title">' + escapeHtml(t(item.title)) + '</h3>' +
+              '<p class="nail-plate-caption">' + escapeHtml(t(item.caption)) + '</p>' +
+            '</div>' +
+            '<div class="nail-plate-foot">' +
+              '<span class="nail-plate-price tabular-nums">' + escapeHtml(item.price || '') + '</span>' +
+              '<button type="button" class="catalog-action" data-book-look="' + escapeHtml(id) + '">' + escapeHtml(UI_COPY[currentLang].bookLook) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
       );
     }).join('');
 
-    list.querySelectorAll('[data-pair-treatment]').forEach(function (btn) {
+    grid.querySelectorAll('[data-book-look]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (document.body.classList.contains('aava-edit-active')) return;
-        pairTreatmentInPocket(btn.getAttribute('data-pair-treatment'), false);
+        var lookId = btn.getAttribute('data-book-look');
+        var item = siteData.spa.gallery.find(function (g, i) { return safeItemId(g, 'nail', i) === lookId; });
+        if (!item) return;
+        var svc = item.serviceOption || 'nails';
+        var note = UI_COPY[currentLang].nailLookMessage(t(item.title));
+        window.location.href = 'index.html?service=' + encodeURIComponent(svc) + '&note=' + encodeURIComponent(note) + '#visit';
       });
     });
+
+    applyNailFilter(activeNailCategory);
+  }
+
+  function applyNailFilter(category) {
+    activeNailCategory = category || 'all';
+    var grid = document.getElementById('nail-gallery-grid');
+    var empty = document.getElementById('nail-gallery-empty');
+    if (!grid) return;
+
+    document.querySelectorAll('.nail-filter-pill').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-nail-target') === activeNailCategory));
+    });
+
+    var visible = 0;
+    grid.querySelectorAll('.nail-plate').forEach(function (card) {
+      var match = activeNailCategory === 'all' || card.getAttribute('data-nail-category') === activeNailCategory;
+      card.classList.toggle('is-hidden', !match);
+      if (match) visible += 1;
+    });
+
+    if (empty) empty.classList.toggle('is-visible', visible === 0);
   }
 
   function renderFlowerCatalog() {
@@ -320,7 +457,7 @@
       return (
         '<article class="flower-card catalog-plate ' + spanClass + '" data-category="' + escapeHtml(cats) + '" data-flower-index="' + idx + '">' +
           '<div class="catalog-media">' +
-            '<img src="' + escapeHtml(resolveImagePath(item.image)) + '" alt="' + escapeHtml(t(item.imageAlt)) + '" width="1200" height="896" decoding="async">' +
+            '<img src="' + escapeHtml(resolveImagePath(item.image)) + '" alt="' + escapeHtml(t(item.imageAlt)) + '" width="1200" height="896">' +
           '</div>' +
           '<div class="catalog-body">' +
             '<div>' +
@@ -379,7 +516,12 @@
 
     list.querySelectorAll('[data-pair-gift]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        pairTreatmentInPocket(btn.getAttribute('data-pair-gift'), true);
+        var trId = btn.getAttribute('data-pair-gift');
+        if (!document.getElementById('gift-treatment')) {
+          window.location.href = 'index.html?pair=' + encodeURIComponent(trId) + '#gift-pocket';
+          return;
+        }
+        pairTreatmentInPocket(trId, true);
       });
     });
 
@@ -388,7 +530,12 @@
         var id = btn.getAttribute('data-book-spa');
         var item = siteData.spa.treatments.find(function (x, idx) { return safeItemId(x, 'spa', idx) === id; });
         if (!item) return;
-        prefillAndScrollToForm(item.serviceOption || 'nails', UI_COPY[currentLang].spaMessage(t(item.title), item.price));
+        var msg = UI_COPY[currentLang].spaMessage(t(item.title), item.price);
+        if (!document.getElementById('inquiry-form')) {
+          window.location.href = 'index.html?service=' + encodeURIComponent(item.serviceOption || 'nails') + '&note=' + encodeURIComponent(msg) + '#visit';
+          return;
+        }
+        prefillAndScrollToForm(item.serviceOption || 'nails', msg);
       });
     });
   }
@@ -419,6 +566,11 @@
     if (phoneText) phoneText.textContent = siteData.meta.phoneDisplay;
     if (ratingEl) ratingEl.textContent = siteData.meta.googleRating;
 
+    var mobPhoneLink = document.getElementById('mobile-phone-link');
+    var mobPhoneText = document.getElementById('mobile-phone-text');
+    if (mobPhoneLink) mobPhoneLink.setAttribute('href', derivePhoneHref(siteData.meta.phoneDisplay, siteData.meta.phoneHref));
+    if (mobPhoneText) mobPhoneText.textContent = siteData.meta.phoneDisplay;
+
     if (siteData.spa) {
       var spaHeroImg = document.getElementById('spa-hero-photo');
       if (spaHeroImg && siteData.spa.heroImage) {
@@ -429,6 +581,11 @@
       if (spaRoomImg && siteData.spa.roomImage) {
         spaRoomImg.src = resolveImagePath(siteData.spa.roomImage);
         if (siteData.spa.roomImageAlt) spaRoomImg.alt = t(siteData.spa.roomImageAlt);
+      }
+      var studioImg = document.getElementById('lookbook-studio-photo');
+      if (studioImg && siteData.spa.studioImage) {
+        studioImg.src = resolveImagePath(siteData.spa.studioImage);
+        if (siteData.spa.studioImageAlt) studioImg.alt = t(siteData.spa.studioImageAlt);
       }
     }
 
@@ -442,30 +599,76 @@
   }
 
   /* ------------------------------------------------------------------------
-   * 3. Toggleable Seasonal Campaign Pop-up (Driven by content.json)
+   * 3. Seasonal Campaign Hero Banner & Pop-up (Designer-Managed Presets)
    * ------------------------------------------------------------------------ */
-  function renderCampaignPopup(forceRender) {
+  function getActiveCampaign() {
+    if (!siteData || !siteData.campaignPopup) return null;
+    var root = siteData.campaignPopup;
+    if (root.presets && typeof root.presets === 'object') {
+      var key = String(root.activeCampaign || 'none').trim();
+      if (!key || key === 'none') return null;
+      var preset = root.presets[key];
+      if (!preset || !preset.enabled) return null;
+      return preset;
+    }
+    // Backwards-compatible fallback for flat campaign object
+    if (!root.enabled) return null;
+    return {
+      enabled: true,
+      showDelayMs: root.showDelayMs,
+      heroBanner: root.heroBanner || null,
+      popup: root
+    };
+  }
+
+  function renderCampaignHeroBanner() {
+    var banner = document.getElementById('campaign-hero-banner');
+    if (!banner) return;
+    var active = getActiveCampaign();
+    var dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem(SESSION_BANNER_DISMISSED) === '1';
+    } catch (_) {}
+
+    if (!active || !active.heroBanner || !active.heroBanner.enabled || dismissed) {
+      banner.classList.remove('is-visible');
+      return;
+    }
+
+    var labelEl = document.getElementById('campaign-hero-label');
+    var textEl = document.getElementById('campaign-hero-text');
+    var ctaEl = document.getElementById('campaign-hero-cta-label');
+    var dismissBtn = document.getElementById('campaign-hero-dismiss');
+
+    if (labelEl) labelEl.textContent = t(active.heroBanner.label);
+    if (textEl) textEl.textContent = t(active.heroBanner.text);
+    if (ctaEl) ctaEl.textContent = t(active.heroBanner.ctaLabel);
+    if (dismissBtn) dismissBtn.setAttribute('aria-label', UI_COPY[currentLang].bannerDismiss);
+    banner.classList.add('is-visible');
+  }
+
+  function renderCampaignPopup() {
     var backdrop = document.getElementById('campaign-backdrop');
     var reopenBtn = document.getElementById('campaign-reopen-btn');
-    if (!backdrop || !siteData || !siteData.campaignPopup) return;
+    if (!backdrop) return;
 
-    var cfg = siteData.campaignPopup;
-    var isEditing = document.body.classList.contains('aava-edit-active');
-    if (!cfg.enabled && !forceRender && !isEditing) {
+    var active = getActiveCampaign();
+    if (!active || !active.popup) {
       backdrop.classList.remove('is-open');
       if (reopenBtn) reopenBtn.classList.add('is-disabled');
       return;
     }
 
-    if (reopenBtn) reopenBtn.classList.toggle('is-disabled', !cfg.enabled && !isEditing);
+    if (reopenBtn) reopenBtn.classList.remove('is-disabled');
+    var cfg = active.popup;
 
     var img = document.getElementById('campaign-img');
     var title = document.getElementById('campaign-title');
     var body = document.getElementById('campaign-body');
     var note = document.getElementById('campaign-note');
     var cta = document.getElementById('campaign-cta-label');
-
     var closeBtn = document.getElementById('campaign-close-btn');
+
     if (closeBtn) closeBtn.setAttribute('aria-label', UI_COPY[currentLang].popupClose);
     if (img) {
       img.src = resolveImagePath(cfg.image);
@@ -479,17 +682,17 @@
 
   var lastFocusedBeforePopup = null;
 
-  function openCampaignPopup(forceAllowDisabled) {
-    if (!siteData || !siteData.campaignPopup) return;
-    if (!siteData.campaignPopup.enabled && !forceAllowDisabled) return;
+  function openCampaignPopup() {
+    var active = getActiveCampaign();
+    if (!active || !active.popup) return;
     var backdrop = document.getElementById('campaign-backdrop');
     var dialog = document.getElementById('campaign-dialog');
     if (!backdrop) return;
     lastFocusedBeforePopup = document.activeElement;
-    renderCampaignPopup(Boolean(forceAllowDisabled));
+    renderCampaignPopup();
     backdrop.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    if (dialog && !forceAllowDisabled) dialog.focus();
+    if (dialog) dialog.focus();
   }
 
   function closeCampaignPopup(remember) {
@@ -523,14 +726,30 @@
         if (e.target === backdrop) closeCampaignPopup(true);
       });
     }
+    var heroCta = document.getElementById('campaign-hero-cta');
+    var heroDismiss = document.getElementById('campaign-hero-dismiss');
+
+    if (heroCta) {
+      heroCta.addEventListener('click', function () {
+        openCampaignPopup();
+      });
+    }
+    if (heroDismiss) {
+      heroDismiss.addEventListener('click', function () {
+        var banner = document.getElementById('campaign-hero-banner');
+        if (banner) banner.classList.remove('is-visible');
+        try { sessionStorage.setItem(SESSION_BANNER_DISMISSED, '1'); } catch (_) {}
+      });
+    }
+
     if (ctaBtn) {
       ctaBtn.addEventListener('click', function () {
-        if (document.body.classList.contains('aava-edit-active')) return;
         closeCampaignPopup(true);
-        if (siteData && siteData.campaignPopup) {
+        var active = getActiveCampaign();
+        if (active && active.popup) {
           prefillAndScrollToForm(
-            siteData.campaignPopup.prefillService || 'giftcard',
-            t(siteData.campaignPopup.prefillNote)
+            active.popup.prefillService || 'giftcard',
+            t(active.popup.prefillNote)
           );
         }
       });
@@ -572,10 +791,11 @@
       dismissed = sessionStorage.getItem(SESSION_POPUP_DISMISSED) === '1';
     } catch (_) {}
 
-    if (forceShow) {
+    var activeCampaign = getActiveCampaign();
+    if (forceShow && activeCampaign) {
       openCampaignPopup();
-    } else if (!skipAuto && !dismissed && siteData && siteData.campaignPopup && siteData.campaignPopup.enabled) {
-      var delay = typeof siteData.campaignPopup.showDelayMs === 'number' ? siteData.campaignPopup.showDelayMs : 1400;
+    } else if (!skipAuto && !dismissed && activeCampaign) {
+      var delay = typeof activeCampaign.showDelayMs === 'number' ? activeCampaign.showDelayMs : 1400;
       window.setTimeout(openCampaignPopup, delay);
     }
   }
@@ -716,8 +936,11 @@
     renderOpeningSpaLedger();
     renderGiftBuilderOptions();
     renderFlowerCatalog();
+    renderSpaLookbookTeaser();
+    renderNailLookbookGallery();
     renderDetailedSpaLedger();
     renderMetaAndHours();
+    renderCampaignHeroBanner();
     renderCampaignPopup();
     updateLiveHours();
     updateThemeLabel();
@@ -727,7 +950,8 @@
   function applyLanguage(lang) {
     currentLang = lang === 'fi' ? 'fi' : 'en';
     document.documentElement.lang = currentLang;
-    document.title = UI_COPY[currentLang].pageTitle;
+    var isNailsPage = document.body && document.body.getAttribute('data-page') === 'nails';
+    document.title = isNailsPage ? UI_COPY[currentLang].nailsPageTitle : UI_COPY[currentLang].pageTitle;
 
     try {
       localStorage.setItem(STORAGE_LANG, currentLang);
@@ -850,17 +1074,17 @@
   function updateThemeLabel() {
     var btn = document.getElementById('theme-toggle');
     if (!btn) return;
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    btn.setAttribute('aria-pressed', String(isDark));
-    btn.setAttribute('aria-label', isDark ? UI_COPY[currentLang].themeLight : UI_COPY[currentLang].themeDark);
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.setAttribute('aria-label', isLight ? UI_COPY[currentLang].themeDark : UI_COPY[currentLang].themeLight);
   }
 
   function initThemeToggle() {
     var btn = document.getElementById('theme-toggle');
     if (!btn) return;
     btn.addEventListener('click', function () {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var next = isDark ? 'light' : 'dark';
+      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      var next = isLight ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
       try {
         localStorage.setItem(STORAGE_THEME, next);
@@ -1033,7 +1257,7 @@
       if (btnEn) btnEn.addEventListener('click', function () { applyLanguage('en'); });
       if (btnFi) btnFi.addEventListener('click', function () { applyLanguage('fi'); });
 
-      document.querySelectorAll('.filter-pill').forEach(function (btn) {
+      document.querySelectorAll('.filter-pill[data-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           applyFlowerFilter(btn.dataset.target);
         });
@@ -1043,6 +1267,31 @@
       if (resetBtn) {
         resetBtn.addEventListener('click', function () { applyFlowerFilter('all'); });
       }
+
+      document.querySelectorAll('.nail-filter-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyNailFilter(btn.getAttribute('data-nail-target'));
+        });
+      });
+
+      var resetNailBtn = document.getElementById('reset-nail-filter-btn');
+      if (resetNailBtn) {
+        resetNailBtn.addEventListener('click', function () { applyNailFilter('all'); });
+      }
+
+      // Handle cross-page deep links from nails.html (?service=..., ?note=..., ?pair=...)
+      try {
+        var qsPrefill = new URLSearchParams(window.location.search);
+        var pairParam = qsPrefill.get('pair');
+        var svcParam = qsPrefill.get('service');
+        var noteParam = qsPrefill.get('note');
+        if (pairParam && document.getElementById('gift-treatment')) {
+          pairTreatmentInPocket(pairParam, false);
+        }
+        if ((svcParam || noteParam) && document.getElementById('inquiry-form')) {
+          prefillAndScrollToForm(svcParam || 'nails', noteParam || '');
+        }
+      } catch (_) {}
 
       // Lazy-load On-Page Owner Visual Editor ONLY when ?edit=1 is active (0 KB for visitors)
       var shouldLoadEditor = false;

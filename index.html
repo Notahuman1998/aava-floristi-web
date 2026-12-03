@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Aava Floristi & Spa in Finland: fresh seasonal bouquets, lush houseplants, gel nails, spa pedicures, massage, warm coffee, and 2-in-1 Bouquet + Spa Gift Cards since 2016.">
-  <title>Aava Floristi &amp; Spa | Studio Menu Folio - Flowers, Nails &amp; Spa</title>
+  <title>Aava Floristi &amp; Spa | Flowers, Nails &amp; Quiet Spa in Finland</title>
 
   <link rel="preload" as="image" href="./assets/images/roses-bouquet.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="./assets/images/nails-spa-kahvi.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/images/nail-berry-kahvi.jpg" fetchpriority="high">
   <link rel="stylesheet" href="./assets/fonts/folio-fonts.css">
   <link rel="stylesheet" href="./assets/styles.css">
 
@@ -16,15 +16,15 @@
       try {
         var params = new URLSearchParams(window.location.search);
         var urlTheme = params.get('theme');
-        var saved = urlTheme || localStorage.getItem('aava-theme');
-        if (saved === 'dark' || saved === 'light') {
+        var saved = urlTheme || localStorage.getItem('aava-theme-v3');
+        if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
         }
       } catch (_) {}
     })();
   </script>
 </head>
-<body>
+<body data-page="home">
   <a href="#main-content" class="skip-link" data-en="Skip to main content" data-fi="Siirry sisältöön">Skip to main content</a>
 
   <svg class="sr-only" aria-hidden="true" focusable="false">
@@ -33,8 +33,8 @@
     <symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
     <symbol id="ph-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
     <symbol id="ph-coffee" viewBox="0 0 256 256"><path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z"/></symbol>
+    <symbol id="ph-flower" viewBox="0 0 256 256"><path d="M128,96a32,32,0,1,0,32,32A32,32,0,0,0,128,96Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,128,144Zm92.54-47.45a36,36,0,0,0-47.18-17.63,36,36,0,0,0-70.72,0A36,36,0,0,0,55.46,96.55a36,36,0,0,0,0,62.9,36,36,0,0,0,47.18,17.63,36,36,0,0,0,70.72,0,36,36,0,0,0,47.18-17.63,36,36,0,0,0,0-62.9Zm-11,50.8a20,20,0,0,1-27.32,7.32l-10.3-5.94a8,8,0,0,0-11.92,7v11.88a20,20,0,0,1-40,0V157.69a8,8,0,0,0-11.92-7l-10.3,5.94a20,20,0,1,1-20-34.64l10.3-5.94a8,8,0,0,0,0-13.86l-10.3-5.94a20,20,0,1,1,20-34.64l10.3,5.94a8,8,0,0,0,11.92-7V48a20,20,0,0,1,40,0V59.89a8,8,0,0,0,11.92,7l10.3-5.94a20,20,0,1,1,20,34.64l-10.3,5.94a8,8,0,0,0,0,13.86l10.3,5.94A20,20,0,0,1,209.56,147.35Z"/></symbol>
     <symbol id="ph-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol>
-    <symbol id="ph-leaf" viewBox="0 0 256 256"><path d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49c.57,15.92,5.21,32,13.79,47.85l-19.51,19.5a8,8,0,0,0,11.32,11.32l19.5-19.51C81,210.73,97.09,215.37,113,215.94q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.93,116.21,223.45,40.07ZM153.75,189.5c-22.75,13.78-49.68,14-76.71.77l88.63-88.62a8,8,0,0,0-11.32-11.32L65.73,179c-13.19-27-13-54,.77-76.71,22.09-36.47,74.6-56.44,141.31-54.06C210.2,114.89,190.22,167.41,153.75,189.5Z"/></symbol>
     <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
     <symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
     <symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
@@ -49,13 +49,14 @@
   <header class="folio-header">
     <div class="container folio-header-inner">
       <a href="#" class="brand-lockup" aria-label="Aava Floristi & Spa home">
+        <span class="brand-rose-dot" aria-hidden="true"></span>
         <span class="brand-wordmark">Aava Floristi &amp; Spa</span>
-        <span class="brand-est">Est. 2016</span>
+        <span class="brand-est">· Est. 2016</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#flowers" data-en="Flowers" data-fi="Kukat">Flowers</a>
-        <a href="#spa" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
+        <a href="nails.html" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
         <a href="#about" data-en="Story" data-fi="Tarina">Story</a>
         <a href="#visit" data-en="Visit" data-fi="Käy & Varaa">Visit</a>
       </nav>
@@ -72,9 +73,9 @@
           <button type="button" id="btn-fi" class="lang-btn" aria-pressed="false">FI</button>
         </div>
 
-        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Switch to evening dark mode" aria-pressed="false">
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#ph-moon"/></svg>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Switch to daylight mode" aria-pressed="false">
           <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#ph-sun"/></svg>
+          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#ph-moon"/></svg>
         </button>
 
         <button type="button" id="mobile-menu-btn" class="btn-icon mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
@@ -86,175 +87,150 @@
 
   <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
     <nav class="mobile-nav-list" aria-label="Mobile menu links">
-      <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Kasvit">Flowers &amp; Plants</a>
-      <a href="#spa" data-en="Nails, Spa & Kahvi" data-fi="Kynnet, Spa & Kahvi">Nails, Spa &amp; Kahvi</a>
+      <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Viherkasvit">Flowers &amp; Plants</a>
+      <a href="nails.html" data-en="Nails & Spa Lookbook" data-fi="Kynsi- & Spa-galleria">Nails &amp; Spa Lookbook</a>
+      <a href="#spa" data-en="Service Menu & Prices" data-fi="Palveluhinnasto">Service Menu &amp; Prices</a>
       <a href="#about" data-en="Our Story" data-fi="Tarinamme">Our Story</a>
-      <a href="#visit" data-en="Visit & Book" data-fi="Käy & Varaa">Visit &amp; Book</a>
+      <a href="#visit" data-en="Visit & Booking" data-fi="Käy & Varaa">Visit &amp; Booking</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <a id="mobile-gift-cta" href="#visit" class="btn btn-primary" style="width: 100%;" data-en="Build 2-in-1 Gift Card" data-fi="Kokoa 2-in-1 lahjakortti">Build 2-in-1 Gift Card</a>
-      <a href="tel:+358401234567" class="contact-item">
+      <a id="mobile-gift-cta" href="#visit" class="btn btn-primary" style="width: 100%;" data-en="Reserve 2-in-1 Gift Card" data-fi="Varaa 2-in-1 lahjakortti">Reserve 2-in-1 Gift Card</a>
+      <a id="mobile-phone-link" href="tel:+358401234567" class="contact-item">
         <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
-        <span class="tabular-nums">+358 40 123 4567</span>
+        <span id="mobile-phone-text" class="tabular-nums">+358 40 123 4567</span>
       </a>
     </div>
   </div>
 
   <main id="main-content">
-    <!-- OPENING STUDIO MENU FOLIO SPREAD -->
-    <section class="folio-opening" aria-label="Aava Floristi & Spa Studio Menu">
-      <div class="folio-opening-grid">
-        <!-- Left Folio Page: Today's Blooms & Plants -->
-        <div class="folio-page folio-page-left folio-enter" style="--delay: 0ms;">
-          <div>
-            <h1 class="folio-page-title" data-en="Today's Blooms & Plants" data-fi="Päivän kukat & kasvit">Today's Blooms &amp; Plants</h1>
-          </div>
-
-          <div id="folio-tabs" class="folio-tabs" role="group" aria-label="Preview floral category">
-            <button type="button" class="folio-tab-btn" data-folio-tab="bouquets" aria-pressed="true" data-en="Bouquets" data-fi="Kimput">Bouquets</button>
-            <button type="button" class="folio-tab-btn" data-folio-tab="tulips" aria-pressed="false" data-en="Tulips" data-fi="Tulppaanit">Tulips</button>
-            <button type="button" class="folio-tab-btn" data-folio-tab="plants" aria-pressed="false" data-en="Plants & Orchids" data-fi="Kasvit & orkideat">Plants &amp; Orchids</button>
-          </div>
-
-          <div class="folio-photo-plate">
-            <img
-              id="folio-flower-photo"
-              src="./assets/images/roses-bouquet.jpg"
-              alt="Hand-tied crimson and berry-rose bouquet wrapped in matte craft paper"
-              width="1200"
-              height="896"
-              fetchpriority="high"
-              decoding="async"
-            >
-          </div>
-
-          <ul id="folio-flower-ledger" class="folio-ledger">
-            <li class="folio-ledger-item">
-              <button type="button" class="folio-ledger-trigger" data-jump-flower-tab="bouquets">
-                <span class="folio-ledger-name" data-en="Roses & Bouquets" data-fi="Ruusut & kimput">Roses &amp; Bouquets</span>
-                <span class="folio-ledger-price tabular-nums">25€ - 45€</span>
-              </button>
-            </li>
-            <li class="folio-ledger-item">
-              <button type="button" class="folio-ledger-trigger" data-jump-flower-tab="tulips">
-                <span class="folio-ledger-name" data-en="Seasonal Tulips" data-fi="Kauden tulppaanit">Seasonal Tulips</span>
-                <span class="folio-ledger-sub" data-en="Single stems & bundles" data-fi="Yksittäin & kimppuina">Single stems &amp; bundles</span>
-              </button>
-            </li>
-            <li class="folio-ledger-item">
-              <button type="button" class="folio-ledger-trigger" data-jump-flower-tab="plants">
-                <span class="folio-ledger-name" data-en="Ficus & Orchids" data-fi="Ficus & orkideat">Ficus &amp; Orchids</span>
-                <span class="folio-ledger-sub" data-en="Care tips included" data-fi="Hoito-ohjeet mukana">Care tips included</span>
-              </button>
-            </li>
-          </ul>
+    <!-- SEASONAL HERO CAMPAIGN BANNER (Designer-managed via data/campaign.json) -->
+    <div id="campaign-hero-banner" class="campaign-hero-banner" role="region" aria-label="Seasonal campaign offer">
+      <div class="container campaign-hero-inner">
+        <div class="campaign-hero-copy">
+          <span class="campaign-hero-label">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
+            <strong id="campaign-hero-label">Christmas Campaign</strong>
+          </span>
+          <span id="campaign-hero-text" class="campaign-hero-text"></span>
         </div>
+        <div class="campaign-hero-actions">
+          <button type="button" id="campaign-hero-cta" class="campaign-hero-cta">
+            <span id="campaign-hero-cta-label">View Christmas Offer</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+          </button>
+          <button type="button" id="campaign-hero-dismiss" class="campaign-hero-dismiss" aria-label="Dismiss campaign banner">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-x"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-        <!-- Center Spine Pocket: Interactive 2-in-1 Gift Card Composer -->
-        <div class="folio-pocket-slot folio-enter" style="--delay: 90ms;">
+    <!-- SECTION 1: NORDIC EVENING CONSERVATORY OPENING HERO -->
+    <section class="conservatory-hero" aria-label="Aava Floristi & Spa Introduction">
+      <div class="container conservatory-hero-grid">
+        <!-- Left Editorial Column: Headline + Warm Linen-Ivory 2-in-1 Voucher -->
+        <div class="hero-editorial-col folio-enter" style="--delay: 0ms;">
+          <h1 class="hero-display-title" data-en="Flowers at the Door. Quiet Spa Within." data-fi="Kukat ovella. Rauhallinen spa sisällä.">
+            Flowers at the Door. Quiet Spa Within.
+          </h1>
+
+          <p class="hero-lead" data-en="Ten years of hand-tied Finnish bouquets, lush houseplants, gel nails, spa pedicures, and warm kahvi." data-fi="Kymmenen vuotta käsin sidottuja kukkakimppuja, viherkasveja, geelikynsiä, jalkahoitoja ja lämmintä kahvia.">
+            Ten years of hand-tied Finnish bouquets, lush houseplants, gel nails, spa pedicures, and warm kahvi.
+          </p>
+
           <div id="gift-pocket" class="gift-pocket">
             <div class="gift-pocket-inner">
-              <h2 class="gift-pocket-title" data-en="Combine Bouquet + Spa Gift Card" data-fi="Yhdistä kimppu + Spa-lahjakortti">Combine Bouquet + Spa Gift Card</h2>
+              <h2 class="gift-pocket-title" data-en="2-in-1 Bouquet + Spa Gift Card" data-fi="2-in-1 Kimppu + Spa-lahjakortti">
+                2-in-1 Bouquet + Spa Gift Card
+              </h2>
 
               <div class="gift-pocket-selectors">
                 <div class="pocket-field">
                   <label for="gift-bouquet" class="pocket-label" data-en="Bouquet" data-fi="Kukkakimppu">Bouquet</label>
                   <div class="select-wrap">
-                    <select id="gift-bouquet" class="folio-select">
-                      <option value="rose-35" data-price="35">Roses (35€)</option>
-                      <option value="tulip-25" data-price="25">Tulip Bundle (25€)</option>
-                      <option value="grand-45" data-price="45">Grand Bouquet (45€)</option>
-                    </select>
+                    <select id="gift-bouquet" class="folio-select"></select>
                     <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
                   </div>
                 </div>
 
                 <div class="pocket-field">
-                  <label for="gift-treatment" class="pocket-label" data-en="Spa Treatment" data-fi="Spa-hoito">Spa Treatment</label>
+                  <label for="gift-treatment" class="pocket-label" data-en="Spa Treatment" data-fi="Hoito">Spa Treatment</label>
                   <div class="select-wrap">
-                    <select id="gift-treatment" class="folio-select">
-                      <option value="spa-pedicure" data-price="55" data-service="nails">Pedicure (55€)</option>
-                      <option value="gel-manicure" data-price="45" data-service="nails">Manicure (~45€)</option>
-                      <option value="gel-nails" data-price="65" data-service="nails">Gel Nails (~65€)</option>
-                      <option value="spa-massage" data-price="45" data-service="spa">Massage (45€)</option>
-                    </select>
+                    <select id="gift-treatment" class="folio-select"></select>
                     <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
                   </div>
                 </div>
               </div>
 
               <div class="gift-pocket-total">
-                <span id="gift-total-label" data-en="Guide total" data-fi="Arvio yhteensä">Guide total</span>
+                <span id="gift-total-label" data-en="Total" data-fi="Yhteensä">Total</span>
                 <strong id="gift-total-amount" class="tabular-nums">90€</strong>
               </div>
 
               <button type="button" id="build-gift-card-btn" class="btn btn-primary gift-pocket-cta">
-                <span data-en="Build 2-in-1 Gift Card" data-fi="Kokoa 2-in-1 lahjakortti">Build 2-in-1 Gift Card</span>
+                <span data-en="Reserve Gift Card" data-fi="Varaa lahjakortti">Reserve Gift Card</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Right Folio Page: Nails, Spa & Kahvi -->
-        <div class="folio-page folio-page-right folio-enter" style="--delay: 50ms;">
-          <div>
-            <h2 class="folio-page-title" data-en="Nails, Spa & Kahvi" data-fi="Kynnet, Spa & Kahvi">Nails, Spa &amp; Kahvi</h2>
+        <!-- Right Conservatory Collage: Floral Focus + Overlapping Twilight Nails & Kahvi Vignette -->
+        <div class="hero-conservatory-stage folio-enter" style="--delay: 70ms;">
+          <div class="hero-stage-head">
+            <div id="folio-tabs" class="folio-tabs" role="group" aria-label="Preview floral category">
+              <button type="button" class="folio-tab-btn" data-folio-tab="bouquets" aria-pressed="true" data-en="Bouquets" data-fi="Kimput">Bouquets</button>
+              <button type="button" class="folio-tab-btn" data-folio-tab="tulips" aria-pressed="false" data-en="Tulips" data-fi="Tulppaanit">Tulips</button>
+              <button type="button" class="folio-tab-btn" data-folio-tab="plants" aria-pressed="false" data-en="Plants & Orchids" data-fi="Kasvit & orkideat">Plants &amp; Orchids</button>
+            </div>
           </div>
 
-          <div class="folio-photo-plate">
-            <img
-              id="spa-hero-photo"
-              src="./assets/images/nails-spa-kahvi.jpg"
-              alt="Glossy sheer-rose manicured hands holding a stoneware cup of warm coffee beside eucalyptus"
-              width="896"
-              height="1200"
-              fetchpriority="high"
-              decoding="async"
-            >
-          </div>
+          <div class="hero-collage">
+            <div class="hero-plate-main">
+              <img
+                id="folio-flower-photo"
+                src="./assets/images/roses-bouquet.jpg"
+                alt="Hand-tied crimson and berry-rose bouquet wrapped in matte craft paper"
+                width="1200"
+                height="896"
+                fetchpriority="high"
+                decoding="async"
+              >
+            </div>
 
-          <div>
-            <ul id="folio-spa-ledger" class="folio-ledger">
-              <li class="folio-ledger-item">
-                <button type="button" class="folio-ledger-trigger" data-pair-treatment="gel-nails">
-                  <span class="folio-ledger-name" data-en="Gel Nails" data-fi="Geelikynnet">Gel Nails</span>
-                  <span class="folio-ledger-price tabular-nums">55€ - 75€</span>
-                </button>
-              </li>
-              <li class="folio-ledger-item">
-                <button type="button" class="folio-ledger-trigger" data-pair-treatment="gel-manicure">
-                  <span class="folio-ledger-name" data-en="Gel Manicure" data-fi="Kestolakkaus">Gel Manicure</span>
-                  <span class="folio-ledger-price tabular-nums">40€ - 50€</span>
-                </button>
-              </li>
-              <li class="folio-ledger-item">
-                <button type="button" class="folio-ledger-trigger" data-pair-treatment="spa-pedicure">
-                  <span class="folio-ledger-name" data-en="Spa Pedicure" data-fi="Jalkahoito">Spa Pedicure</span>
-                  <span class="folio-ledger-price tabular-nums">55€</span>
-                </button>
-              </li>
-              <li class="folio-ledger-item">
-                <button type="button" class="folio-ledger-trigger" data-pair-treatment="spa-massage">
-                  <span class="folio-ledger-name" data-en="Massage" data-fi="Hieronta">Massage</span>
-                  <span class="folio-ledger-price tabular-nums">45€ / 45 min</span>
-                </button>
-              </li>
-            </ul>
-
-            <p class="folio-kahvi-note">
-              <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-coffee"/></svg>
-              <span data-en="Warm Kahvi included with every visit" data-fi="Lämmin kahvi sisältyy jokaiseen käyntiin">Warm Kahvi included with every visit</span>
-            </p>
+            <div class="hero-plate-inset">
+              <div class="hero-plate-inset-media">
+                <img
+                  id="spa-hero-photo"
+                  src="./assets/images/nail-berry-kahvi.jpg"
+                  alt="Glossy berry-burgundy manicured hands cradling a stoneware cup of warm coffee by candlelight"
+                  width="960"
+                  height="1280"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </div>
+              <a href="nails.html" class="hero-inset-link">
+                <span data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria">Nail &amp; Spa Lookbook</span>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+              </a>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hairline Guide Pricing Strip -->
+      <div class="hero-price-strip">
+        <div class="container">
+          <ul id="hero-price-list" class="hero-price-list"></ul>
         </div>
       </div>
     </section>
 
     <!-- SECTION 2: SEASONAL FLORAL & PLANT SHOWCASE -->
-    <section id="flowers" class="folio-section folio-section-linen">
+    <section id="flowers" class="folio-section folio-section-surface">
       <div class="container">
-        <div class="section-heading-row">
+        <div class="section-heading-row section-heading-split">
           <div>
             <h2 class="section-title" data-en="Seasonal Floral & Plant Showcase" data-fi="Kauden kukat & viherkasvit">Seasonal Floral &amp; Plant Showcase</h2>
             <p class="section-lead" data-en="Every stem is conditioned fresh each morning. Pick up ready bouquets at our counter or pair any arrangement with a Nail & Spa Gift Card." data-fi="Huollamme leikkokukat joka aamu. Nouda valmis kimppu tiskiltä tai yhdistä kukat Kynsi- ja Spa-lahjakorttiin.">
@@ -294,14 +270,20 @@
       </div>
     </section>
 
-    <!-- SECTION 3: BEHIND THE FLORAL DOOR (FULL SPA & KAHVI SPREAD) -->
-    <section id="spa" class="folio-section folio-section-mist">
+    <!-- SECTION 3: BEHIND THE FLORAL DOOR (Calm Teaser + Link to Dedicated nails.html) -->
+    <section id="spa" class="folio-section folio-section-deep">
       <div class="container">
-        <div class="section-heading-row">
-          <h2 class="section-title" data-en="Behind the floral door: Nails, Spa & Kahvi" data-fi="Kukkaoven takana: Kynnet, Spa & Kahvi">Behind the floral door: Nails, Spa &amp; Kahvi</h2>
-          <p class="section-lead" data-en="Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee." data-fi="Astu kukkaämpäreiden ohi rauhalliseen hoitohuoneeseemme nauttimaan geelikynsistä, jalkahoidosta, hieronnasta ja lämpimästä kahvista.">
-            Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee.
-          </p>
+        <div class="section-heading-row section-heading-split">
+          <div>
+            <h2 class="section-title" data-en="Behind the floral door: Nails, Spa & Kahvi" data-fi="Kukkaoven takana: Kynnet, Spa & Kahvi">Behind the floral door: Nails, Spa &amp; Kahvi</h2>
+            <p class="section-lead" data-en="Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee." data-fi="Astu kukkaämpäreiden ohi rauhalliseen hoitohuoneeseemme nauttimaan geelikynsistä, jalkahoidosta, hieronnasta ja lämpimästä kahvista.">
+              Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee.
+            </p>
+          </div>
+          <a href="nails.html" class="btn btn-secondary">
+            <span data-en="Open Nail & Spa Lookbook" data-fi="Avaa Kynsi- & Spa-galleria">Open Nail &amp; Spa Lookbook</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+          </a>
         </div>
 
         <div class="spa-spread">
@@ -317,6 +299,18 @@
               >
               <figcaption data-en="Our quiet spa treatment room behind the flower boutique" data-fi="Rauhallinen hoitohuoneemme kukkakaupan yhteydessä">Our quiet spa treatment room behind the flower boutique</figcaption>
             </figure>
+
+            <!-- Calm 3-Photo Nail Lookbook Teaser linking cleanly to nails.html -->
+            <div class="lookbook-teaser-card">
+              <div class="lookbook-teaser-head">
+                <h3 data-en="Recent Nail & Spa Looks" data-fi="Poimintoja kynsigalleriasta">Recent Nail &amp; Spa Looks</h3>
+                <a href="nails.html" class="lookbook-teaser-link">
+                  <span data-en="See all 8 looks" data-fi="Katso kaikki 8 tyyliä">See all 8 looks</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+                </a>
+              </div>
+              <div id="spa-lookbook-teaser" class="lookbook-teaser-grid"></div>
+            </div>
 
             <div class="spa-ritual-notes">
               <div class="ritual-card">
@@ -353,7 +347,7 @@
     </section>
 
     <!-- SECTION 4: OUR STORY -->
-    <section id="about" class="folio-section folio-section-linen">
+    <section id="about" class="folio-section folio-section-surface">
       <div class="container">
         <div class="story-frame">
           <img
@@ -377,31 +371,30 @@
           </div>
 
           <div class="story-text">
-            <p data-en="Look for the lucky waving cat on our counter and the glowing pink Floristi sign on the wall. For a decade, Aava Floristi & Spa has been a bright local oasis through every Finnish season." data-fi="Tunnistat meidät tiskin onnenkissasta ja seinän pinkistä Floristi-valokyltistä. Jo kymmenen vuoden ajan Aava Floristi & Spa on tuonut väriä ja lämpöä suomalaiseen arkeen ja juhlaan.">
-              Look for the lucky waving cat on our counter and the glowing pink Floristi sign on the wall. For a decade, Aava Floristi &amp; Spa has been a bright local oasis through every Finnish season.
+            <p data-en="Aava Floristi & Spa (Tmi - Trian) has been part of local neighborhood life in Finland for a decade. Step through our door and you will spot the pink Floristi light sign on the wall, our lucky waving cat greeting you on the counter, and fresh buckets of roses, tulips, and green houseplants." data-fi="Aava Floristi & Spa (Tmi - Trian) on tuonut kukkien iloa ja rauhallisia hemmotteluhetkiä asiakkaille jo vuosikymmenen ajan. Myymälämme pinkki Floristi-valokyltti, tiskillä vilkuttava onnenkissa ja tuoreiden kukkien tuoksu toivottavat jokaisen kävijän lämpimästi tervetulleeksi.">
+              Aava Floristi &amp; Spa (Tmi - Trian) has been part of local neighborhood life in Finland for a decade. Step through our door and you will spot the pink Floristi light sign on the wall, our lucky waving cat greeting you on the counter, and fresh buckets of roses, tulips, and green houseplants.
             </p>
-            <p data-en="Whether you drop in for weekend tulips, choose a statement Ficus for your home, or gift someone fresh roses paired with a spa pedicure, we greet every guest like a neighbor." data-fi="Tulitpa hakemaan viikonlopputulppaaneja, näyttävää Ficus-kasvia kotiin tai lahjakorttia ruusukimpun kera, palvelemme sinua aina rauhassa ja hymyssä suin.">
-              Whether you drop in for weekend tulips, choose a statement Ficus for your home, or gift someone fresh roses paired with a spa pedicure, we greet every guest like a neighbor.
+            <p data-en="What surprises first-time visitors most is what waits right behind the flowers: a serene beauty sanctuary for unhurried gel nails, spa pedicures, relaxing massage, and warm kahvi. That pairing is why our 2-in-1 Bouquet + Spa Gift Card has become a local favorite." data-fi="Monelle ensikertalaiselle mukavin yllätys löytyy kukkien takaa: rauhallinen kauneushoitola geelikynsille, jalkahoidoille, hieronnalle ja kupposelle lämmintä kahvia. Juuri tämän yhdistelmän vuoksi 2-in-1 Kukkakimppu + Spa-lahjakorttimme on noussut paikalliseksi suosikiksi.">
+              What surprises first-time visitors most is what waits right behind the flowers: a serene beauty sanctuary for unhurried gel nails, spa pedicures, relaxing massage, and warm kahvi. That pairing is why our 2-in-1 Bouquet + Spa Gift Card has become a local favorite.
             </p>
 
             <div class="story-pillars">
               <div class="story-pillar">
                 <h3>
-                  <svg class="icon" aria-hidden="true"><use href="#ph-leaf"/></svg>
-                  <span data-en="Daily Stem Care" data-fi="Päivittäinen kukkahuolto">Daily Stem Care</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-flower"/></svg>
+                  <span data-en="Fresh Floristry & Plant Care" data-fi="Tuore sidonta & hoito-ohjeet">Fresh Floristry &amp; Plant Care</span>
                 </h3>
-                <p data-en="We trim and condition every rose, tulip, and carnation daily so your bouquet stays fresh longer in the vase." data-fi="Leikkaamme ja huollamme leikkokukat päivittäin, jotta kimppusi pysyy raikkaana maljakossa pitkään.">
-                  We trim and condition every rose, tulip, and carnation daily so your bouquet stays fresh longer in the vase.
+                <p data-en="Every stem is conditioned daily, and every Ficus or orchid goes home with clear care tips." data-fi="Huollamme kukat joka päivä ja annamme aina selkeät hoito-ohjeet viherkasveille ja orkideoille.">
+                  Every stem is conditioned daily, and every Ficus or orchid goes home with clear care tips.
                 </p>
               </div>
-
               <div class="story-pillar">
                 <h3>
-                  <svg class="icon" aria-hidden="true"><use href="#ph-sparkle"/></svg>
-                  <span data-en="Unhurried Beauty Craft" data-fi="Huolellista kauneudenhoitoa">Unhurried Beauty Craft</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-sparkle"/></svg>
+                  <span data-en="Unhurried Spa & Easy Payment" data-fi="Kiireetön hoito & helppo maksu">Unhurried Spa &amp; Easy Payment</span>
                 </h3>
-                <p data-en="Detailed gel nail artistry and soothing massage surrounded by natural botanical fragrance." data-fi="Tarkkaa geelikynsimuotoilua ja rentouttavia hoitoja tuoksuvan kukkakeitaan keskellä.">
-                  Detailed gel nail artistry and soothing massage surrounded by natural botanical fragrance.
+                <p data-en="Thoughtful one-to-one nail and massage care with MobilePay and S-Pankki accepted at the counter." data-fi="Huolellista yksilöllistä palvelua ilman kiirettä. Meillä käyvät kätevästi MobilePay ja S-Pankki.">
+                  Thoughtful one-to-one nail and massage care with MobilePay and S-Pankki accepted at the counter.
                 </p>
               </div>
             </div>
@@ -410,13 +403,13 @@
       </div>
     </section>
 
-    <!-- SECTION 5: VISIT, HOURS & REQUEST LEDGER -->
-    <section id="visit" class="folio-section folio-section-mist">
+    <!-- SECTION 5: VISIT, HOURS & REQUEST PANEL -->
+    <section id="visit" class="folio-section folio-section-deep">
       <div class="container">
         <div class="section-heading-row">
-          <h2 class="section-title" data-en="Visit the shop or reserve a 2-in-1 gift" data-fi="Tule käymään tai varaa 2-in-1 lahja">Visit the shop or reserve a 2-in-1 gift</h2>
-          <p class="section-lead" data-en="Walk in to pick from our fresh flower buckets, or send a quick request for a Bouquet + Spa Gift Card, custom flowers, or appointment." data-fi="Poikkea valitsemaan tuoreet kukat paikan päältä tai lähetä pyyntö lahjakortista, toivekimpusta tai hoitoajasta.">
-            Walk in to pick from our fresh flower buckets, or send a quick request for a Bouquet + Spa Gift Card, custom flowers, or appointment.
+          <h2 class="section-title" data-en="Visit the Boutique or Send a Request" data-fi="Poikkea myymälään tai lähetä pyyntö">Visit the Boutique or Send a Request</h2>
+          <p class="section-lead" data-en="Walk in for fresh bouquets and houseplants, or reserve a 2-in-1 Gift Card or nail and spa appointment ahead of time." data-fi="Tule hakemaan tuore kimppu ja viherkasvit paikan päältä tai varaa 2-in-1 lahjakortti ja hoitoaika ennakkoon.">
+            Walk in for fresh bouquets and houseplants, or reserve a 2-in-1 Gift Card or nail and spa appointment ahead of time.
           </p>
         </div>
 
@@ -439,9 +432,8 @@
             <div class="visit-block">
               <h3 class="visit-block-title">
                 <svg class="icon" aria-hidden="true"><use href="#ph-map-pin"/></svg>
-                <span data-en="Address & Contact" data-fi="Osoite & Yhteystiedot">Address &amp; Contact</span>
+                <span data-en="Location & Direct Contact" data-fi="Sijainti & yhteystiedot">Location &amp; Direct Contact</span>
               </h3>
-
               <address class="address-copy">
                 <strong>Aava Floristi &amp; Spa (Tmi - Trian)</strong><br>
                 <span id="shop-address-line">[Insert Street Address Here], Finland</span>
@@ -570,6 +562,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <a href="#" class="brand-lockup">
+          <span class="brand-rose-dot" aria-hidden="true"></span>
           <span class="brand-wordmark">Aava Floristi &amp; Spa</span>
         </a>
         <span class="footer-copy" data-en="© 2026 Aava Floristi & Spa (Tmi - Trian). Handcrafted in Finland." data-fi="© 2026 Aava Floristi & Spa (Tmi - Trian). Kukkien iloa, kauniita kynsiä ja hyvinvointia.">
@@ -579,7 +572,7 @@
 
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#flowers" data-en="Flowers" data-fi="Kukat">Flowers</a>
-        <a href="#spa" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
+        <a href="nails.html" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
         <a href="#about" data-en="Story" data-fi="Tarina">Story</a>
         <a href="#visit" data-en="Visit" data-fi="Käy & Varaa">Visit</a>
         <button type="button" id="campaign-reopen-btn" class="campaign-reopen-btn">
@@ -591,12 +584,12 @@
     </div>
   </footer>
 
-  <!-- Toggleable Seasonal Campaign Pop-up (Driven by data/campaign.json via Pages CMS) -->
+  <!-- Designer-Managed Seasonal Campaign Pop-up (Driven by data/campaign.json) -->
   <div id="campaign-backdrop" class="campaign-backdrop" role="presentation">
     <div id="campaign-dialog" class="campaign-dialog" role="dialog" aria-modal="true" aria-labelledby="campaign-title" tabindex="-1">
       <div class="campaign-dialog-inner">
         <div class="campaign-media">
-          <img id="campaign-img" src="./assets/images/celebrations-floral.jpg" alt="Seasonal bouquet" width="1024" height="1024" decoding="async">
+          <img id="campaign-img" src="./assets/images/christmas-campaign.jpg" alt="Seasonal bouquet" width="1024" height="1024" decoding="async">
         </div>
         <div class="campaign-content">
           <button type="button" id="campaign-close-btn" class="btn-icon campaign-close-btn" aria-label="Close seasonal offer">
@@ -604,14 +597,14 @@
           </button>
 
           <div style="display:flex;flex-direction:column;gap:0.85rem;">
-            <h2 id="campaign-title" class="campaign-title">Seasonal 2-in-1 Gift Card Offer</h2>
+            <h2 id="campaign-title" class="campaign-title">Christmas Bouquet &amp; Spa Gift Card</h2>
             <p id="campaign-body" class="campaign-body"></p>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:0.9rem;">
             <div class="campaign-actions">
               <button type="button" id="campaign-cta-btn" class="btn btn-primary">
-                <span id="campaign-cta-label">Build 2-in-1 Gift Card</span>
+                <span id="campaign-cta-label">Reserve Christmas Gift Card</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </button>
               <button type="button" id="campaign-dismiss-btn" class="btn btn-secondary btn-sm" data-en="Maybe later" data-fi="Ehkä myöhemmin">Maybe later</button>
@@ -623,7 +616,7 @@
     </div>
   </div>
 
-  <script src="./assets/content-fallback.js"></script>
+  <script src="./assets/content-fallback.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </body>
 </html>
