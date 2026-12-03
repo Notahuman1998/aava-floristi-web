@@ -11,7 +11,7 @@
         "fi": "Ruusut & kimput"
       },
       "ledgerDetail": {
-        "en": "25€ - 45€",
+        "en": "0€ - 45€",
         "fi": "25€ - 45€"
       },
       "isPrice": true,
@@ -67,7 +67,9 @@
   "items": [
     {
       "id": "roses",
-      "categories": ["bouquets"],
+      "categories": [
+        "bouquets"
+      ],
       "image": "/assets/images/roses-bouquet.jpg",
       "imageAlt": {
         "en": "Hand-tied bouquet of crimson, berry-rose, and blush roses wrapped in stone paper",
@@ -92,7 +94,9 @@
     },
     {
       "id": "tulips",
-      "categories": ["bouquets"],
+      "categories": [
+        "bouquets"
+      ],
       "image": "/assets/images/tulips-spring.jpg",
       "imageAlt": {
         "en": "Crisp seasonal tulips and purple lisianthus arranged in a clear glass vase",
@@ -117,7 +121,9 @@
     },
     {
       "id": "plants",
-      "categories": ["plants"],
+      "categories": [
+        "plants"
+      ],
       "image": "/assets/images/ficus-plants.jpg",
       "imageAlt": {
         "en": "Healthy Ficus tree, Monstera plant, and white Phalaenopsis orchid beside a window",
@@ -142,7 +148,9 @@
     },
     {
       "id": "gifts",
-      "categories": ["gifts"],
+      "categories": [
+        "gifts"
+      ],
       "image": "/assets/images/gifts-ceramics.jpg",
       "imageAlt": {
         "en": "Stoneware vase with ranunculus, plush teddy bear pick, and ribbon-tied greeting cards",
@@ -167,7 +175,9 @@
     },
     {
       "id": "celebrations",
-      "categories": ["bouquets"],
+      "categories": [
+        "bouquets"
+      ],
       "image": "/assets/images/celebrations-floral.jpg",
       "imageAlt": {
         "en": "Airy white and dusty-rose celebration bouquet finished with silk ribbon",
