@@ -1690,6 +1690,16 @@ textarea.field-input {
   display: none;
 }
 
+.footer-owner-link {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  transition: color 0.18s ease;
+}
+
+.footer-owner-link:hover {
+  color: var(--accent-text);
+}
+
 /* ==========================================================================
    TOGGLEABLE SEASONAL CAMPAIGN POP-UP (Styled as Stitched Studio Folio Insert)
    ========================================================================== */

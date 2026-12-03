@@ -476,7 +476,11 @@
                 Share your preferred pickup day, bouquet colors, or spa treatment time and we will confirm directly.
               </p>
 
-              <form id="inquiry-form" class="inquiry-form" novalidate>
+              <form id="inquiry-form" name="aava-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="inquiry-form" novalidate>
+                <input type="hidden" name="form-name" value="aava-inquiry">
+                <p class="sr-only" aria-hidden="true">
+                  <label>Leave this field blank <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                </p>
                 <div class="form-grid-2">
                   <div class="field-group">
                     <label for="inquiry-name" class="field-label" data-en="Your Name" data-fi="Nimesi">Your Name</label>
@@ -582,6 +586,7 @@
           <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
           <span data-en="Seasonal Offer" data-fi="Kausikampanja">Seasonal Offer</span>
         </button>
+        <a href="?edit=1" id="owner-edit-link" class="footer-owner-link" data-en="Owner" data-fi="Omistaja">Owner</a>
       </nav>
     </div>
   </footer>

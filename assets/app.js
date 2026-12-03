@@ -32,7 +32,9 @@
       errName: 'Please enter your name.',
       errPhone: 'Please enter a valid phone number.',
       errMessage: 'Please share a brief note about your gift card, bouquet, or appointment.',
-      successDemo: 'Thank you! Your request was recorded in this preview. Ready to connect to Email or WhatsApp.',
+      successLive: 'Thank you! Your request has been sent. We will confirm with you shortly.',
+      successDemo: 'Thank you! Your request was recorded in this offline preview. Live submissions go to Netlify Forms.',
+      submitError: 'Could not send right now. Please call or WhatsApp us directly.',
       themeDark: 'Switch to evening dark mode',
       themeLight: 'Switch to daylight folio mode',
       menuOpen: 'Open menu',
@@ -64,7 +66,9 @@
       errName: 'Kirjoita nimesi.',
       errPhone: 'Kirjoita toimiva puhelinnumero.',
       errMessage: 'Kerro lyhyesti lahjakortti-, kukka- tai ajanvaraustoiveestasi.',
-      successDemo: 'Kiitos! Pyyntösi tallennettiin esikatselussa. Valmis yhdistettäväksi sähköpostiin tai WhatsAppiin.',
+      successLive: 'Kiitos! Pyyntösi on lähetetty. Vahvistamme sinulle pian.',
+      successDemo: 'Kiitos! Pyyntösi tallennettiin esikatselussa. Julkaistuna viestit lähetetään suoraan Netlify Forms -palveluun.',
+      submitError: 'Lähetys epäonnistui juuri nyt. Voit soittaa tai lähettää WhatsApp-viestin suoraan.',
       themeDark: 'Vaihda tummaan iltatilaan',
       themeLight: 'Vaihda vaaleaan paperitilaan',
       menuOpen: 'Avaa valikko',
@@ -228,7 +232,7 @@
       tabsContainer.innerHTML = tabs.map(function (tab, idx) {
         var tabId = safeItemId(tab, 'tab', idx);
         var active = tabId === activeFolioTab;
-        return '<button type="button" class="folio-tab-btn" data-folio-tab="' + escapeHtml(tabId) + '" aria-pressed="' + active + '">' + escapeHtml(t(tab.label)) + '</button>';
+        return '<button type="button" class="folio-tab-btn" data-folio-tab="' + escapeHtml(tabId) + '" data-tab-index="' + idx + '" aria-pressed="' + active + '">' + escapeHtml(t(tab.label)) + '</button>';
       }).join('');
 
       tabsContainer.querySelectorAll('[data-folio-tab]').forEach(function (btn) {
@@ -236,6 +240,7 @@
           activeFolioTab = btn.getAttribute('data-folio-tab');
           renderFolioTabs();
           updateFolioPreviewPhoto();
+          notifyRendered();
         });
       });
     }
@@ -246,7 +251,7 @@
         var tabId = safeItemId(tab, 'tab', idx);
         var detailClass = tab.isPrice ? 'folio-ledger-price tabular-nums' : 'folio-ledger-sub';
         return (
-          '<li class="folio-ledger-item">' +
+          '<li class="folio-ledger-item" data-tab-index="' + idx + '">' +
             '<button type="button" class="folio-ledger-trigger" data-jump-flower-tab="' + escapeHtml(tabId) + '">' +
               '<span class="folio-ledger-name">' + escapeHtml(t(tab.ledgerTitle)) + '</span>' +
               '<span class="' + detailClass + '">' + escapeHtml(t(tab.ledgerDetail)) + '</span>' +
@@ -257,8 +262,10 @@
 
       ledger.querySelectorAll('[data-jump-flower-tab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
+          if (document.body.classList.contains('aava-edit-active')) return;
           activeFolioTab = btn.getAttribute('data-jump-flower-tab');
           renderFolioTabs();
+          notifyRendered();
         });
       });
     }
@@ -284,7 +291,7 @@
     list.innerHTML = siteData.spa.treatments.map(function (item, idx) {
       var id = safeItemId(item, 'spa', idx);
       return (
-        '<li class="folio-ledger-item">' +
+        '<li class="folio-ledger-item" data-spa-index="' + idx + '">' +
           '<button type="button" class="folio-ledger-trigger" data-pair-treatment="' + escapeHtml(id) + '">' +
             '<span class="folio-ledger-name">' + escapeHtml(t(item.shortTitle || item.title)) + '</span>' +
             '<span class="folio-ledger-price tabular-nums">' + escapeHtml(item.price) + '</span>' +
@@ -295,6 +302,7 @@
 
     list.querySelectorAll('[data-pair-treatment]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (document.body.classList.contains('aava-edit-active')) return;
         pairTreatmentInPocket(btn.getAttribute('data-pair-treatment'), false);
       });
     });
@@ -310,7 +318,7 @@
       var spanClass = idx < 2 ? 'catalog-plate-wide' : 'catalog-plate-std';
       var cats = (item.categories || []).join(' ');
       return (
-        '<article class="flower-card catalog-plate ' + spanClass + '" data-category="' + escapeHtml(cats) + '">' +
+        '<article class="flower-card catalog-plate ' + spanClass + '" data-category="' + escapeHtml(cats) + '" data-flower-index="' + idx + '">' +
           '<div class="catalog-media">' +
             '<img src="' + escapeHtml(resolveImagePath(item.image)) + '" alt="' + escapeHtml(t(item.imageAlt)) + '" width="1200" height="896" decoding="async">' +
           '</div>' +
@@ -355,7 +363,7 @@
     list.innerHTML = siteData.spa.treatments.map(function (item, idx) {
       var id = safeItemId(item, 'spa', idx);
       return (
-        '<li class="spa-detail-row">' +
+        '<li class="spa-detail-row" data-spa-index="' + idx + '">' +
           '<div>' +
             '<h4>' + escapeHtml(t(item.title)) + '</h4>' +
             '<p>' + escapeHtml(t(item.description)) + '</p>' +
@@ -389,9 +397,9 @@
     if (!siteData || !siteData.meta) return;
     var hoursList = document.getElementById('hours-list');
     if (hoursList && siteData.meta.hours) {
-      hoursList.innerHTML = siteData.meta.hours.map(function (row) {
+      hoursList.innerHTML = siteData.meta.hours.map(function (row, idx) {
         return (
-          '<li class="hours-row">' +
+          '<li class="hours-row" data-hours-index="' + idx + '">' +
             '<span class="hours-day">' + escapeHtml(t(row.day)) + '</span>' +
             '<span class="hours-time tabular-nums">' + escapeHtml(formatHoursRange(row)) + '</span>' +
           '</li>'
@@ -436,19 +444,20 @@
   /* ------------------------------------------------------------------------
    * 3. Toggleable Seasonal Campaign Pop-up (Driven by content.json)
    * ------------------------------------------------------------------------ */
-  function renderCampaignPopup() {
+  function renderCampaignPopup(forceRender) {
     var backdrop = document.getElementById('campaign-backdrop');
     var reopenBtn = document.getElementById('campaign-reopen-btn');
     if (!backdrop || !siteData || !siteData.campaignPopup) return;
 
     var cfg = siteData.campaignPopup;
-    if (!cfg.enabled) {
+    var isEditing = document.body.classList.contains('aava-edit-active');
+    if (!cfg.enabled && !forceRender && !isEditing) {
       backdrop.classList.remove('is-open');
       if (reopenBtn) reopenBtn.classList.add('is-disabled');
       return;
     }
 
-    if (reopenBtn) reopenBtn.classList.remove('is-disabled');
+    if (reopenBtn) reopenBtn.classList.toggle('is-disabled', !cfg.enabled && !isEditing);
 
     var img = document.getElementById('campaign-img');
     var title = document.getElementById('campaign-title');
@@ -470,16 +479,17 @@
 
   var lastFocusedBeforePopup = null;
 
-  function openCampaignPopup() {
-    if (!siteData || !siteData.campaignPopup || !siteData.campaignPopup.enabled) return;
+  function openCampaignPopup(forceAllowDisabled) {
+    if (!siteData || !siteData.campaignPopup) return;
+    if (!siteData.campaignPopup.enabled && !forceAllowDisabled) return;
     var backdrop = document.getElementById('campaign-backdrop');
     var dialog = document.getElementById('campaign-dialog');
     if (!backdrop) return;
     lastFocusedBeforePopup = document.activeElement;
-    renderCampaignPopup();
+    renderCampaignPopup(Boolean(forceAllowDisabled));
     backdrop.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    if (dialog) dialog.focus();
+    if (dialog && !forceAllowDisabled) dialog.focus();
   }
 
   function closeCampaignPopup(remember) {
@@ -515,6 +525,7 @@
     }
     if (ctaBtn) {
       ctaBtn.addEventListener('click', function () {
+        if (document.body.classList.contains('aava-edit-active')) return;
         closeCampaignPopup(true);
         if (siteData && siteData.campaignPopup) {
           prefillAndScrollToForm(
@@ -551,10 +562,11 @@
       }
     });
 
-    // Auto-show once per session when enabled in content.json (skip when ?nopopup=1 is passed)
+    // Auto-show once per session when enabled (skip in edit mode or when ?nopopup=1 is passed)
     var params = new URLSearchParams(window.location.search);
-    var skipAuto = params.get('nopopup') === '1';
-    var forceShow = params.get('popup') === '1';
+    var isEditUrl = params.get('edit') === '1';
+    var skipAuto = params.get('nopopup') === '1' || isEditUrl;
+    var forceShow = params.get('popup') === '1' && !isEditUrl;
     var dismissed = false;
     try {
       dismissed = sessionStorage.getItem(SESSION_POPUP_DISMISSED) === '1';
@@ -693,6 +705,25 @@
   /* ------------------------------------------------------------------------
    * 6. Bilingual Language Toggle (EN / FI)
    * ------------------------------------------------------------------------ */
+  function notifyRendered() {
+    try {
+      document.dispatchEvent(new CustomEvent('aava:rendered'));
+    } catch (_) {}
+  }
+
+  function renderAllSections() {
+    renderFolioTabs();
+    renderOpeningSpaLedger();
+    renderGiftBuilderOptions();
+    renderFlowerCatalog();
+    renderDetailedSpaLedger();
+    renderMetaAndHours();
+    renderCampaignPopup();
+    updateLiveHours();
+    updateThemeLabel();
+    notifyRendered();
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === 'fi' ? 'fi' : 'en';
     document.documentElement.lang = currentLang;
@@ -719,18 +750,35 @@
       btnFi.setAttribute('aria-pressed', String(currentLang === 'fi'));
     }
 
-    renderFolioTabs();
-    renderOpeningSpaLedger();
-    renderGiftBuilderOptions();
-    renderFlowerCatalog();
-    renderDetailedSpaLedger();
-    renderMetaAndHours();
-    renderCampaignPopup();
-    updateLiveHours();
-    updateThemeLabel();
+    renderAllSections();
   }
 
   window.toggleLang = applyLanguage;
+
+  window.__AAVA_STUDIO__ = {
+    getData: function () { return siteData; },
+    setData: function (next) {
+      siteData = next;
+      renderAllSections();
+    },
+    rerender: renderAllSections,
+    getLang: function () { return currentLang; },
+    setLang: applyLanguage,
+    getActiveFolioTabIndex: function () {
+      if (!siteData || !siteData.folioTabs) return 0;
+      var idx = siteData.folioTabs.findIndex(function (tab, i) {
+        return safeItemId(tab, 'tab', i) === activeFolioTab;
+      });
+      return idx >= 0 ? idx : 0;
+    },
+    openCampaignEditor: function () {
+      openCampaignPopup(true);
+      notifyRendered();
+    },
+    closeCampaignEditor: function () {
+      closeCampaignPopup(false);
+    }
+  };
 
   /* ------------------------------------------------------------------------
    * 7. Live Helsinki Opening Hours
@@ -922,13 +970,42 @@
       submitLabel.textContent = UI_COPY[currentLang].submitting;
       feedback.classList.remove('is-visible');
 
-      window.setTimeout(function () {
-        submitBtn.disabled = false;
-        submitLabel.textContent = UI_COPY[currentLang].submitIdle;
-        feedbackText.textContent = UI_COPY[currentLang].successDemo;
-        feedback.classList.add('is-visible');
-        form.reset();
-      }, 380);
+      if (window.location.protocol === 'file:') {
+        window.setTimeout(function () {
+          submitBtn.disabled = false;
+          submitLabel.textContent = UI_COPY[currentLang].submitIdle;
+          feedbackText.textContent = UI_COPY[currentLang].successDemo;
+          feedback.classList.add('is-visible');
+          form.reset();
+        }, 380);
+        return;
+      }
+
+      var formData = new FormData(form);
+      var body = new URLSearchParams();
+      formData.forEach(function (val, key) {
+        body.append(key, String(val));
+      });
+
+      window.fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          submitBtn.disabled = false;
+          submitLabel.textContent = UI_COPY[currentLang].submitIdle;
+          feedbackText.textContent = UI_COPY[currentLang].successLive;
+          feedback.classList.add('is-visible');
+          form.reset();
+        })
+        .catch(function () {
+          submitBtn.disabled = false;
+          submitLabel.textContent = UI_COPY[currentLang].submitIdle;
+          feedbackText.textContent = UI_COPY[currentLang].submitError;
+          feedback.classList.add('is-visible');
+        });
     });
   }
 
@@ -965,6 +1042,25 @@
       var resetBtn = document.getElementById('reset-filter-btn');
       if (resetBtn) {
         resetBtn.addEventListener('click', function () { applyFlowerFilter('all'); });
+      }
+
+      // Lazy-load On-Page Owner Visual Editor ONLY when ?edit=1 is active (0 KB for visitors)
+      var shouldLoadEditor = false;
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        shouldLoadEditor = qs.get('edit') === '1' || sessionStorage.getItem('aava-edit-mode') === '1';
+      } catch (_) {}
+
+      if (shouldLoadEditor) {
+        var editorCss = document.createElement('link');
+        editorCss.rel = 'stylesheet';
+        editorCss.href = './assets/editor.css';
+        document.head.appendChild(editorCss);
+
+        var editorScript = document.createElement('script');
+        editorScript.src = './assets/editor.js';
+        editorScript.defer = true;
+        document.body.appendChild(editorScript);
       }
     });
   });

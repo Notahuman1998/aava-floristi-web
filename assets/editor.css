@@ -1,0 +1,414 @@
+/* Aava Floristi & Spa - On-Page Owner Visual Editor
+ * Lazy-loaded ONLY when ?edit=1 is active (0 KB for regular visitors).
+ */
+
+body.aava-edit-active {
+  padding-bottom: 84px;
+}
+
+/* Editable Inline Text Cue */
+.aava-editable {
+  position: relative;
+  border-radius: 4px;
+  cursor: text;
+  transition: background-color 0.16s ease, outline-color 0.16s ease;
+  outline: 1.5px dashed rgba(185, 53, 94, 0.34);
+  outline-offset: 3px;
+}
+
+.aava-editable:hover {
+  outline-color: var(--accent, #B9355E);
+  background-color: rgba(185, 53, 94, 0.06);
+}
+
+.aava-editable:focus {
+  outline: 2px solid var(--accent, #B9355E);
+  outline-offset: 3px;
+  background-color: rgba(185, 53, 94, 0.09);
+}
+
+/* Photo Replace Overlay Button */
+.aava-photo-host {
+  position: relative !important;
+}
+
+.aava-photo-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(26, 34, 30, 0.88);
+  color: #ffffff;
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.aava-photo-btn:hover {
+  background: var(--accent, #B9355E);
+}
+
+.aava-photo-btn:active {
+  transform: translateY(1px);
+}
+
+/* Inline Card / Row Management Controls */
+.aava-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--folio-hover, #EAE4D8);
+  border-bottom: 1px solid var(--hairline, rgba(26, 34, 30, 0.14));
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary, #3C4A43);
+}
+
+.aava-card-cats {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.aava-mini-select,
+.aava-time-input {
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary, #1A221E);
+  background: var(--folio-card, #FAF8F3);
+  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.28));
+  border-radius: 5px;
+  padding: 0.25rem 0.45rem;
+}
+
+.aava-time-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.aava-time-input {
+  width: 66px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.aava-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: 5px;
+  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.28));
+  background: var(--folio-card, #FAF8F3);
+  color: var(--ink-primary, #1A221E);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.aava-mini-btn:hover {
+  border-color: var(--accent, #B9355E);
+  color: var(--accent-text, #9E264E);
+}
+
+.aava-mini-btn-danger:hover {
+  border-color: #B2243B;
+  background: rgba(178, 36, 59, 0.08);
+  color: #B2243B;
+}
+
+.aava-add-row {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.aava-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 6px;
+  border: 1.5px dashed var(--accent, #B9355E);
+  background: rgba(185, 53, 94, 0.05);
+  color: var(--accent-text, #9E264E);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.aava-add-btn:hover {
+  background: rgba(185, 53, 94, 0.12);
+}
+
+.aava-pocket-edit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.65rem;
+}
+
+/* Campaign Pop-up Owner Control Banner inside Dialog */
+.aava-campaign-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.5rem;
+  border-radius: 5px;
+  background: var(--folio-hover, #EAE4D8);
+  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.24));
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary, #1A221E);
+}
+
+.aava-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.aava-toggle-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent, #B9355E);
+  cursor: pointer;
+}
+
+/* Floating Owner Dock (Bottom Bar) */
+.aava-owner-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 95;
+  width: min(calc(100vw - 24px), 1040px);
+  background: #191B18;
+  color: #F4F0E8;
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-family: var(--font-body, sans-serif);
+}
+
+.aava-dock-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.aava-dock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #F4F0E8;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.aava-dock-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #48A878;
+  flex-shrink: 0;
+}
+
+.aava-dock-dot.is-dirty {
+  background: #E89E3C;
+}
+
+.aava-dock-dot.is-off {
+  background: rgba(244, 240, 232, 0.4);
+}
+
+.aava-dock-status {
+  font-size: 0.8125rem;
+  color: #C7CFC8;
+}
+
+.aava-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.46rem 0.82rem;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 240, 232, 0.24);
+  background: rgba(255, 255, 255, 0.07);
+  color: #F4F0E8;
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.aava-dock-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.aava-dock-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aava-dock-btn-primary {
+  background: #B9355E;
+  border-color: #B9355E;
+  color: #FFFFFF;
+}
+
+.aava-dock-btn-primary:hover:not(:disabled) {
+  background: #9B284C;
+  border-color: #9B284C;
+}
+
+/* Modal Backdrop for Login & Gift Card Options */
+.aava-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(20, 26, 23, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.aava-modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--folio-card, #FAF8F3);
+  color: var(--ink-primary, #1A221E);
+  border: 1px solid var(--spine-rule, rgba(26, 34, 30, 0.24));
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.42);
+}
+
+.aava-modal-card-wide {
+  max-width: 620px;
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.aava-modal-inner {
+  border: 1px dashed var(--spine-rule, rgba(26, 34, 30, 0.24));
+  border-radius: 5px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.aava-modal-title {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.aava-modal-desc {
+  font-size: 0.9rem;
+  color: var(--ink-secondary, #3C4A43);
+  line-height: 1.5;
+}
+
+.aava-modal-input {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--hairline-strong, rgba(26, 34, 30, 0.28));
+  background: var(--folio-left, #F3EFE7);
+  color: var(--ink-primary, #1A221E);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.95rem;
+}
+
+.aava-modal-error {
+  font-size: 0.84rem;
+  color: #B2243B;
+  font-weight: 600;
+  min-height: 1.1rem;
+}
+
+.aava-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.aava-gift-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.aava-toast {
+  position: fixed;
+  bottom: 82px;
+  right: 18px;
+  z-index: 120;
+  max-width: 380px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #191B18;
+  color: #F4F0E8;
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+.aava-toast.is-error {
+  background: #8E1B31;
+}
+
+@media (max-width: 720px) {
+  .aava-owner-dock {
+    bottom: 8px;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .aava-dock-status {
+    display: none;
+  }
+}
