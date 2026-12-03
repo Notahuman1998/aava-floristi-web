@@ -1,0 +1,15 @@
+# Local environment secrets (NEVER commit real keys or passwords)
+.env
+.env.*
+!.env.example
+
+# Netlify local dev cache
+.netlify/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies (if any CLI tools are ever installed locally)
+node_modules/
