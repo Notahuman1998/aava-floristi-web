@@ -1,0 +1,499 @@
+# Pages CMS configuration for Aava Floristi & Spa
+# Connect this GitHub repository at https://app.pagescms.org to edit
+# photos, prices, opening hours, and seasonal pop-up campaigns visually.
+
+media:
+  input: assets/images
+  output: /assets/images
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: campaign
+    label: Seasonal Campaign Pop-up
+    description: Turn seasonal offers (Mother's Day, Valentine's Day, holidays) on or off and swap the pop-up photo and text.
+    type: file
+    path: data/campaign.json
+    fields:
+      - name: enabled
+        label: Show Campaign Pop-up on Website
+        description: Switch OFF when no seasonal campaign is running.
+        type: boolean
+        default: true
+      - name: showDelayMs
+        label: Delay Before Opening (milliseconds)
+        description: Wait time before showing the pop-up once per visitor (e.g. 1400 = 1.4 seconds).
+        type: number
+        default: 1400
+      - name: image
+        label: Campaign Photo
+        description: Upload a new photo or choose one from the studio gallery.
+        type: image
+        required: true
+      - name: imageAlt
+        label: Photo Description (Accessibility)
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+      - name: title
+        label: Offer Headline
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+            required: true
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+            required: true
+      - name: body
+        label: Offer Description
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: text
+            required: true
+          - name: fi
+            label: Finnish (Suomi)
+            type: text
+            required: true
+      - name: note
+        label: Small Footer Note
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+      - name: ctaLabel
+        label: Main Button Text
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+            required: true
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+            required: true
+      - name: prefillService
+        label: Inquiry Form Category When Clicked
+        type: select
+        default: giftcard
+        options:
+          values: [giftcard, bouquet, plants, nails, spa, events]
+      - name: prefillNote
+        label: Pre-filled Inquiry Message
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: text
+          - name: fi
+            label: Finnish (Suomi)
+            type: text
+
+  - name: shop
+    label: Shop Info & Hours
+    description: Update phone number, street address, Google rating, and opening hours (also powers the live Open/Closed clock).
+    type: file
+    path: data/shop.json
+    fields:
+      - name: phoneDisplay
+        label: Phone / WhatsApp Number
+        description: Displayed on the website and linked automatically for tap-to-call.
+        type: string
+        required: true
+      - name: googleRating
+        label: Google Rating Text
+        type: string
+      - name: addressLine
+        label: Street Address
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+            required: true
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+            required: true
+      - name: addressHint
+        label: Directions / Parking Note
+        description: Shown directly under the street address (e.g. parking or entrance tip).
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+      - name: hours
+        label: Opening Hours
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: day
+            label: Day Label
+            type: object
+            fields:
+              - name: en
+                label: English (e.g. Monday - Friday)
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (e.g. Maanantai - Perjantai)
+                type: string
+                required: true
+          - name: days
+            label: Active Weekdays (for Live Open/Closed Clock)
+            type: select
+            options:
+              multiple: true
+              values: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+          - name: open
+            label: Opening Time (24h, e.g. 09:30)
+            type: string
+            required: true
+          - name: close
+            label: Closing Time (24h, e.g. 18:00)
+            type: string
+            required: true
+
+  - name: flowers
+    label: Flowers & Plants
+    description: Edit the top-of-page floral preview tabs and the seasonal flower, plant, and gift cards.
+    type: file
+    path: data/flowers.json
+    fields:
+      - name: folioTabs
+        label: Opening Spread Preview Tabs (Left Page)
+        description: The 3 featured tabs and photos shown at the top left of the website.
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Tab Key (short lowercase word, e.g. bouquets)
+            type: string
+            required: true
+          - name: label
+            label: Tab Button Label
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: ledgerTitle
+            label: Menu Row Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: ledgerDetail
+            label: Right-Side Price or Detail
+            type: object
+            fields:
+              - name: en
+                label: English (e.g. 25€ - 45€)
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: isPrice
+            label: Highlight as Price Figure
+            type: boolean
+            default: false
+          - name: image
+            label: Featured Photo
+            type: image
+            required: true
+          - name: imageAlt
+            label: Photo Description (Accessibility)
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+      - name: items
+        label: Seasonal Showcase Cards
+        description: Cards shown in the Seasonal Floral & Plant Showcase section.
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Card Key (short lowercase word, e.g. roses)
+            type: string
+          - name: categories
+            label: Filter Categories
+            type: select
+            options:
+              multiple: true
+              values: [bouquets, plants, gifts]
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: imageAlt
+            label: Photo Description (Accessibility)
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+          - name: title
+            label: Card Title
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: price
+            label: Price or Availability Label
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: description
+            label: Short Description
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: text
+                required: true
+          - name: note
+            label: Bottom Highlight Note
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+
+  - name: spa
+    label: Nails, Spa & Kahvi
+    description: Swap studio photos and update treatment descriptions and sample guide prices.
+    type: file
+    path: data/spa.json
+    fields:
+      - name: heroImage
+        label: Top Opening Spa & Kahvi Photo
+        type: image
+        required: true
+      - name: heroImageAlt
+        label: Top Photo Description (Accessibility)
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+      - name: roomImage
+        label: Spa Treatment Room Photo
+        type: image
+        required: true
+      - name: roomImageAlt
+        label: Spa Room Photo Description (Accessibility)
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
+      - name: treatments
+        label: Treatments & Sample Guide Prices
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Treatment Key (must match Gift Card option if paired, e.g. spa-pedicure)
+            type: string
+          - name: serviceOption
+            label: Booking Category
+            type: select
+            default: nails
+            options:
+              values: [nails, spa]
+          - name: title
+            label: Full Treatment Name (Service Menu)
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: shortTitle
+            label: Short Name (Top Opening Ledger)
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+                required: true
+          - name: description
+            label: Treatment Description
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: text
+                required: true
+              - name: fi
+                label: Finnish (Suomi)
+                type: text
+                required: true
+          - name: price
+            label: Sample Guide Price (e.g. 55€ or 40€ - 50€)
+            type: string
+            required: true
+
+  - name: gift_story
+    label: 2-in-1 Gift Card & Story Photo
+    description: Configure the dropdown options in the 2-in-1 Gift Card Composer and update the boutique interior photo.
+    type: file
+    path: data/gift-story.json
+    fields:
+      - name: giftBuilder
+        label: 2-in-1 Gift Card Composer Options
+        type: object
+        fields:
+          - name: bouquets
+            label: Bouquet Choices
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: id
+                label: Option Key (e.g. rose-35)
+                type: string
+              - name: price
+                label: Guide Price in Euros (number only, e.g. 35)
+                type: number
+                required: true
+              - name: label
+                label: Dropdown Label (keep short, e.g. Roses (35€))
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: string
+                    required: true
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: string
+                    required: true
+          - name: treatments
+            label: Spa Treatment Choices
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: id
+                label: Option Key (matches Spa treatment key, e.g. spa-pedicure)
+                type: string
+              - name: price
+                label: Guide Price in Euros (number only, e.g. 55)
+                type: number
+                required: true
+              - name: serviceOption
+                label: Service Category
+                type: select
+                default: nails
+                options:
+                  values: [nails, spa]
+              - name: label
+                label: Dropdown Label (keep short, e.g. Pedicure (55€))
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: string
+                    required: true
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: string
+                    required: true
+      - name: story
+        label: Our Story Section Photo
+        type: object
+        fields:
+          - name: image
+            label: Boutique Interior Photo
+            type: image
+            required: true
+          - name: imageAlt
+            label: Photo Description (Accessibility)
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string

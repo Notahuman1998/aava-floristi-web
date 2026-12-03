@@ -1,0 +1,44 @@
+{
+  "brandName": "Aava Floristi & Spa",
+  "established": "Est. 2016",
+  "legalName": "Tmi - Trian",
+  "googleRating": "4.9 / 5",
+  "phoneDisplay": "+358 40 123 4567",
+  "addressLine": {
+    "en": "[Insert Street Address Here], Finland",
+    "fi": "[Lisää katuosoite tähän], Suomi"
+  },
+  "addressHint": {
+    "en": "Update with exact street address and postcode before publishing.",
+    "fi": "Lisää tarkka katuosoite ja postinumero ennen julkaisua."
+  },
+  "hours": [
+    {
+      "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      "open": "09:30",
+      "close": "18:00",
+      "day": {
+        "en": "Monday - Friday",
+        "fi": "Maanantai - Perjantai"
+      }
+    },
+    {
+      "days": ["Sat"],
+      "open": "10:00",
+      "close": "16:00",
+      "day": {
+        "en": "Saturday",
+        "fi": "Lauantai"
+      }
+    },
+    {
+      "days": ["Sun"],
+      "open": "11:00",
+      "close": "15:00",
+      "day": {
+        "en": "Sunday",
+        "fi": "Sunnuntai"
+      }
+    }
+  ]
+}

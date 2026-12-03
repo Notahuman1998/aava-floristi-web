@@ -1,0 +1,18 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-03T19:12:17.159Z",
+        "reason": "user confirmed: selected Studio Menu Folio direction on serve-question decision board (#F3EFE7 linen-cream paired with #DCE6DF eucalyptus-mist)"
+      }
+    ]
+  }
+}

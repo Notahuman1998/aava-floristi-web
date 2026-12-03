@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T21:14:00+02:00",
+  "title": "Design System: Aava Floristi & Spa",
+  "extensions": {
+    "colorMeta": {
+      "berry-rose": {
+        "role": "primary",
+        "displayName": "Berry Rose",
+        "canonical": "#B9355E",
+        "tonalRamp": ["#3B0D1D", "#601730", "#892345", "#B9355E", "#D45880", "#E78AA8", "#F4C2D2", "#FBEBF0"]
+      },
+      "linen-cream": {
+        "role": "neutral",
+        "displayName": "Linen Cream",
+        "canonical": "#F3EFE7",
+        "tonalRamp": ["#24211C", "#423E35", "#686257", "#948C7E", "#BEB7A9", "#DDD7CB", "#F3EFE7", "#FAF8F3"]
+      },
+      "eucalyptus-mist": {
+        "role": "neutral",
+        "displayName": "Eucalyptus Mist",
+        "canonical": "#DCE6DF",
+        "tonalRamp": ["#141E1A", "#24362F", "#3D554B", "#5E7B6F", "#87A397", "#B5C8BE", "#DCE6DF", "#F0F5F2"]
+      },
+      "pine-ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "#1A221E",
+        "tonalRamp": ["#0E1311", "#1A221E", "#2D3933", "#44544C", "#65766D", "#94A39B", "#C7D0CB", "#EFF2F0"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Opening folio page titles and section headings." },
+      "headline": { "displayName": "Headline", "purpose": "Stitched Gift Card pocket, Campaign Pop-up, and Request Form headers." },
+      "title": { "displayName": "Title", "purpose": "Catalog plates, spa treatment titles, and visit blocks." },
+      "body": { "displayName": "Body", "purpose": "Bilingual Finnish/English descriptions and story prose." },
+      "label": { "displayName": "Label", "purpose": "Form labels, tabular prices, inline hours, and filter buttons." }
+    },
+    "shadows": [
+      {
+        "name": "modal-depth",
+        "value": "0 28px 64px -16px rgba(26, 34, 30, 0.34)",
+        "purpose": "Backdrop depth reserved exclusively for the toggleable seasonal Campaign Pop-up dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Folio reveal entrance, tactile press impressions, and smooth photo hover zoom."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "720px" },
+      { "name": "nav", "value": "960px" },
+      { "name": "folio-split", "value": "1040px" },
+      { "name": "wide", "value": "1180px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Berry Rose primary action with tactile press impression.",
+      "html": "<button class=\"ds-btn-primary\">Build 2-in-1 Gift Card</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 6px; border: 1px solid #B9355E; background: #B9355E; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.12s ease; } .ds-btn-primary:hover { background: #9B284C; border-color: #9B284C; } .ds-btn-primary:active { transform: translateY(1px) scale(0.99); } .ds-btn-primary:focus-visible { outline: 2px solid #B9355E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Voucher Paper hairline action for pairing or filtering.",
+      "html": "<button class=\"ds-btn-secondary\">Pair in Gift Card</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 17px; border-radius: 6px; border: 1px solid rgba(26,34,30,0.28); background: #FAF8F3; color: #1A221E; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease; } .ds-btn-secondary:hover { background: #EAE4D8; border-color: #1A221E; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #B9355E; outline-offset: 3px; }"
+    },
+    {
+      "name": "Stitched Gift Card Pocket",
+      "kind": "custom",
+      "refersTo": "folio-pocket",
+      "description": "Signature double-bordered stitched paper insert straddling the folio spine.",
+      "html": "<div class=\"ds-pocket\"><div class=\"ds-pocket-inner\"><h3 class=\"ds-pocket-title\">Combine Bouquet + Spa Gift Card</h3><p class=\"ds-pocket-total\">Guide total <strong>90€</strong></p><button class=\"ds-pocket-btn\">Build 2-in-1 Gift Card</button></div></div>",
+      "css": ".ds-pocket { background: #FAF8F3; border: 1px solid rgba(26,34,30,0.24); border-radius: 8px; padding: 9px; max-width: 380px; } .ds-pocket-inner { border: 1px dashed rgba(26,34,30,0.24); border-radius: 5px; padding: 22px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; } .ds-pocket-title { margin: 0; font-family: 'Brygada 1918', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #1A221E; line-height: 1.15; } .ds-pocket-total { margin: 0; font-family: 'Schibsted Grotesk', sans-serif; color: #3C4A43; font-variant-numeric: tabular-nums; } .ds-pocket-total strong { font-family: 'Brygada 1918', Georgia, serif; font-size: 1.35rem; color: #1A221E; margin-left: 6px; } .ds-pocket-btn { width: 100%; padding: 13px 18px; border-radius: 6px; border: 0; background: #B9355E; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; cursor: pointer; } .ds-pocket-btn:hover { background: #9B284C; }"
+    },
+    {
+      "name": "Folio Input Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Labeled linen-ground form control with berry-rose focus halo.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your Name</span><input class=\"ds-field-input\" type=\"text\" placeholder=\"Sanna Korhonen\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Schibsted Grotesk', sans-serif; } .ds-field-label { font-size: 0.875rem; font-weight: 600; color: #1A221E; } .ds-field-input { padding: 13px 15px; border-radius: 6px; border: 1px solid rgba(26,34,30,0.28); background: #F3EFE7; color: #1A221E; font-size: 0.9375rem; } .ds-field-input::placeholder { color: #505F57; } .ds-field-input:focus { outline: none; border-color: #B9355E; box-shadow: 0 0 0 3px rgba(185,53,94,0.12); }"
+    },
+    {
+      "name": "Folio Ledger Row",
+      "kind": "card",
+      "refersTo": "folio-pocket",
+      "description": "Tabular hairline ledger row for bouquets and spa treatments.",
+      "html": "<button class=\"ds-ledger-row\"><span>Spa Pedicure</span><strong class=\"ds-ledger-price\">55€</strong></button>",
+      "css": ".ds-ledger-row { width: 100%; display: flex; justify-content: space-between; align-items: baseline; padding: 14px 12px; border: 0; border-bottom: 1px solid rgba(26,34,30,0.26); background: transparent; color: #1A221E; font-family: 'Schibsted Grotesk', sans-serif; font-size: 1rem; cursor: pointer; transition: background-color 0.18s ease; } .ds-ledger-row:hover { background: rgba(26,34,30,0.05); } .ds-ledger-price { font-variant-numeric: tabular-nums; font-weight: 600; }"
+    },
+    {
+      "name": "Folio Filter Pill",
+      "kind": "chip",
+      "refersTo": "button-secondary",
+      "description": "Stationery category toggle for the seasonal floral catalog.",
+      "html": "<div class=\"ds-pills\"><button class=\"ds-pill is-active\">All Favorites</button><button class=\"ds-pill\">Roses &amp; Tulips</button></div>",
+      "css": ".ds-pills { display: flex; gap: 8px; } .ds-pill { padding: 10px 18px; border-radius: 6px; border: 1px solid rgba(26,34,30,0.28); background: #FAF8F3; color: #3C4A43; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-pill:hover { border-color: #1A221E; color: #1A221E; } .ds-pill.is-active { background: #1A221E; border-color: #1A221E; color: #FAF8F3; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Studio Menu Folio",
+    "overview": "Aava Floristi & Spa is designed as a tactile, double-sided Helsinki studio menu laid flat open on a counter. Instead of separating a flower boutique and a nail/spa studio into unrelated templates, the two businesses occupy opposing paper stocks across a crisp central spine—Warm Linen Cream on the floral side and Calm Eucalyptus Mist on the spa and kahvi side—united by stitched voucher pockets for combined 2-in-1 Gift Cards and seasonal offers.\n\nThe system favors printed editorial restraint over SaaS chrome. Hierarchy comes from expressive high-contrast serif display headings paired with crisp Nordic grotesque tabular ledgers, flat hairline borders, and tactile press-impression states. It explicitly rejects generic glowing neon gradients, raw emoji icons, decorative section kickers/eyebrows, and nested glossy cards.",
+    "keyCharacteristics": [
+      "Split two-stock folio grammar (Linen Cream for floristry, Eucalyptus Mist for nails, spa, and kahvi) mirrored in an optional Evening Folio dark theme.",
+      "Stitched dashed-line inner paper borders reserved for interactive vouchers, custom bouquet counter slips, request forms, and seasonal campaign inserts.",
+      "Self-hosted editorial typography (Brygada 1918 + Schibsted Grotesk) and uniform regular-weight Phosphor iconography.",
+      "Live operational facts (Helsinki open/closed status, EN/FI toggle, Gift Card guide total) printed directly inline inside folio ledgers rather than floating badges."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Stock Split Rule",
+        "body": "Floristry lives on Linen Cream; spa and hospitality live on Eucalyptus Mist. Never invert a middle section into an unrelated dark hero block while in daylight mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Accent Voice Rule",
+        "body": "Berry Rose signals action, active selection, and price highlights only—never decorate backgrounds with gradients or competing secondary accent hues.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "Headings stand alone without uppercase micro-eyebrows or 01 / 02 section numbers above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Over-Shadow Rule",
+        "body": "Rely on paper stock shifts and stitched/solid 1px borders first; reserve elevation shadows strictly for overlapping pocket inserts and modal dialogs.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all editable shop copy, photos, prices, hours, and campaign pop-up toggles inside content.json (synced with assets/content-fallback.js for offline preview).",
+      "Do maintain full Finnish (FI) and English (EN) parity across every heading, button, placeholder, error message, and campaign pop-up string.",
+      "Do preserve >= 12px internal padding directly on every bordered or tinted container and keep tabular-nums on all prices and opening hours.",
+      "Do keep all photography clean and un-stamped—never overlay price badges or category pills on top of photos."
+    ],
+    "donts": [
+      "Don't add uppercase micro-eyebrows, 01 / 02 section numbers, or raw OS emojis anywhere in UI chrome.",
+      "Don't link external Google Fonts or Tailwind CDNs—self-host fonts in assets/fonts/ and icons via the inline Phosphor SVG sprite.",
+      "Don't fabricate unverified shop claims (street address, phone number, or fake customer testimonials); keep undecided placeholders clearly marked until the owner fills them in content.json."
+    ]
+  }
+}

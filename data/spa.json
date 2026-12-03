@@ -1,0 +1,82 @@
+{
+  "heroImage": "/assets/images/nails-spa-kahvi.jpg",
+  "heroImageAlt": {
+    "en": "Glossy sheer-rose manicured hands holding a stoneware cup of warm coffee beside eucalyptus",
+    "fi": "Huolitellut geelikynnet lämpimän kahvikupin ja eukalyptuksen oksan äärellä"
+  },
+  "roomImage": "/assets/images/spa-massage-room.jpg",
+  "roomImageAlt": {
+    "en": "Serene Scandinavian spa corner with folded grey linen towels, botanical oil bottle, massage stones, and eucalyptus",
+    "fi": "Rauhallinen skandinaavinen hoitohuone pellavapyyhkeineen, hierontaöljyineen ja eukalyptuksineen"
+  },
+  "treatments": [
+    {
+      "id": "gel-nails",
+      "serviceOption": "nails",
+      "title": {
+        "en": "Gel Nails & Extensions",
+        "fi": "Rakennekynnet / Geelikynnet"
+      },
+      "shortTitle": {
+        "en": "Gel Nails",
+        "fi": "Geelikynnet"
+      },
+      "description": {
+        "en": "Full new set or maintenance (Huolto) shaped to your style.",
+        "fi": "Uudet rakennekynnet tai huolellinen geelikynsien huolto."
+      },
+      "price": "55€ - 75€"
+    },
+    {
+      "id": "gel-manicure",
+      "serviceOption": "nails",
+      "title": {
+        "en": "Gel Polish Manicure",
+        "fi": "Kestolakkaus / Manikyyri"
+      },
+      "shortTitle": {
+        "en": "Gel Manicure",
+        "fi": "Kestolakkaus"
+      },
+      "description": {
+        "en": "Cuticle care, precise nail shaping, and lasting glossy polish.",
+        "fi": "Kynsien muotoilu, siistiminen ja pitkäkestoinen kiilto."
+      },
+      "price": "40€ - 50€"
+    },
+    {
+      "id": "spa-pedicure",
+      "serviceOption": "nails",
+      "title": {
+        "en": "Spa Pedicure",
+        "fi": "Rentouttava Jalkahoito"
+      },
+      "shortTitle": {
+        "en": "Spa Pedicure",
+        "fi": "Jalkahoito"
+      },
+      "description": {
+        "en": "Warm foot bath, skin care, relaxing foot massage, and polish.",
+        "fi": "Lämmin jalkakylpy, ihonhoito, lakkaus ja rentouttava hieronta."
+      },
+      "price": "55€"
+    },
+    {
+      "id": "spa-massage",
+      "serviceOption": "spa",
+      "title": {
+        "en": "Relaxing Spa Massage",
+        "fi": "Rentouttava Hieronta"
+      },
+      "shortTitle": {
+        "en": "Massage",
+        "fi": "Hieronta"
+      },
+      "description": {
+        "en": "Unhurried back, neck, and shoulder release with botanical aroma oils.",
+        "fi": "Selkä-, niska- ja hartiahieronta rauhoittavilla öljyillä."
+      },
+      "price": "45€ / 45 min"
+    }
+  ]
+}

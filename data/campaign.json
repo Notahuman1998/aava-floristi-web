@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "showDelayMs": 1400,
+  "image": "/assets/images/celebrations-floral.jpg",
+  "imageAlt": {
+    "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
+    "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla"
+  },
+  "title": {
+    "en": "Seasonal Bouquet & Spa Gift Offer",
+    "fi": "Kauden kukka- & Spa-lahjaidea"
+  },
+  "body": {
+    "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
+    "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme."
+  },
+  "note": {
+    "en": "Available for walk-in pickup or advance reservation at our counter.",
+    "fi": "Saatavilla noudettavaksi tiskiltämme tai ennakkovarauksella."
+  },
+  "ctaLabel": {
+    "en": "Build 2-in-1 Gift Card",
+    "fi": "Kokoa 2-in-1 lahjakortti"
+  },
+  "prefillService": "giftcard",
+  "prefillNote": {
+    "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup date: ",
+    "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: "
+  }
+}

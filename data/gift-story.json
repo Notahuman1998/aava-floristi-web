@@ -1,0 +1,75 @@
+{
+  "giftBuilder": {
+    "bouquets": [
+      {
+        "id": "rose-35",
+        "price": 35,
+        "label": {
+          "en": "Roses (35€)",
+          "fi": "Ruusut (35€)"
+        }
+      },
+      {
+        "id": "tulip-25",
+        "price": 25,
+        "label": {
+          "en": "Tulip Bundle (25€)",
+          "fi": "Tulppaanit (25€)"
+        }
+      },
+      {
+        "id": "grand-45",
+        "price": 45,
+        "label": {
+          "en": "Grand Bouquet (45€)",
+          "fi": "Juhlakimppu (45€)"
+        }
+      }
+    ],
+    "treatments": [
+      {
+        "id": "spa-pedicure",
+        "price": 55,
+        "serviceOption": "nails",
+        "label": {
+          "en": "Pedicure (55€)",
+          "fi": "Jalkahoito (55€)"
+        }
+      },
+      {
+        "id": "gel-manicure",
+        "price": 45,
+        "serviceOption": "nails",
+        "label": {
+          "en": "Manicure (~45€)",
+          "fi": "Manikyyri (~45€)"
+        }
+      },
+      {
+        "id": "gel-nails",
+        "price": 65,
+        "serviceOption": "nails",
+        "label": {
+          "en": "Gel Nails (~65€)",
+          "fi": "Geelikynnet (~65€)"
+        }
+      },
+      {
+        "id": "spa-massage",
+        "price": 45,
+        "serviceOption": "spa",
+        "label": {
+          "en": "Massage (45€)",
+          "fi": "Hieronta (45€)"
+        }
+      }
+    ]
+  },
+  "story": {
+    "image": "/assets/images/boutique-story.jpg",
+    "imageAlt": {
+      "en": "Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign",
+      "fi": "Aava Floristi & Span valoisa myymälä: viherkasvihyllyt, tuoreita kukkaämpäreitä, valkoinen onnenkissa tiskillä ja pinkki Floristi-valokyltti"
+    }
+  }
+}

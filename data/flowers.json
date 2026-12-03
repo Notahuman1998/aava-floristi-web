@@ -1,0 +1,194 @@
+{
+  "folioTabs": [
+    {
+      "id": "bouquets",
+      "label": {
+        "en": "Bouquets",
+        "fi": "Kimput"
+      },
+      "ledgerTitle": {
+        "en": "Roses & Bouquets",
+        "fi": "Ruusut & kimput"
+      },
+      "ledgerDetail": {
+        "en": "25€ - 45€",
+        "fi": "25€ - 45€"
+      },
+      "isPrice": true,
+      "image": "/assets/images/roses-bouquet.jpg",
+      "imageAlt": {
+        "en": "Hand-tied crimson and berry-rose bouquet wrapped in matte craft paper",
+        "fi": "Käsin sidottu punainen ja roosa ruusukimppu mattapaperissa"
+      }
+    },
+    {
+      "id": "tulips",
+      "label": {
+        "en": "Tulips",
+        "fi": "Tulppaanit"
+      },
+      "ledgerTitle": {
+        "en": "Seasonal Tulips",
+        "fi": "Kauden tulppaanit"
+      },
+      "ledgerDetail": {
+        "en": "Single stems & bundles",
+        "fi": "Yksittäin & kimppuina"
+      },
+      "isPrice": false,
+      "image": "/assets/images/tulips-spring.jpg",
+      "imageAlt": {
+        "en": "Seasonal rose, coral, and ivory tulips with violet lisianthus in clear glass",
+        "fi": "Tuoreet tulppaanit ja violetit eustomat lasimaljakossa"
+      }
+    },
+    {
+      "id": "plants",
+      "label": {
+        "en": "Plants & Orchids",
+        "fi": "Kasvit & orkideat"
+      },
+      "ledgerTitle": {
+        "en": "Ficus & Orchids",
+        "fi": "Ficus & orkideat"
+      },
+      "ledgerDetail": {
+        "en": "Care tips included",
+        "fi": "Hoito-ohjeet mukana"
+      },
+      "isPrice": false,
+      "image": "/assets/images/ficus-plants.jpg",
+      "imageAlt": {
+        "en": "Ficus tree, Monstera, and white Phalaenopsis orchid in matte stoneware pots",
+        "fi": "Ficus-puu, peikonlehti ja valkoinen orkidea keraamisissa ruukuissa"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "roses",
+      "categories": ["bouquets"],
+      "image": "/assets/images/roses-bouquet.jpg",
+      "imageAlt": {
+        "en": "Hand-tied bouquet of crimson, berry-rose, and blush roses wrapped in stone paper",
+        "fi": "Käsin sidottu ruusukimppu vaaleanpunaisista ja punaisista ruusuista"
+      },
+      "title": {
+        "en": "Roses & Hand-Tied Bouquets",
+        "fi": "Ruusut & sidotut kimput"
+      },
+      "price": {
+        "en": "25€ - 45€",
+        "fi": "25€ - 45€"
+      },
+      "description": {
+        "en": "Velvety red and pastel pink roses paired with carnations, baby's breath, and fresh greenery. Ready at the counter or tied while you wait.",
+        "fi": "Samettisen punaisia ja vaaleanpunaisia ruusuja, neilikoita sekä tuoretta vihreää. Valmiina tiskiltä tai toiveidesi mukaan sidottuna."
+      },
+      "note": {
+        "en": "Freshly wrapped in store",
+        "fi": "Kauniisti paketoituna myymälässä"
+      }
+    },
+    {
+      "id": "tulips",
+      "categories": ["bouquets"],
+      "image": "/assets/images/tulips-spring.jpg",
+      "imageAlt": {
+        "en": "Crisp seasonal tulips and purple lisianthus arranged in a clear glass vase",
+        "fi": "Raikkaat tulppaanit ja violetit eustomat lasimaljakossa"
+      },
+      "title": {
+        "en": "Seasonal Tulips & Lisianthus",
+        "fi": "Raikkaat tulppaanit & eustomat"
+      },
+      "price": {
+        "en": "Single stems & bundles",
+        "fi": "Yksittäin & kimppuina"
+      },
+      "description": {
+        "en": "Colorful tulips, violet lisianthus, and chrysanthemums conditioned every morning to brighten everyday Finnish tables.",
+        "fi": "Värikkäät tulppaanit, violetit eustomat ja krysanteemit tuovat raikkautta arkeen ja maljakkoon."
+      },
+      "note": {
+        "en": "Daily fresh buckets",
+        "fi": "Päivittäin huolletut leikkokukat"
+      }
+    },
+    {
+      "id": "plants",
+      "categories": ["plants"],
+      "image": "/assets/images/ficus-plants.jpg",
+      "imageAlt": {
+        "en": "Healthy Ficus tree, Monstera plant, and white Phalaenopsis orchid beside a window",
+        "fi": "Elinvoimainen Ficus, peikonlehti ja valkoinen orkidea ikkunan ääressä"
+      },
+      "title": {
+        "en": "Ficus, Monstera & Orchids",
+        "fi": "Ficus, peikonlehti & orkideat"
+      },
+      "price": {
+        "en": "In-store selection",
+        "fi": "Myymälävalikoima"
+      },
+      "description": {
+        "en": "Healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids selected for long life indoors.",
+        "fi": "Elinvoimaiset Ficus-kasvit, peikonlehdet, flamingokukat ja kukkivat orkideat pitkäaikaiseen vihreyteen."
+      },
+      "note": {
+        "en": "Free care tips included",
+        "fi": "Hoito-ohjeet kaupan päälle"
+      }
+    },
+    {
+      "id": "gifts",
+      "categories": ["gifts"],
+      "image": "/assets/images/gifts-ceramics.jpg",
+      "imageAlt": {
+        "en": "Stoneware vase with ranunculus, plush teddy bear pick, and ribbon-tied greeting cards",
+        "fi": "Keraaminen maljakko, suloinen nalle sekä nauhalla sidottuja onnittelukortteja"
+      },
+      "title": {
+        "en": "Teddy Bear Picks, Cards & Vases",
+        "fi": "Nallet, kortit & maljakot"
+      },
+      "price": {
+        "en": "Gift add-ons",
+        "fi": "Lahjalisät"
+      },
+      "description": {
+        "en": "Finish any bouquet with heart-holding teddy bear picks, greeting cards, decorative ribbons, and ceramic pots.",
+        "fi": "Viimeistele kukkakimppu suloisella sydän-nallella, onnittelukortilla, nauhoilla tai kauniilla suojaruukulla."
+      },
+      "note": {
+        "en": "Pair with a Nail or Spa Gift Card",
+        "fi": "Yhdistä Kynsi- tai Spa-lahjakorttiin"
+      }
+    },
+    {
+      "id": "celebrations",
+      "categories": ["bouquets"],
+      "image": "/assets/images/celebrations-floral.jpg",
+      "imageAlt": {
+        "en": "Airy white and dusty-rose celebration bouquet finished with silk ribbon",
+        "fi": "Juhlava valkoinen ja roosa kukkakimppu silkkirusetilla"
+      },
+      "title": {
+        "en": "Celebrations, Graduations & Weddings",
+        "fi": "Juhlakukat, valmistujaiset & häät"
+      },
+      "price": {
+        "en": "Custom pre-order",
+        "fi": "Ennakkotilauksesta"
+      },
+      "description": {
+        "en": "From Mother's Day and graduation roses to wedding bouquets and sympathy arrangements, crafted with ten years of floristry.",
+        "fi": "Äitienpäivä, valmistujaisruusut, hääkimput ja surusidonta yli kymmenen vuoden kokemuksella."
+      },
+      "note": {
+        "en": "Pre-order by phone or in store",
+        "fi": "Ennakkotilaukset puhelimitse tai myymälässä"
+      }
+    }
+  ]
+}
