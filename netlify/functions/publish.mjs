@@ -45,7 +45,7 @@ export default async (req) => {
     return jsonResponse({ error: "Session expired. Please sign in again." }, 401);
   }
 
-  const ghToken = getEnv("GITHUB_TOKEN");
+  const ghToken = getEnv("GITHUB_TOKEN").trim();
   const ghRepo = getEnv("GITHUB_REPO").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "");
   const ghBranch = (getEnv("GITHUB_BRANCH") || "main").trim();
 
@@ -166,10 +166,18 @@ export default async (req) => {
     });
   } catch (err) {
     console.error("Publish error:", err);
-    return jsonResponse(
-      { error: "Could not save changes to GitHub. Check Netlify environment settings and try again." },
-      502
-    );
+    const msg = String((err && err.message) || "");
+    let hint = "Could not save changes to GitHub. Check Netlify environment settings and try again.";
+    if (msg.includes("GitHub API 401")) {
+      hint = "GitHub rejected GITHUB_TOKEN (401). Please generate a fresh token and update GITHUB_TOKEN in Netlify.";
+    } else if (msg.includes("GitHub API 403")) {
+      hint = "GitHub token lacks write permission (403). Make sure Repository permissions -> Contents is set to Read and write for Notahuman1998/aava-floristi-web.";
+    } else if (msg.includes("GitHub API 404")) {
+      hint = "GitHub repo or branch not found (404). Check GITHUB_REPO, GITHUB_BRANCH, and that the token includes this repository.";
+    } else if (msg.includes("GitHub API 422")) {
+      hint = "GitHub rejected the branch update (422). Check if branch protection is enabled on this branch.";
+    }
+    return jsonResponse({ error: hint }, 502);
   }
 };
 
