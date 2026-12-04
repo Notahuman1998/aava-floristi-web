@@ -599,62 +599,7 @@ content:
                     label: Finnish (Suomi)
                     type: string
                     required: true
-          - name: menuCategories
-        label: Categorized Timma Service Menu (4 Categories)
-        description: Complete service menu synced with Timma (Pedicures, Hands & Nails, Head Spa, Massage).
-        type: object
-        list:
-          collapsible: true
-        fields:
-          - name: id
-            label: Category ID
-            type: string
-          - name: serviceOption
-            label: Inquiry Service Key (nails or spa)
-            type: string
-          - name: label
-            label: Category Label
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: fi
-                label: Finnish (Suomi)
-                type: string
-          - name: items
-            label: Category Services
-            type: object
-            list:
-              collapsible: true
-            fields:
-              - name: id
-                label: Item Key
-                type: string
-              - name: title
-                label: Service Title
-                type: object
-                fields:
-                  - name: en
-                    label: English
-                    type: string
-                  - name: fi
-                    label: Finnish (Suomi)
-                    type: string
-              - name: description
-                label: Description
-                type: object
-                fields:
-                  - name: en
-                    label: English
-                    type: text
-                  - name: fi
-                    label: Finnish (Suomi)
-                    type: text
-              - name: price
-                label: Timma Price
-                type: string
-      - name: treatments
+          - name: treatments
             label: Spa Treatment Choices
             type: object
             list:
@@ -703,3 +648,41 @@ content:
               - name: fi
                 label: Finnish (Suomi)
                 type: string
+
+  - name: booking
+    label: Direct Web Booking & Staff Schedule
+    description: Configure slot intervals, buffer time, cancellation notice, WhatsApp fallback, and staff schedules for 0%-commission direct booking.
+    type: file
+    path: data/booking.json
+    fields:
+      - name: enabled
+        label: Enable Direct Web Booking
+        type: boolean
+        default: true
+      - name: slotIntervalMin
+        label: Slot Step Interval (minutes, e.g. 30)
+        type: number
+        default: 30
+      - name: bufferMin
+        label: Turnaround Buffer Between Bookings (minutes)
+        type: number
+        default: 15
+      - name: minLeadTimeMin
+        label: Minimum Advance Notice (minutes)
+        type: number
+        default: 60
+      - name: maxAdvanceDays
+        label: Max Days Ahead Customers Can Book
+        type: number
+        default: 60
+      - name: cancellationNoticeHours
+        label: Free Online Cancellation Cutoff (hours)
+        type: number
+        default: 12
+      - name: showTimmaFallback
+        label: Show Optional Timma Profile Link
+        type: boolean
+        default: false
+      - name: whatsappNumber
+        label: WhatsApp Number (international digits only, e.g. 358413191686)
+        type: string

@@ -21,9 +21,15 @@
   var activePanelMode = 'booking';
   var activeBookingCat = 'jalkahoidot';
   var selectedBookingItemId = '';
+  var selectedBookingAddons = [];
+  var selectedBookingStaffId = 'any';
   var selectedBookingDate = '';
-  var selectedBookingTime = '11:00';
-  var BOOKING_TIME_SLOTS = ['09:30', '11:00', '12:30', '14:00', '15:30', '17:00'];
+  var selectedBookingTime = '';
+  var bookingSlotsCache = [];
+  var bookingSlotsLoading = false;
+  var bookingLiveMode = false;
+  var lastBookingConfirmation = null;
+  var availabilityReqSeq = 0;
   var lastGiftTotal = null;
 
   function getMotion() {
@@ -93,7 +99,33 @@
       featuredTab: 'Featured',
       addonsTitle: 'Nail Art & Extension Add-ons (Lisäpalvelut)',
       addonsNote: 'Add any finish when booking Hands/Nails',
-      servicesCount: function (n) { return n + (n === 1 ? ' service' : ' services'); }
+      servicesCount: function (n) { return n + (n === 1 ? ' service' : ' services'); },
+      anySpecialist: 'Any available',
+      liveCalendarPill: 'Live Calendar · 0% Fee',
+      directBookingPill: 'Direct Studio Booking',
+      checkingTimes: 'Checking open times...',
+      noSlotsDay: 'No open times left on this date. Please choose another day.',
+      slotsCount: function (n, live) {
+        return n + (n === 1 ? ' open time' : ' open times') + (live ? ' · synced live with studio calendar' : ' · Helsinki time');
+      },
+      errBookingEmail: 'Please enter a valid email address (or leave blank).',
+      errBookingSlot: 'Please pick an available time slot.',
+      confirmingBooking: 'Confirming...',
+      confirmBookingBtn: 'Confirm Booking',
+      confirmedLiveTitle: 'Booking Confirmed',
+      confirmedFallbackTitle: 'Booking Request Received',
+      confirmedLiveCopy: function (emailSent) {
+        return emailSent
+          ? 'Your appointment is locked into our studio calendar and a confirmation email with calendar invite is on the way. Warm kahvi awaits!'
+          : 'Your appointment is locked into our studio calendar. Save the calendar invite below or send yourself a WhatsApp copy — warm kahvi awaits!';
+      },
+      confirmedFallbackCopy: 'Your booking details have been sent directly to Aava Floristi & Spa. We will confirm your exact slot shortly — or tap WhatsApp below for an instant reply.',
+      lblService: 'Treatment',
+      lblAddons: 'Add-ons',
+      lblSpecialist: 'Specialist',
+      lblWhen: 'Date & Time',
+      lblPrice: 'Total Price',
+      lblLocation: 'Location'
     },
     fi: {
       pageTitle: 'Aava Floristi & Spa | Kukkakauppa, Kynnet & Hyvinvointi',
@@ -148,7 +180,33 @@
       featuredTab: 'Suosituimmat',
       addonsTitle: 'Lisäpalvelut (Kädet/kynnet)',
       addonsNote: 'Valittavissa kynsipalvelun yhteyteen',
-      servicesCount: function (n) { return n + (n === 1 ? ' palvelu' : ' palvelua'); }
+      servicesCount: function (n) { return n + (n === 1 ? ' palvelu' : ' palvelua'); },
+      anySpecialist: 'Kuka tahansa',
+      liveCalendarPill: 'Reaaliaikainen kalenteri',
+      directBookingPill: 'Suora nettiajanvaraus',
+      checkingTimes: 'Tarkistetaan vapaita aikoja...',
+      noSlotsDay: 'Ei vapaita aikoja tälle päivälle. Valitse toinen päivämäärä.',
+      slotsCount: function (n, live) {
+        return n + (n === 1 ? ' vapaa aika' : ' vapaata aikaa') + (live ? ' · reaaliaikainen kalenteri' : ' · Suomen aikaa');
+      },
+      errBookingEmail: 'Tarkista sähköpostiosoite (tai jätä tyhjäksi).',
+      errBookingSlot: 'Valitse vapaa kellonaika.',
+      confirmingBooking: 'Vahvistetaan...',
+      confirmBookingBtn: 'Vahvista varaus',
+      confirmedLiveTitle: 'Varaus vahvistettu',
+      confirmedFallbackTitle: 'Varauspyyntö vastaanotettu',
+      confirmedLiveCopy: function (emailSent) {
+        return emailSent
+          ? 'Aikasi on varattu kalenteriimme ja vahvistusviesti kalenterikutsuineen on lähetetty sähköpostiisi. Lämmin kahvi odottaa!'
+          : 'Aikasi on varattu kalenteriimme. Voit tallentaa kalenterikutsun alta tai lähettää kopion WhatsAppilla — lämmin kahvi odottaa!';
+      },
+      confirmedFallbackCopy: 'Varauksesi tiedot on lähetetty suoraan Aava Floristi & Spalle. Vahvistamme aikasi pian — tai voit laittaa viestin suoraan WhatsAppilla alta.',
+      lblService: 'Hoito',
+      lblAddons: 'Lisäpalvelut',
+      lblSpecialist: 'Tekijä',
+      lblWhen: 'Aika',
+      lblPrice: 'Hinta yhteensä',
+      lblLocation: 'Sijainti'
     }
   };
 
@@ -212,7 +270,8 @@
       fetchJsonFile('./data/campaign.json'),
       fetchJsonFile('./data/flowers.json'),
       fetchJsonFile('./data/spa.json'),
-      fetchJsonFile('./data/gift-story.json')
+      fetchJsonFile('./data/gift-story.json'),
+      fetchJsonFile('./data/booking.json').catch(function () { return (siteData && siteData.booking) || {}; })
     ])
       .then(function (parts) {
         var shop = parts[0] || {};
@@ -220,6 +279,7 @@
         var flowersData = parts[2] || {};
         var spa = parts[3] || {};
         var giftStory = parts[4] || {};
+        var bookingCfg = parts[5] || {};
         siteData = {
           meta: shop,
           campaignPopup: campaign,
@@ -227,7 +287,8 @@
           flowers: flowersData.items || [],
           spa: spa,
           giftBuilder: giftStory.giftBuilder || { bouquets: [], treatments: [] },
-          story: giftStory.story || {}
+          story: giftStory.story || {},
+          booking: bookingCfg
         };
         return siteData;
       })
@@ -806,10 +867,17 @@
     if (mobPhoneText) mobPhoneText.textContent = siteData.meta.phoneDisplay;
 
     var timmaHref = (siteData.meta && siteData.meta.timmaUrl) || 'https://timma.fi/yritys/aava-floristi-sincere-9-master';
+    var showTimma = !!(siteData.booking && siteData.booking.showTimmaFallback);
     var lookbookTimma = document.getElementById('lookbook-timma-link');
     var bookingTimma = document.getElementById('booking-timma-link');
-    if (lookbookTimma) lookbookTimma.setAttribute('href', timmaHref);
-    if (bookingTimma) bookingTimma.setAttribute('href', timmaHref);
+    if (lookbookTimma) {
+      lookbookTimma.setAttribute('href', timmaHref);
+      lookbookTimma.hidden = !showTimma;
+    }
+    if (bookingTimma) {
+      bookingTimma.setAttribute('href', timmaHref);
+      bookingTimma.hidden = !showTimma;
+    }
 
     if (siteData.spa) {
       var spaHeroImg = document.getElementById('spa-hero-photo');
@@ -1127,7 +1195,316 @@
     return day === 0 || day === 6;
   }
 
-  function renderTimmaBookingPane() {
+  function parseDurationMinClient(durStr) {
+    var m = String(durStr || '').match(/(\d+)/);
+    var val = m ? parseInt(m[1], 10) : 45;
+    return val >= 15 && val <= 240 ? val : 45;
+  }
+
+  function parseEuroClient(priceStr) {
+    var m = String(priceStr || '').match(/(\d+(?:[.,]\d+)?)/);
+    return m ? parseFloat(m[1].replace(',', '.')) : 0;
+  }
+
+  function formatBookingPriceTotal(item, cat) {
+    if (!item) return '';
+    var addonsList = Array.isArray(cat && cat.additionalServices) ? cat.additionalServices : [];
+    var extra = 0;
+    selectedBookingAddons.forEach(function (idx) {
+      if (addonsList[idx]) extra += parseEuroClient(addonsList[idx].price);
+    });
+    if (!extra) return item.price || '';
+    var base = parseEuroClient(item.price);
+    if (!base) return (item.price || '') + ' + ' + extra + '€';
+    var prefix = /^alk\./i.test(String(item.price || '').trim()) ? 'alk. ' : '';
+    var total = Math.round((base + extra) * 100) / 100;
+    return prefix + total + '€';
+  }
+
+  function getBookingEligibleStaff(categoryId) {
+    var cfg = (siteData && siteData.booking) || {};
+    var staff = Array.isArray(cfg.staff) ? cfg.staff : [];
+    return staff.filter(function (s) {
+      return !Array.isArray(s.categories) || !s.categories.length || s.categories.indexOf(categoryId) !== -1;
+    });
+  }
+
+  function formatMinHhMm(mins) {
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  function computeLocalPreviewSlots(dateStr, durationMin, categoryId, staffId) {
+    var cfg = (siteData && siteData.booking) || {};
+    var interval = Math.max(15, Number(cfg.slotIntervalMin) || 30);
+    var weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var parsed = new Date(dateStr + 'T12:00:00');
+    if (isNaN(parsed.getTime())) return [];
+    var wd = weekdays[parsed.getDay()];
+
+    var hoursRows = (siteData && siteData.meta && siteData.meta.hours) || [];
+    var dayRule = hoursRows.find(function (r) {
+      return Array.isArray(r.days) && r.days.indexOf(wd) !== -1;
+    }) || { open: '09:00', close: (wd === 'Sat' || wd === 'Sun') ? '16:00' : '19:00' };
+
+    var shopOpen = parseHhMm(dayRule.open || '09:00');
+    var shopClose = parseHhMm(dayRule.close || '19:00');
+    var eligible = getBookingEligibleStaff(categoryId);
+    if (staffId && staffId !== 'any') {
+      eligible = eligible.filter(function (s) { return s.id === staffId; });
+    }
+    if (!eligible.length) {
+      eligible = [{ id: 'studio', name: 'Aava Studio', hours: null }];
+    }
+
+    var minStart = Infinity;
+    var maxEnd = -Infinity;
+    var windows = [];
+    eligible.forEach(function (member) {
+      var mh = member.hours && member.hours[wd];
+      if (member.hours && mh === null) return;
+      var sMin = mh ? Math.max(shopOpen, parseHhMm(mh[0])) : shopOpen;
+      var eMin = mh ? Math.min(shopClose, parseHhMm(mh[1])) : shopClose;
+      if (eMin - sMin < durationMin) return;
+      windows.push({ id: member.id, start: sMin, end: eMin });
+      if (sMin < minStart) minStart = sMin;
+      if (eMin > maxEnd) maxEnd = eMin;
+    });
+
+    if (!windows.length) return [];
+    var out = [];
+    for (var tMin = minStart; tMin + durationMin <= maxEnd; tMin += interval) {
+      var free = windows.filter(function (w) { return tMin >= w.start && tMin + durationMin <= w.end; }).map(function (w) { return w.id; });
+      if (free.length) {
+        out.push({ time: formatMinHhMm(tMin), availableStaffIds: free });
+      }
+    }
+    return out;
+  }
+
+  function buildClientIcs(conf) {
+    if (conf && conf.icsContent) return conf.icsContent;
+    var dt = conf.date || formatLocalYyyyMmDd(new Date());
+    var tm = conf.time || '10:00';
+    var start = new Date(dt + 'T' + tm + ':00');
+    var end = new Date(start.getTime() + (Number(conf.durationMin) || 45) * 60000);
+    function stamp(d) {
+      return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    }
+    var addr = (siteData && siteData.meta && t(siteData.meta.addressLine)) || 'Puistolantori 1, 00760 Helsinki';
+    return [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Aava Floristi & Spa//Web Booking//EN',
+      'BEGIN:VEVENT',
+      'UID:' + (conf.bookingRef || 'aava').toLowerCase() + '@aavafloristi.fi',
+      'DTSTAMP:' + stamp(new Date()),
+      'DTSTART:' + stamp(start),
+      'DTEND:' + stamp(end),
+      'SUMMARY:Aava Floristi & Spa: ' + (conf.serviceTitle || ''),
+      'LOCATION:' + addr,
+      'DESCRIPTION:' + (conf.bookingRef ? 'Ref ' + conf.bookingRef + ' · ' : '') + (conf.staffName || ''),
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+  }
+
+  function buildWhatsAppBookingUrl(cat, item, priceTotal) {
+    var waNum = (siteData && siteData.booking && siteData.booking.whatsappNumber) || '358413191686';
+    var addonsList = Array.isArray(cat && cat.additionalServices) ? cat.additionalServices : [];
+    var addonText = selectedBookingAddons.map(function (i) { return addonsList[i] ? t(addonsList[i].title) : ''; }).filter(Boolean).join(', ');
+    var staffObj = getBookingEligibleStaff(cat.id).find(function (s) { return s.id === selectedBookingStaffId; });
+    var staffLabel = staffObj ? staffObj.name : UI_COPY[currentLang].anySpecialist;
+    var msg = (currentLang === 'fi' ? 'Hei Aava Floristi & Spa! Haluaisin varata ajan: ' : 'Hi Aava Floristi & Spa! I would like to book: ') +
+      t(item.title) + (addonText ? ' + ' + addonText : '') + ' (' + priceTotal + ')' +
+      ' · ' + staffLabel +
+      ' · ' + selectedBookingDate + (selectedBookingTime ? ' ' + selectedBookingTime : '');
+    return 'https://wa.me/' + encodeURIComponent(waNum) + '?text=' + encodeURIComponent(msg);
+  }
+
+  function renderBookingSlotButtons() {
+    var slotGrid = document.getElementById('booking-slot-grid');
+    var slotStatus = document.getElementById('booking-slot-status');
+    var livePill = document.getElementById('booking-live-pill');
+    var livePillText = document.getElementById('booking-live-pill-text');
+    if (!slotGrid) return;
+
+    if (livePill && livePillText) {
+      livePill.classList.toggle('is-live', bookingLiveMode);
+      livePillText.textContent = bookingLiveMode ? UI_COPY[currentLang].liveCalendarPill : UI_COPY[currentLang].directBookingPill;
+    }
+
+    if (bookingSlotsLoading) {
+      slotGrid.innerHTML = '<div class="time-slot-empty">' + escapeHtml(UI_COPY[currentLang].checkingTimes) + '</div>';
+      if (slotStatus) slotStatus.textContent = '';
+      return;
+    }
+
+    if (!bookingSlotsCache.length) {
+      selectedBookingTime = '';
+      slotGrid.innerHTML = '<div class="time-slot-empty">' + escapeHtml(UI_COPY[currentLang].noSlotsDay) + '</div>';
+      if (slotStatus) slotStatus.textContent = '';
+      updateBookingSummaryAndLinks();
+      return;
+    }
+
+    var stillValid = bookingSlotsCache.some(function (s) { return s.time === selectedBookingTime; });
+    if (!stillValid) {
+      selectedBookingTime = bookingSlotsCache[0].time;
+    }
+
+    slotGrid.innerHTML = bookingSlotsCache.map(function (slot) {
+      var pressed = slot.time === selectedBookingTime;
+      return (
+        '<button type="button" class="time-slot-btn" data-time-slot="' + escapeHtml(slot.time) + '" aria-pressed="' + String(pressed) + '">' +
+          escapeHtml(slot.time) +
+        '</button>'
+      );
+    }).join('');
+
+    slotGrid.querySelectorAll('[data-time-slot]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedBookingTime = btn.getAttribute('data-time-slot');
+        slotGrid.querySelectorAll('[data-time-slot]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-time-slot') === selectedBookingTime));
+        });
+        updateBookingSummaryAndLinks();
+      });
+    });
+
+    if (slotStatus) {
+      slotStatus.textContent = UI_COPY[currentLang].slotsCount(bookingSlotsCache.length, bookingLiveMode);
+    }
+    updateBookingSummaryAndLinks();
+  }
+
+  function updateBookingSummaryAndLinks() {
+    if (!siteData || !siteData.spa || !Array.isArray(siteData.spa.menuCategories)) return;
+    var cat = siteData.spa.menuCategories.find(function (c) { return c.id === activeBookingCat; }) || siteData.spa.menuCategories[0];
+    if (!cat || !cat.items || !cat.items.length) return;
+    var item = cat.items.find(function (it, idx) { return safeItemId(it, cat.id, idx) === selectedBookingItemId; }) || cat.items[0];
+    var priceTotal = formatBookingPriceTotal(item, cat);
+    var addonsList = Array.isArray(cat.additionalServices) ? cat.additionalServices : [];
+    var addonCount = selectedBookingAddons.filter(function (i) { return !!addonsList[i]; }).length;
+    var addonSuffix = addonCount ? (' +' + addonCount + (currentLang === 'fi' ? ' lisäpalvelu' + (addonCount > 1 ? 'a' : '') : ' add-on' + (addonCount > 1 ? 's' : ''))) : '';
+    var staffObj = getBookingEligibleStaff(cat.id).find(function (s) { return s.id === selectedBookingStaffId; });
+    var staffLabel = staffObj ? staffObj.name : UI_COPY[currentLang].anySpecialist;
+
+    var summaryLine = document.getElementById('booking-summary-line');
+    if (summaryLine) {
+      if (selectedBookingTime) {
+        summaryLine.innerHTML =
+          '<strong>' + escapeHtml(UI_COPY[currentLang].bookingSummary(t(item.title) + addonSuffix, priceTotal, selectedBookingDate, selectedBookingTime)) + '</strong>' +
+          '<span class="booking-summary-meta"> · ' + escapeHtml(staffLabel) + (item.duration ? ' · ' + escapeHtml(item.duration) : '') + '</span>';
+      } else {
+        summaryLine.innerHTML = '<strong>' + escapeHtml(t(item.title) + addonSuffix + ' (' + priceTotal + ')') + '</strong>';
+      }
+    }
+
+    var waLink = document.getElementById('booking-whatsapp-link');
+    if (waLink) {
+      waLink.setAttribute('href', buildWhatsAppBookingUrl(cat, item, priceTotal));
+    }
+  }
+
+  function fetchBookingAvailability() {
+    if (!siteData || !siteData.spa || !Array.isArray(siteData.spa.menuCategories)) return;
+    var cat = siteData.spa.menuCategories.find(function (c) { return c.id === activeBookingCat; }) || siteData.spa.menuCategories[0];
+    if (!cat || !cat.items || !cat.items.length) return;
+    var item = cat.items.find(function (it, idx) { return safeItemId(it, cat.id, idx) === selectedBookingItemId; }) || cat.items[0];
+    var durationMin = parseDurationMinClient(item.duration);
+
+    if (window.location.protocol === 'file:' || typeof window.fetch !== 'function') {
+      bookingLiveMode = false;
+      bookingSlotsLoading = false;
+      bookingSlotsCache = computeLocalPreviewSlots(selectedBookingDate, durationMin, cat.id, selectedBookingStaffId);
+      renderBookingSlotButtons();
+      return;
+    }
+
+    var reqId = ++availabilityReqSeq;
+    bookingSlotsLoading = true;
+    renderBookingSlotButtons();
+
+    var qs = new URLSearchParams({
+      date: selectedBookingDate,
+      categoryId: cat.id,
+      serviceId: safeItemId(item, cat.id, 0),
+      staffId: selectedBookingStaffId || 'any'
+    });
+
+    window.fetch('/api/availability?' + qs.toString(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (reqId !== availabilityReqSeq) return;
+        bookingSlotsLoading = false;
+        bookingLiveMode = Boolean(data && data.live);
+        bookingSlotsCache = Array.isArray(data && data.slots) ? data.slots : [];
+        renderBookingSlotButtons();
+      })
+      .catch(function () {
+        if (reqId !== availabilityReqSeq) return;
+        bookingSlotsLoading = false;
+        bookingLiveMode = false;
+        bookingSlotsCache = computeLocalPreviewSlots(selectedBookingDate, durationMin, cat.id, selectedBookingStaffId);
+        renderBookingSlotButtons();
+      });
+  }
+
+  function renderConfirmationCard() {
+    var card = document.getElementById('booking-confirmation-card');
+    var form = document.getElementById('timma-custom-picker');
+    if (!card || !form) return;
+
+    if (!lastBookingConfirmation) {
+      card.hidden = true;
+      form.hidden = false;
+      return;
+    }
+
+    var c = lastBookingConfirmation;
+    var copy = UI_COPY[currentLang];
+    form.hidden = true;
+    card.hidden = false;
+
+    var headEl = document.getElementById('confirm-heading');
+    var refEl = document.getElementById('confirm-ref');
+    var subEl = document.getElementById('confirm-subcopy');
+    var dlEl = document.getElementById('confirm-details');
+    var waBtn = document.getElementById('confirm-whatsapp-btn');
+
+    if (headEl) headEl.textContent = c.live ? copy.confirmedLiveTitle : copy.confirmedFallbackTitle;
+    if (refEl) refEl.textContent = c.bookingRef ? ('#' + c.bookingRef) : '';
+    if (subEl) subEl.textContent = c.live ? copy.confirmedLiveCopy(c.emailSent) : copy.confirmedFallbackCopy;
+
+    var addr = (siteData && siteData.meta && t(siteData.meta.addressLine)) || 'Puistolantori 1, 00760 Helsinki';
+    var rows = [
+      [copy.lblService, c.serviceTitle + (c.durationMin ? ' (' + c.durationMin + ' min)' : '')],
+      c.addons && c.addons.length ? [copy.lblAddons, c.addons.join(', ')] : null,
+      [copy.lblSpecialist, c.staffName],
+      [copy.lblWhen, c.date + ' · ' + c.time + ' (Helsinki)'],
+      [copy.lblPrice, c.price],
+      [copy.lblLocation, addr]
+    ].filter(Boolean);
+
+    if (dlEl) {
+      dlEl.innerHTML = rows.map(function (r) {
+        return '<div class="confirm-detail-row"><dt>' + escapeHtml(r[0]) + '</dt><dd class="tabular-nums">' + escapeHtml(r[1]) + '</dd></div>';
+      }).join('');
+    }
+
+    if (waBtn) {
+      var waNum = (siteData && siteData.booking && siteData.booking.whatsappNumber) || '358413191686';
+      var waText = (c.bookingRef ? '[' + c.bookingRef + '] ' : '') + c.serviceTitle + ' · ' + c.date + ' ' + c.time + ' · ' + c.staffName + ' (' + c.price + ')';
+      waBtn.setAttribute('href', 'https://wa.me/' + encodeURIComponent(waNum) + '?text=' + encodeURIComponent(waText));
+    }
+  }
+
+  function renderTimmaBookingPane(skipFetch) {
     var bookingPane = document.getElementById('timma-booking-pane');
     if (!bookingPane || !siteData || !siteData.spa) return;
 
@@ -1149,7 +1526,14 @@
     }
 
     if (embedSlot) embedSlot.hidden = true;
+
+    if (lastBookingConfirmation) {
+      renderConfirmationCard();
+      return;
+    }
     if (customPicker) customPicker.hidden = false;
+    var confCard = document.getElementById('booking-confirmation-card');
+    if (confCard) confCard.hidden = true;
 
     var categories = Array.isArray(siteData.spa.menuCategories) ? siteData.spa.menuCategories : [];
     if (!categories.length) return;
@@ -1172,7 +1556,9 @@
         btn.addEventListener('click', function () {
           activeBookingCat = btn.getAttribute('data-booking-cat');
           selectedBookingItemId = '';
-          renderTimmaBookingPane();
+          selectedBookingAddons = [];
+          selectedBookingStaffId = 'any';
+          renderTimmaBookingPane(false);
         });
       });
     }
@@ -1195,64 +1581,109 @@
       treatmentSelect.value = selectedBookingItemId;
     }
 
+    // Optional Add-ons (e.g. Lisäpalvelut on Kädet/kynnet)
+    var addonsWrap = document.getElementById('booking-addons-wrap');
+    var addonsGrid = document.getElementById('booking-addons-grid');
+    var availAddons = Array.isArray(activeCatObj.additionalServices) ? activeCatObj.additionalServices : [];
+    if (addonsWrap && addonsGrid) {
+      if (availAddons.length) {
+        addonsWrap.hidden = false;
+        addonsGrid.innerHTML = availAddons.map(function (addon, idx) {
+          var checked = selectedBookingAddons.indexOf(idx) !== -1;
+          return (
+            '<button type="button" class="booking-addon-chip" data-addon-idx="' + idx + '" aria-pressed="' + String(checked) + '">' +
+              '<span>' + escapeHtml(t(addon.title)) + '</span>' +
+              '<strong class="tabular-nums">' + escapeHtml(addon.price) + '</strong>' +
+            '</button>'
+          );
+        }).join('');
+
+        addonsGrid.querySelectorAll('[data-addon-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-addon-idx'), 10);
+            var pos = selectedBookingAddons.indexOf(idx);
+            if (pos === -1) selectedBookingAddons.push(idx);
+            else selectedBookingAddons.splice(pos, 1);
+            btn.setAttribute('aria-pressed', String(pos === -1));
+            updateBookingSummaryAndLinks();
+          });
+        });
+      } else {
+        addonsWrap.hidden = true;
+        addonsGrid.innerHTML = '';
+      }
+    }
+
+    // Specialist Selector
+    var staffTabsEl = document.getElementById('booking-staff-tabs');
+    var eligibleStaff = getBookingEligibleStaff(activeCatObj.id);
+    if (selectedBookingStaffId !== 'any' && !eligibleStaff.some(function (s) { return s.id === selectedBookingStaffId; })) {
+      selectedBookingStaffId = 'any';
+    }
+    if (staffTabsEl) {
+      var staffBtns = [];
+      if (eligibleStaff.length > 1) {
+        staffBtns.push(
+          '<button type="button" class="booking-cat-btn" data-booking-staff="any" aria-pressed="' + String(selectedBookingStaffId === 'any') + '">' +
+            escapeHtml(UI_COPY[currentLang].anySpecialist) +
+          '</button>'
+        );
+      } else if (eligibleStaff.length === 1) {
+        selectedBookingStaffId = eligibleStaff[0].id;
+      }
+      eligibleStaff.forEach(function (member) {
+        var pressed = selectedBookingStaffId === member.id;
+        staffBtns.push(
+          '<button type="button" class="booking-cat-btn" data-booking-staff="' + escapeHtml(member.id) + '" aria-pressed="' + String(pressed) + '">' +
+            escapeHtml(member.name) +
+          '</button>'
+        );
+      });
+      staffTabsEl.innerHTML = staffBtns.join('');
+      staffTabsEl.querySelectorAll('[data-booking-staff]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedBookingStaffId = btn.getAttribute('data-booking-staff');
+          renderTimmaBookingPane(false);
+        });
+      });
+    }
+
     var dateInput = document.getElementById('booking-date-input');
     var now = new Date();
     var todayStr = formatLocalYyyyMmDd(now);
-    if (!selectedBookingDate) {
+    var maxDays = (siteData.booking && Number(siteData.booking.maxAdvanceDays)) || 60;
+    var maxDateStr = formatLocalYyyyMmDd(new Date(now.getTime() + maxDays * 86400000));
+    if (!selectedBookingDate || selectedBookingDate < todayStr) {
       var tomorrow = new Date(now.getTime() + 86400000);
       selectedBookingDate = formatLocalYyyyMmDd(tomorrow);
     }
     if (dateInput) {
       dateInput.min = todayStr;
+      dateInput.max = maxDateStr;
       dateInput.value = selectedBookingDate;
     }
 
     var isWeekend = isWeekendDateStr(selectedBookingDate);
-    if (isWeekend && selectedBookingTime === '17:00') {
-      selectedBookingTime = '14:00';
-    }
-
     var hoursNote = document.getElementById('booking-hours-note');
     if (hoursNote) {
       hoursNote.textContent = isWeekend ? UI_COPY[currentLang].weekendHoursNote : UI_COPY[currentLang].weekdayHoursNote;
     }
 
-    var slotGrid = document.getElementById('booking-slot-grid');
-    if (slotGrid) {
-      slotGrid.innerHTML = BOOKING_TIME_SLOTS.map(function (slot) {
-        var disabled = isWeekend && slot === '17:00';
-        var pressed = !disabled && slot === selectedBookingTime;
-        return (
-          '<button type="button" class="time-slot-btn" data-time-slot="' + slot + '" aria-pressed="' + String(pressed) + '"' + (disabled ? ' disabled' : '') + '>' +
-            slot +
-          '</button>'
-        );
-      }).join('');
-
-      slotGrid.querySelectorAll('[data-time-slot]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (btn.disabled) return;
-          selectedBookingTime = btn.getAttribute('data-time-slot');
-          renderTimmaBookingPane();
-        });
-      });
-    }
-
-    var summaryLine = document.getElementById('booking-summary-line');
-    var chosenItem = items.find(function (item, idx) {
-      return safeItemId(item, activeCatObj.id, idx) === selectedBookingItemId;
-    }) || items[0];
-    if (summaryLine && chosenItem) {
-      summaryLine.innerHTML =
-        '<strong>' + escapeHtml(UI_COPY[currentLang].bookingSummary(t(chosenItem.title), chosenItem.price, selectedBookingDate, selectedBookingTime)) + '</strong>';
+    if (skipFetch) {
+      renderBookingSlotButtons();
+    } else {
+      fetchBookingAvailability();
     }
   }
 
   function openBookingForTarget(catId, itemId, fallbackService) {
+    lastBookingConfirmation = null;
     if (catId) activeBookingCat = normalizeCategoryId(catId);
     if (itemId) selectedBookingItemId = itemId;
+    selectedBookingAddons = [];
+    selectedBookingStaffId = 'any';
     setPanelMode('booking', true);
-    renderTimmaBookingPane();
+    renderTimmaBookingPane(false);
     var visitEl = document.getElementById('visit');
     if (visitEl) {
       var motion = getMotion();
@@ -1285,7 +1716,7 @@
     if (treatmentSelect) {
       treatmentSelect.addEventListener('change', function () {
         selectedBookingItemId = treatmentSelect.value;
-        renderTimmaBookingPane();
+        renderTimmaBookingPane(false);
       });
     }
 
@@ -1294,28 +1725,217 @@
       dateInput.addEventListener('change', function () {
         if (dateInput.value) {
           selectedBookingDate = dateInput.value;
-          renderTimmaBookingPane();
+          renderTimmaBookingPane(false);
         }
       });
     }
 
+    var bookingForm = document.getElementById('timma-custom-picker');
+    var nameIn = document.getElementById('booking-name');
+    var phoneIn = document.getElementById('booking-phone');
+    var emailIn = document.getElementById('booking-email');
+    var notesIn = document.getElementById('booking-notes');
+    var botIn = document.getElementById('booking-bot-field');
     var confirmBtn = document.getElementById('booking-confirm-btn');
-    if (confirmBtn) {
-      confirmBtn.addEventListener('click', function () {
+    var confirmLbl = document.getElementById('booking-confirm-label');
+    var submitErr = document.getElementById('booking-submit-error');
+
+    function setBookFieldErr(inputEl, errId, msg) {
+      var err = document.getElementById(errId);
+      if (inputEl) {
+        if (msg) inputEl.setAttribute('aria-invalid', 'true');
+        else inputEl.removeAttribute('aria-invalid');
+      }
+      if (err) {
+        err.textContent = msg || '';
+        err.classList.toggle('is-visible', Boolean(msg));
+      }
+    }
+
+    if (nameIn) nameIn.addEventListener('input', function () { setBookFieldErr(nameIn, 'err-booking-name', ''); });
+    if (phoneIn) phoneIn.addEventListener('input', function () { setBookFieldErr(phoneIn, 'err-booking-phone', ''); });
+    if (emailIn) emailIn.addEventListener('input', function () { setBookFieldErr(emailIn, 'err-booking-email', ''); });
+
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
         if (!siteData || !siteData.spa || !siteData.spa.menuCategories) return;
         var cat = siteData.spa.menuCategories.find(function (c) { return c.id === activeBookingCat; }) || siteData.spa.menuCategories[0];
         if (!cat || !cat.items || !cat.items.length) return;
-        var item = cat.items.find(function (x, idx) {
-          return safeItemId(x, cat.id, idx) === selectedBookingItemId;
-        }) || cat.items[0];
-        var note = UI_COPY[currentLang].bookingPrefill(
-          t(cat.label),
-          t(item.title),
-          item.price,
-          selectedBookingDate,
-          selectedBookingTime
-        );
-        prefillAndScrollToForm(cat.serviceOption || 'nails', note);
+        var item = cat.items.find(function (x, idx) { return safeItemId(x, cat.id, idx) === selectedBookingItemId; }) || cat.items[0];
+        var copy = UI_COPY[currentLang];
+
+        var ok = true;
+        if (!nameIn || nameIn.value.trim().length < 2) {
+          setBookFieldErr(nameIn, 'err-booking-name', copy.errName);
+          ok = false;
+        }
+        if (!phoneIn || phoneIn.value.replace(/[^0-9+]/g, '').length < 6) {
+          setBookFieldErr(phoneIn, 'err-booking-phone', copy.errPhone);
+          ok = false;
+        }
+        var emailVal = emailIn ? emailIn.value.trim() : '';
+        if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          setBookFieldErr(emailIn, 'err-booking-email', copy.errBookingEmail);
+          ok = false;
+        }
+        if (!selectedBookingTime) {
+          if (submitErr) {
+            submitErr.textContent = copy.errBookingSlot;
+            submitErr.classList.add('is-visible');
+          }
+          ok = false;
+        } else if (submitErr) {
+          submitErr.textContent = '';
+          submitErr.classList.remove('is-visible');
+        }
+        if (!ok) {
+          var firstBad = bookingForm.querySelector('[aria-invalid="true"]');
+          if (firstBad) firstBad.focus();
+          return;
+        }
+
+        if (confirmBtn) confirmBtn.disabled = true;
+        if (confirmLbl) confirmLbl.textContent = copy.confirmingBooking;
+
+        var priceTotal = formatBookingPriceTotal(item, cat);
+        var durationMin = parseDurationMinClient(item.duration);
+        var addonsList = Array.isArray(cat.additionalServices) ? cat.additionalServices : [];
+        var addonNames = selectedBookingAddons.map(function (i) { return addonsList[i] ? t(addonsList[i].title) : ''; }).filter(Boolean);
+        var staffObj = getBookingEligibleStaff(cat.id).find(function (s) { return s.id === selectedBookingStaffId; });
+        var staffNameFallback = staffObj ? staffObj.name : copy.anySpecialist;
+
+        function finishWithConfirmation(conf) {
+          lastBookingConfirmation = conf;
+          if (confirmBtn) confirmBtn.disabled = false;
+          if (confirmLbl) confirmLbl.textContent = copy.confirmBookingBtn;
+          renderConfirmationCard();
+          var card = document.getElementById('booking-confirmation-card');
+          var motion = getMotion();
+          if (card && motion && typeof motion.animatePaneSwap === 'function') {
+            motion.animatePaneSwap(card);
+          }
+        }
+
+        function submitViaNetlifyFormFallback() {
+          var fallbackRef = 'REQ-' + Date.now().toString(36).slice(-4).toUpperCase();
+          var detailNote = 'Direct Web Booking (' + fallbackRef + '): ' + t(item.title) +
+            (addonNames.length ? ' + ' + addonNames.join(', ') : '') +
+            ' (' + priceTotal + ', ' + durationMin + ' min) · Specialist: ' + staffNameFallback +
+            ' · Date & Time: ' + selectedBookingDate + ' ' + selectedBookingTime +
+            (emailVal ? ' · Email: ' + emailVal : '') +
+            (notesIn && notesIn.value.trim() ? ' · Notes: ' + notesIn.value.trim() : '');
+
+          var confObj = {
+            live: false,
+            bookingRef: fallbackRef,
+            date: selectedBookingDate,
+            time: selectedBookingTime,
+            durationMin: durationMin,
+            serviceTitle: t(item.title),
+            addons: addonNames,
+            price: priceTotal,
+            staffName: staffNameFallback,
+            emailSent: false
+          };
+
+          if (window.location.protocol === 'file:') {
+            window.setTimeout(function () { finishWithConfirmation(confObj); }, 280);
+            return;
+          }
+
+          var body = new URLSearchParams();
+          body.append('form-name', 'aava-inquiry');
+          body.append('name', nameIn.value.trim());
+          body.append('phone', phoneIn.value.trim());
+          body.append('service', cat.serviceOption || 'nails');
+          body.append('message', detailNote);
+
+          window.fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          })
+            .then(function () { finishWithConfirmation(confObj); })
+            .catch(function () { finishWithConfirmation(confObj); });
+        }
+
+        if (window.location.protocol === 'file:') {
+          submitViaNetlifyFormFallback();
+          return;
+        }
+
+        window.fetch('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            lang: currentLang,
+            categoryId: cat.id,
+            serviceId: safeItemId(item, cat.id, 0),
+            addons: selectedBookingAddons,
+            staffId: selectedBookingStaffId || 'any',
+            date: selectedBookingDate,
+            time: selectedBookingTime,
+            name: nameIn.value.trim(),
+            phone: phoneIn.value.trim(),
+            email: emailVal,
+            notes: notesIn ? notesIn.value.trim() : '',
+            botField: botIn ? botIn.value : ''
+          })
+        })
+          .then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          })
+          .then(function (result) {
+            if (result.ok && result.data && result.data.ok) {
+              finishWithConfirmation(result.data);
+              return;
+            }
+            if (result.status === 404 || (result.status === 503 && result.data && result.data.fallbackToForm)) {
+              submitViaNetlifyFormFallback();
+              return;
+            }
+            if (result.status === 409) {
+              fetchBookingAvailability();
+            }
+            if (confirmBtn) confirmBtn.disabled = false;
+            if (confirmLbl) confirmLbl.textContent = copy.confirmBookingBtn;
+            if (submitErr) {
+              submitErr.textContent = (result.data && result.data.error) || copy.submitError;
+              submitErr.classList.add('is-visible');
+            }
+          })
+          .catch(function () {
+            submitViaNetlifyFormFallback();
+          });
+      });
+    }
+
+    var dlIcsBtn = document.getElementById('confirm-download-ics');
+    if (dlIcsBtn) {
+      dlIcsBtn.addEventListener('click', function () {
+        if (!lastBookingConfirmation) return;
+        var icsText = buildClientIcs(lastBookingConfirmation);
+        var blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = (lastBookingConfirmation.bookingRef || 'aava-booking') + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    }
+
+    var newBookBtn = document.getElementById('confirm-new-booking');
+    if (newBookBtn) {
+      newBookBtn.addEventListener('click', function () {
+        lastBookingConfirmation = null;
+        if (notesIn) notesIn.value = '';
+        renderTimmaBookingPane(false);
       });
     }
   }

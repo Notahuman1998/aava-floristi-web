@@ -33,7 +33,9 @@ Owner Browser (Visit /?edit=1 or click "Owner" in footer)
 | :--- | :--- |
 | `master` | Original pre-redesign baseline (`c64b7ee`) |
 | `redesign` | Version 1 Nordic Atelier redesign (`19ca572`) |
-| `redesign-v2` | **Active version** — Studio Menu Folio + `data/*.json` + Pages CMS + Netlify On-Page Visual Editor + Netlify Forms |
+| `redesign-v2` | Studio Menu Folio v2 + `data/*.json` + Pages CMS + Owner Visual Editor |
+| `redesign-v3` | Nordic Evening Conservatory redesign + dedicated `nails.html` Lookbook |
+| `redesign-v4` | **Active version** — GSAP 3.13 conservatory motion, complete 7-section service menu (58 services + 7 nail add-ons), and **€0/month, 0%-commission Direct Web Booking** backed by Netlify Functions + Google Calendar + Resend |
 
 Switch branches anytime to compare or revert:
 ```bash
@@ -104,9 +106,31 @@ AavaFloristi/
 | `SESSION_SECRET` | Yes | Random 32+ character string used to sign session cookies |
 | `GITHUB_TOKEN` | Yes | Fine-grained GitHub token (`Contents: Read and write` on this repo only) |
 | `GITHUB_REPO` | No | `Notahuman1998/aava-floristi-web` |
-| `GITHUB_BRANCH` | No | `redesign-v2` *(update to `main` if merged later)* |
+| `GITHUB_BRANCH` | No | `redesign-v4` *(update to `main` if merged later)* |
 
 4. Trigger a fresh deploy (or push an empty commit) whenever you add or change secrets so Netlify bakes them into the Functions.
+
+---
+
+## Direct Web Booking Setup (€0/month, 0% Commission — Replacing Timma)
+
+The website includes a native multi-staff booking engine powered by **Netlify Functions + Google Calendar API** (`netlify/functions/availability.mjs`, `book.mjs`, `cancel-booking.mjs`, `admin-bookings.mjs`) and optional **Resend** confirmation emails.
+
+Until Google Calendar keys are added, the booking widget safely captures appointments through **Netlify Forms + WhatsApp** so zero bookings are lost. Once you add the keys below, real-time busy/free slots and automatic Google Calendar booking activate immediately:
+
+1. **Create a free Google Cloud Service Account** (no billing card required):
+   - Go to [Google Cloud Console](https://console.cloud.google.com/) → create a project (e.g. `aava-booking`) → **APIs & Services → Library** → enable **Google Calendar API**.
+   - Go to **IAM & Admin → Service Accounts → Create Service Account** → open it → **Keys → Add Key → Create new key (JSON)**.
+   - Copy `client_email` (`GOOGLE_SERVICE_ACCOUNT_EMAIL`) and `private_key` (`GOOGLE_PRIVATE_KEY`).
+2. **Share the Salon Google Calendar(s) with that Service Account email**:
+   - In Google Calendar on the web, create one calendar for the salon (or one per staff member: Anna, Hedi, Sona, Harjoittelija) → **Settings and sharing → Share with specific people** → paste `client_email` with permission **Make changes to events**.
+   - Scroll to **Integrate calendar** and copy the **Calendar ID** into `GOOGLE_CALENDAR_ID` (plus optional `GCAL_ID_ANNA`, `GCAL_ID_HEDI`, `GCAL_ID_SONA`, `GCAL_ID_INTERN` for parallel simultaneous bookings).
+3. **Optional Confirmation Emails (Resend — Free up to 3,000 emails/month)**:
+   - Sign up at [resend.com](https://resend.com/), verify the salon domain, and set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `OWNER_BOOKING_EMAIL` in Netlify.
+   - Customers automatically receive bilingual EN/FI confirmation emails with an `.ics` calendar invite and a signed 12-hour self-service cancellation link.
+4. **Daily Owner Workflow**:
+   - New web bookings appear instantly in her phone's **Google Calendar** app (and inside `/?edit=1` → **Bookings**).
+   - To block vacation, breaks, or walk-in clients, she simply adds a normal event in Google Calendar — those times disappear from the website automatically!
 
 ---
 

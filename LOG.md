@@ -6,6 +6,17 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-04
 
+### Zero-Fee Direct Web Booking Engine (Netlify Functions + Google Calendar + Resend) (`redesign-v4`)
+- Built a complete, zero-dependency, 0%-commission direct booking backend on Netlify Functions v2 replacing Timma:
+  - `data/booking.json`: Configurable 30-min slot intervals, 15-min turnaround buffer, 60-min lead time, 60-day advance window, 12-hour cancellation policy, `showTimmaFallback: false`, and 4-specialist roster (`Anna`, `Hedi`, `Sona`, `Harjoittelija`) mapped to their real service categories & hours.
+  - `netlify/functions/_lib/gcal.mjs`: Pure Node RS256 Service Account JWT Google Calendar v3 client (`freeBusy`, `createCalendarEvent`, `listCalendarEvents`, `deleteCalendarEvent`) supporting either 1 shared `GOOGLE_CALENDAR_ID` or per-staff calendars (`GCAL_ID_ANNA`, `GCAL_ID_HEDI`, `GCAL_ID_SONA`, `GCAL_ID_INTERN`).
+  - `netlify/functions/_lib/booking-engine.mjs`: DST-aware `Europe/Helsinki` time math, multi-staff conflict + buffer checking, authoritative server-side pricing & add-ons calculation, `AAVA-XXXX` booking refs, and `.ics` calendar invite builder.
+  - `netlify/functions/_lib/mailer.mjs`: Optional Resend confirmation emails (EN/FI) with `.ics` attachment, signed cancellation links, and instant owner alerts.
+  - `netlify/functions/availability.mjs` (`/api/availability`), `book.mjs` (`/api/book` with race-condition double-booking protection, per-IP rate limiting, honeypot, and CSRF checks), `cancel-booking.mjs` (`/api/cancel-booking` with safe GET confirmation screen + POST signed-token cancellation), and `admin-bookings.mjs` (`/api/admin-bookings` owner-authenticated list & cancel).
+- Upgraded `#visit` booking studio in `index.html`, `nails.html`, `assets/app.js`, and `assets/styles.css` with 7-section category & treatment selection, interactive `Kädet/kynnet` `Lisäpalvelut` add-on chips, specialist picker, live `/api/availability` slot grid, inline customer form, instant confirmation card with 1-click `.ics` download + WhatsApp handoff, and graceful Netlify Forms fallback when Google Calendar keys are not configured yet.
+- Added **Bookings** manager modal directly to the `?edit=1` Owner Edit Dock (`assets/editor.js`, `assets/editor.css`).
+- Updated `netlify.toml` (`included_files = ["data/**"]`), `.env.example`, `.pages.yml` (fixed stray `gift_story` YAML block + added `booking` config), `assets/content-fallback.js`, and `README.md`.
+
 ### Complete 7-Section Timma Menu Sync & GSAP Conservatory Motion System (`redesign-v4`)
 - Created `redesign-v4` branch and synced `data/spa.json`, `data/shop.json`, `assets/content-fallback.js`, and `.pages.yml` with the complete 7-section Timma service catalog (58 individual treatments with exact durations and euro prices, plus 7 `Kädet/kynnet` `Lisäpalvelut` nail art/extension add-ons):
   1. `Jalkahoidot` (6)

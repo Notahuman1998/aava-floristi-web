@@ -339,8 +339,8 @@
 
           <div>
             <div class="spa-detail-ledger-head">
-              <h3 data-en="Service Menu &amp; Timma Prices" data-fi="Palveluhinnasto (Timma)">Service Menu &amp; Timma Prices</h3>
-              <span id="spa-payments-note" data-en="Timma menu prices · MobilePay, S-Pankki, Edenred &amp; ePassi" data-fi="Timma-hinnasto · MobilePay, S-Pankki, Edenred &amp; ePassi">Timma menu prices · MobilePay, S-Pankki, Edenred &amp; ePassi</span>
+              <h3 data-en="Service Menu &amp; Direct Prices" data-fi="Palveluhinnasto">Service Menu &amp; Direct Prices</h3>
+              <span id="spa-payments-note" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (länsimainen urheilu- ja klassinen hieronta)">MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)</span>
             </div>
             <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs">
               <button type="button" class="spa-menu-tab" data-spa-cat="overview" aria-pressed="true" data-en="Featured (4)" data-fi="Suosituimmat (4)">Featured (4)</button>
@@ -486,49 +486,127 @@
               </div>
 
               <div id="timma-booking-pane" class="timma-booking-pane">
-                <h3 class="request-panel-title" data-en="Book Your Nail, Pedicure or Spa Session" data-fi="Varaa kynsi-, jalkahoito- tai spahoitoaika">Book Your Nail, Pedicure or Spa Session</h3>
-                <p class="request-panel-lead" data-en="Pick a Timma treatment category, choose a convenient date and time slot, or open live availability on Timma." data-fi="Valitse hoitokategoria Timma-hinnastosta, toivottu päivä ja kellonaika, tai avaa reaaliaikainen Timma-kalenteri.">
-                  Pick a Timma treatment category, choose a convenient date and time slot, or open live availability on Timma.
-                </p>
+                <div class="booking-header-row">
+                  <div>
+                    <h3 class="request-panel-title" data-en="Book Your Nail, Pedicure or Spa Session" data-fi="Varaa kynsi-, jalkahoito- tai spahoitoaika">Book Your Nail, Pedicure or Spa Session</h3>
+                    <p class="request-panel-lead" data-en="Book directly with our studio — real-time open times, instant confirmation, and zero booking fees." data-fi="Varaa suoraan studiostamme — vapaat ajat reaaliajassa, välitön vahvistus ilman varausmaksuja.">
+                      Book directly with our studio — real-time open times, instant confirmation, and zero booking fees.
+                    </p>
+                  </div>
+                  <span id="booking-live-pill" class="booking-live-pill">
+                    <span class="booking-live-dot" aria-hidden="true"></span>
+                    <span id="booking-live-pill-text" data-en="Direct Studio Booking" data-fi="Suora nettiajanvaraus">Direct Studio Booking</span>
+                  </span>
+                </div>
 
                 <div id="timma-embed-slot" class="timma-embed-slot" hidden></div>
 
-                <div id="timma-custom-picker" class="timma-custom-picker">
+                <form id="timma-custom-picker" class="timma-custom-picker" novalidate>
+                  <p class="sr-only" aria-hidden="true">
+                    <label>Leave this field blank <input id="booking-bot-field" name="website" tabindex="-1" autocomplete="off"></label>
+                  </p>
+
                   <div class="booking-step-label" data-en="1. Category &amp; Treatment" data-fi="1. Kategoria &amp; hoito">1. Category &amp; Treatment</div>
                   <div id="booking-cat-tabs" class="booking-cat-tabs" role="group" aria-label="Booking treatment category"></div>
 
                   <div class="field-group">
-                    <label for="booking-treatment-select" class="field-label" data-en="Select Treatment (Real Timma Price)" data-fi="Valitse hoito (Timma-hinta)">Select Treatment (Real Timma Price)</label>
+                    <label for="booking-treatment-select" class="field-label" data-en="Select Treatment" data-fi="Valitse hoito">Select Treatment</label>
                     <div class="select-wrap">
                       <select id="booking-treatment-select" class="field-input" style="appearance:none;-webkit-appearance:none;padding-right:2.4rem;"></select>
                       <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
                     </div>
                   </div>
 
+                  <div id="booking-addons-wrap" class="booking-addons-wrap" hidden>
+                    <span class="field-label" data-en="Optional Nail Add-ons (Lisäpalvelut)" data-fi="Valinnaiset lisäpalvelut">Optional Nail Add-ons (Lisäpalvelut)</span>
+                    <div id="booking-addons-grid" class="booking-addons-grid" role="group" aria-label="Optional nail add-ons"></div>
+                  </div>
+
+                  <div class="field-group">
+                    <span class="field-label" data-en="2. Specialist" data-fi="2. Tekijä">2. Specialist</span>
+                    <div id="booking-staff-tabs" class="booking-staff-tabs" role="group" aria-label="Preferred specialist"></div>
+                  </div>
+
                   <div class="timma-picker-grid">
                     <div class="field-group">
-                      <label for="booking-date-input" class="field-label" data-en="2. Preferred Date" data-fi="2. Toivottu päivä">2. Preferred Date</label>
+                      <label for="booking-date-input" class="field-label" data-en="3. Date" data-fi="3. Päivämäärä">3. Date</label>
                       <input id="booking-date-input" type="date" class="field-input tabular-nums">
                       <span id="booking-hours-note" class="field-helper">Mon-Fri 09:00 - 19:00 · Sat-Sun 09:00 - 16:00</span>
                     </div>
 
                     <div class="field-group">
-                      <span class="field-label" data-en="3. Preferred Time" data-fi="3. Toivottu aika">3. Preferred Time</span>
-                      <div id="booking-slot-grid" class="time-slot-grid" role="group" aria-label="Preferred time slot"></div>
+                      <span class="field-label" data-en="4. Available Times (Helsinki)" data-fi="4. Vapaat ajat">4. Available Times (Helsinki)</span>
+                      <div id="booking-slot-grid" class="time-slot-grid" role="group" aria-label="Available time slot"></div>
+                      <span id="booking-slot-status" class="field-helper" aria-live="polite"></span>
+                    </div>
+                  </div>
+
+                  <div class="booking-contact-block">
+                    <div class="booking-step-label" data-en="5. Your Details" data-fi="5. Yhteystietosi">5. Your Details</div>
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <label for="booking-name" class="field-label" data-en="Your Name" data-fi="Nimesi">Your Name</label>
+                        <input id="booking-name" name="bookingName" type="text" autocomplete="name" required placeholder="Sanna Korhonen" data-placeholder-en="Sanna Korhonen" data-placeholder-fi="Sanna Korhonen" class="field-input">
+                        <span id="err-booking-name" class="field-error" role="alert"></span>
+                      </div>
+                      <div class="field-group">
+                        <label for="booking-phone" class="field-label" data-en="Phone / WhatsApp" data-fi="Puhelin / WhatsApp">Phone / WhatsApp</label>
+                        <input id="booking-phone" name="bookingPhone" type="tel" autocomplete="tel" required placeholder="+358 40 512 8490" data-placeholder-en="+358 40 512 8490" data-placeholder-fi="+358 40 512 8490" class="field-input">
+                        <span id="err-booking-phone" class="field-error" role="alert"></span>
+                      </div>
+                    </div>
+                    <div class="form-grid-2">
+                      <div class="field-group">
+                        <label for="booking-email" class="field-label" data-en="Email (for confirmation &amp; calendar invite)" data-fi="Sähköposti (vahvistus &amp; kalenterikutsu)">Email (for confirmation &amp; calendar invite)</label>
+                        <input id="booking-email" name="bookingEmail" type="email" autocomplete="email" placeholder="sanna@example.fi" data-placeholder-en="sanna@example.fi" data-placeholder-fi="sanna@esimerkki.fi" class="field-input">
+                        <span id="err-booking-email" class="field-error" role="alert"></span>
+                      </div>
+                      <div class="field-group">
+                        <label for="booking-notes" class="field-label" data-en="Optional Note (color, shape, removal)" data-fi="Lisätieto (sävy, muoto, vanhan poisto)">Optional Note (color, shape, removal)</label>
+                        <input id="booking-notes" name="bookingNotes" type="text" placeholder="e.g. Sheer rose almond" data-placeholder-en="e.g. Sheer rose almond" data-placeholder-fi="esim. Maitoroosa manteli" class="field-input">
+                      </div>
                     </div>
                   </div>
 
                   <div id="booking-summary-line" class="booking-summary-bar" aria-live="polite"></div>
+                  <div id="booking-submit-error" class="field-error" role="alert"></div>
 
                   <div class="timma-picker-actions">
-                    <button type="button" id="booking-confirm-btn" class="btn btn-primary">
-                      <span data-en="Continue Booking Request" data-fi="Jatka ajanvarauspyyntöön">Continue Booking Request</span>
+                    <button type="submit" id="booking-confirm-btn" class="btn btn-primary">
+                      <span id="booking-confirm-label" data-en="Confirm Booking" data-fi="Vahvista varaus">Confirm Booking</span>
                       <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
                     </button>
-                    <a id="booking-timma-link" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    <div class="booking-alt-links">
+                      <a id="booking-whatsapp-link" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
+                        <span data-en="Book via WhatsApp" data-fi="Varaa WhatsAppilla">Book via WhatsApp</span>
+                      </a>
+                      <a id="booking-timma-link" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" hidden>
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-calendar"/></svg>
+                        <span data-en="Timma Profile" data-fi="Timma-profiili">Timma Profile</span>
+                      </a>
+                    </div>
+                  </div>
+                </form>
+
+                <div id="booking-confirmation-card" class="booking-confirmation-card" hidden aria-live="polite">
+                  <div class="booking-confirm-badge">
+                    <svg class="icon" aria-hidden="true"><use href="#ph-check"/></svg>
+                    <span id="confirm-heading">Booking Confirmed</span>
+                    <strong id="confirm-ref" class="tabular-nums"></strong>
+                  </div>
+                  <p id="confirm-subcopy" class="booking-confirm-subcopy"></p>
+                  <dl id="confirm-details" class="booking-confirm-details"></dl>
+                  <div class="booking-confirm-actions">
+                    <button type="button" id="confirm-download-ics" class="btn btn-primary btn-sm">
                       <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-calendar"/></svg>
-                      <span data-en="Open Live Timma Calendar" data-fi="Avaa suora Timma-kalenteri">Open Live Timma Calendar</span>
+                      <span data-en="Add to Calendar (.ics)" data-fi="Lisää kalenteriin (.ics)">Add to Calendar (.ics)</span>
+                    </button>
+                    <a id="confirm-whatsapp-btn" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
+                      <span data-en="Send Copy on WhatsApp" data-fi="Lähetä WhatsAppilla">Send Copy on WhatsApp</span>
                     </a>
+                    <button type="button" id="confirm-new-booking" class="btn btn-secondary btn-sm" data-en="Book Another Time" data-fi="Varaa toinen aika">Book Another Time</button>
                   </div>
                 </div>
               </div>

@@ -1,0 +1,108 @@
+{
+  "enabled": true,
+  "timezone": "Europe/Helsinki",
+  "slotIntervalMin": 30,
+  "bufferMin": 15,
+  "minLeadTimeMin": 60,
+  "maxAdvanceDays": 60,
+  "cancellationNoticeHours": 12,
+  "showTimmaFallback": false,
+  "whatsappNumber": "358413191686",
+  "staff": [
+    {
+      "id": "anna",
+      "name": "Anna",
+      "role": {
+        "en": "Pedicures, Head Spa & Massage",
+        "fi": "Jalkahoidot, Head Spa & hieronta"
+      },
+      "calendarEnvKey": "GCAL_ID_ANNA",
+      "categories": [
+        "jalkahoidot",
+        "urheiluhieronta",
+        "thaihieronta",
+        "vietnamilainen-hieronta",
+        "hius-paanahan-hoito"
+      ],
+      "hours": {
+        "Mon": ["09:00", "19:00"],
+        "Tue": ["09:00", "19:00"],
+        "Wed": ["09:00", "19:00"],
+        "Thu": ["09:00", "19:00"],
+        "Fri": ["09:00", "19:00"],
+        "Sat": ["09:00", "16:00"],
+        "Sun": ["09:00", "16:00"]
+      }
+    },
+    {
+      "id": "hedi",
+      "name": "Hedi",
+      "role": {
+        "en": "Nails, Pedicures & Massage",
+        "fi": "Kynnet, jalkahoidot & hieronta"
+      },
+      "calendarEnvKey": "GCAL_ID_HEDI",
+      "categories": [
+        "kadet-kynnet",
+        "jalkahoidot",
+        "urheiluhieronta",
+        "thaihieronta"
+      ],
+      "hours": {
+        "Mon": ["09:00", "19:00"],
+        "Tue": ["09:00", "19:00"],
+        "Wed": ["09:00", "19:00"],
+        "Thu": ["09:00", "19:00"],
+        "Fri": ["09:00", "19:00"],
+        "Sat": ["09:00", "16:00"],
+        "Sun": ["09:00", "16:00"]
+      }
+    },
+    {
+      "id": "sona",
+      "name": "Sona",
+      "role": {
+        "en": "Nails, Pedicures & Head Spa",
+        "fi": "Kynnet, jalkahoidot & Head Spa"
+      },
+      "calendarEnvKey": "GCAL_ID_SONA",
+      "categories": [
+        "kadet-kynnet",
+        "jalkahoidot",
+        "urheiluhieronta",
+        "thaihieronta",
+        "hius-paanahan-hoito"
+      ],
+      "hours": {
+        "Mon": ["09:00", "19:00"],
+        "Tue": ["09:00", "19:00"],
+        "Wed": ["09:00", "19:00"],
+        "Thu": ["09:00", "19:00"],
+        "Fri": ["09:00", "19:00"],
+        "Sat": ["09:00", "16:00"],
+        "Sun": ["09:00", "16:00"]
+      }
+    },
+    {
+      "id": "intern",
+      "name": "Harjoittelija",
+      "role": {
+        "en": "Supervised Trainee",
+        "fi": "Ohjattu harjoittelija"
+      },
+      "calendarEnvKey": "GCAL_ID_INTERN",
+      "categories": [
+        "harjoittelijahoidot"
+      ],
+      "hours": {
+        "Mon": ["09:00", "18:00"],
+        "Tue": ["09:00", "18:00"],
+        "Wed": ["09:00", "18:00"],
+        "Thu": ["09:00", "18:00"],
+        "Fri": ["09:00", "18:00"],
+        "Sat": ["09:00", "16:00"],
+        "Sun": null
+      }
+    }
+  ]
+}

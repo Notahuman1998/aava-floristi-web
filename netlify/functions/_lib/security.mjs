@@ -12,11 +12,16 @@ export const ALLOWED_JSON_FILES = new Set([
   "data/flowers.json",
   "data/spa.json",
   "data/gift-story.json",
+  "data/booking.json",
 ]);
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILED_ATTEMPTS = 6;
 const failedLoginMap = new Map();
+
+const BOOKING_WINDOW_MS = 15 * 60 * 1000;
+const MAX_BOOKINGS_PER_WINDOW = 8;
+const bookingRateMap = new Map();
 
 export function getEnv(name) {
   if (globalThis.Netlify && globalThis.Netlify.env && typeof globalThis.Netlify.env.get === "function") {
@@ -192,6 +197,48 @@ export function recordFailedLogin(ip) {
 
 export function clearFailedLogins(ip) {
   failedLoginMap.delete(ip);
+}
+
+export function checkBookingRateLimit(ip) {
+  const now = Date.now();
+  const recent = (bookingRateMap.get(ip) || []).filter((ts) => now - ts < BOOKING_WINDOW_MS);
+  if (recent.length >= MAX_BOOKINGS_PER_WINDOW) {
+    const oldest = recent[0];
+    const retryAfterSec = Math.max(1, Math.ceil((BOOKING_WINDOW_MS - (now - oldest)) / 1000));
+    bookingRateMap.set(ip, recent);
+    return { blocked: true, retryAfterSec };
+  }
+  recent.push(now);
+  bookingRateMap.set(ip, recent);
+  return { blocked: false, retryAfterSec: 0 };
+}
+
+export function signCancelToken(data, secret) {
+  const payload = Buffer.from(JSON.stringify(data)).toString("base64url");
+  const sig = crypto.createHmac("sha256", secret).update(`cancel:${payload}`).digest("base64url");
+  return `${payload}.${sig}`;
+}
+
+export function verifyCancelToken(token, secret) {
+  if (!token || !secret || typeof token !== "string") return null;
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  const expected = crypto.createHmac("sha256", secret).update(`cancel:${payload}`).digest();
+  let actual;
+  try {
+    actual = Buffer.from(sig, "base64url");
+  } catch {
+    return null;
+  }
+  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) {
+    return null;
+  }
+  try {
+    return JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
 }
 
 export function sanitizeImageName(rawName) {
