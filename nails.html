@@ -29,6 +29,7 @@
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="ph-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
     <symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+    <symbol id="ph-calendar" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132Zm-88,40a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></symbol>
     <symbol id="ph-coffee" viewBox="0 0 256 256"><path d="M80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,120,64Zm32,0a8,8,0,0,0,8-8V24a8,8,0,0,0-16,0V56A8,8,0,0,0,152,64Zm96,56v8a40,40,0,0,1-37.51,39.91,96.59,96.59,0,0,1-27,40.09H208a8,8,0,0,1,0,16H32a8,8,0,0,1,0-16H56.54A96.3,96.3,0,0,1,24,136V88a8,8,0,0,1,8-8H208A40,40,0,0,1,248,120ZM200,96H40v40a80.27,80.27,0,0,0,45.12,72h69.76A80.27,80.27,0,0,0,200,136Zm32,24a24,24,0,0,0-16-22.62V136a95.78,95.78,0,0,1-1.2,15A24,24,0,0,0,232,128Z"/></symbol>
     <symbol id="ph-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol>
     <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
@@ -76,6 +77,7 @@
         </button>
       </div>
     </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
@@ -87,9 +89,9 @@
     </nav>
     <div class="mobile-drawer-footer">
       <a href="index.html?service=nails#visit" class="btn btn-primary" style="width: 100%;" data-en="Book Nail or Spa Visit" data-fi="Varaa kynsi- tai spa-aika">Book Nail or Spa Visit</a>
-      <a id="mobile-phone-link" href="tel:+358401234567" class="contact-item">
+      <a id="mobile-phone-link" href="tel:+358413191686" class="contact-item">
         <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
-        <span id="mobile-phone-text" class="tabular-nums">+358 40 123 4567</span>
+        <span id="mobile-phone-text" class="tabular-nums">+358 41 319 1686</span>
       </a>
     </div>
   </div>
@@ -113,9 +115,13 @@
           </p>
 
           <div class="lookbook-hero-actions">
-            <a href="index.html?service=nails#visit" class="btn btn-primary">
+            <a href="index.html?bookCat=kadet-kynnet&amp;service=nails#visit" class="btn btn-primary">
               <span data-en="Book an Appointment" data-fi="Varaa hoitoaika">Book an Appointment</span>
               <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+            </a>
+            <a id="lookbook-timma-link" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-calendar"/></svg>
+              <span data-en="Live Timma Calendar" data-fi="Suora Timma-kalenteri">Live Timma Calendar</span>
             </a>
             <a href="index.html?service=giftcard#visit" class="btn btn-secondary">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
@@ -170,11 +176,24 @@
     <section id="nail-menu" class="folio-section folio-section-deep">
       <div class="container">
         <div class="spa-detail-ledger-head">
-          <h2 class="section-title" data-en="Treatment Menu & Guide Prices" data-fi="Palveluhinnasto & hoidot">Treatment Menu &amp; Guide Prices</h2>
-          <span data-en="Sample guide prices, confirmed on booking · MobilePay & S-Pankki" data-fi="Ohjeelliset esimerkkihinnat · MobilePay & S-Pankki">Sample guide prices, confirmed on booking · MobilePay &amp; S-Pankki</span>
+          <h2 class="section-title" data-en="Treatment Menu &amp; Timma Prices" data-fi="Palveluhinnasto (Timma)">Treatment Menu &amp; Timma Prices</h2>
+          <span id="spa-payments-note" data-en="Timma menu prices · MobilePay, S-Pankki, Edenred &amp; ePassi" data-fi="Timma-hinnasto · MobilePay, S-Pankki, Edenred &amp; ePassi">Timma menu prices · MobilePay, S-Pankki, Edenred &amp; ePassi</span>
         </div>
 
+        <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs">
+          <button type="button" class="spa-menu-tab" data-spa-cat="kadet-kynnet" aria-pressed="true" data-en="Hands/Nails (12)" data-fi="Kädet/kynnet (12)">Hands/Nails (12)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="jalkahoidot" aria-pressed="false" data-en="Pedicures (6)" data-fi="Jalkahoidot (6)">Pedicures (6)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="urheiluhieronta" aria-pressed="false" data-en="Sports Massage (12)" data-fi="Urheiluhieronta (12)">Sports Massage (12)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="thaihieronta" aria-pressed="false" data-en="Thai Massage (11)" data-fi="Thaihieronta (11)">Thai Massage (11)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="vietnamilainen-hieronta" aria-pressed="false" data-en="Vietnamese Massage (7)" data-fi="Vietnamilainen hieronta (7)">Vietnamese Massage (7)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="hius-paanahan-hoito" aria-pressed="false" data-en="Relaxing Hair &amp; Scalp Care (3)" data-fi="Rentouttava hius- ja päänahan hoito (3)">Relaxing Hair &amp; Scalp Care (3)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="harjoittelijahoidot" aria-pressed="false" data-en="Trainee Treatments (7)" data-fi="Harjoittelijahoidot (7)">Trainee Treatments (7)</button>
+          <button type="button" class="spa-menu-tab" data-spa-cat="overview" aria-pressed="false" data-en="Featured (4)" data-fi="Suosituimmat (4)">Featured (4)</button>
+        </div>
+
+        <div id="spa-active-cat-meta" class="spa-active-cat-meta" hidden></div>
         <ul id="spa-detail-list" class="spa-detail-list"></ul>
+        <div id="spa-addons-box" class="spa-addons-box" hidden></div>
 
         <div class="spa-ritual-notes">
           <div class="ritual-card">
@@ -238,7 +257,12 @@
     </div>
   </footer>
 
+  <script src="./assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="./assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="./assets/vendor/gsap/Flip.min.js" defer></script>
+  <script src="./assets/vendor/gsap/ScrollToPlugin.min.js" defer></script>
   <script src="./assets/content-fallback.js" defer></script>
+  <script src="./assets/motion.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </body>
 </html>

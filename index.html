@@ -29,6 +29,7 @@
 
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+    <symbol id="ph-calendar" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132Zm-88,40a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></symbol>
     <symbol id="ph-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
     <symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
     <symbol id="ph-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
@@ -83,6 +84,7 @@
         </button>
       </div>
     </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
@@ -95,9 +97,9 @@
     </nav>
     <div class="mobile-drawer-footer">
       <a id="mobile-gift-cta" href="#visit" class="btn btn-primary" style="width: 100%;" data-en="Reserve 2-in-1 Gift Card" data-fi="Varaa 2-in-1 lahjakortti">Reserve 2-in-1 Gift Card</a>
-      <a id="mobile-phone-link" href="tel:+358401234567" class="contact-item">
+      <a id="mobile-phone-link" href="tel:+358413191686" class="contact-item">
         <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
-        <span id="mobile-phone-text" class="tabular-nums">+358 40 123 4567</span>
+        <span id="mobile-phone-text" class="tabular-nums">+358 41 319 1686</span>
       </a>
     </div>
   </div>
@@ -337,10 +339,22 @@
 
           <div>
             <div class="spa-detail-ledger-head">
-              <h3 data-en="Service Menu" data-fi="Palveluhinnasto">Service Menu</h3>
-              <span data-en="Sample guide prices, confirmed on booking" data-fi="Ohjeelliset esimerkkihinnat">Sample guide prices, confirmed on booking</span>
+              <h3 data-en="Service Menu &amp; Timma Prices" data-fi="Palveluhinnasto (Timma)">Service Menu &amp; Timma Prices</h3>
+              <span id="spa-payments-note" data-en="Timma menu prices · MobilePay, S-Pankki, Edenred &amp; ePassi" data-fi="Timma-hinnasto · MobilePay, S-Pankki, Edenred &amp; ePassi">Timma menu prices · MobilePay, S-Pankki, Edenred &amp; ePassi</span>
             </div>
+            <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs">
+              <button type="button" class="spa-menu-tab" data-spa-cat="overview" aria-pressed="true" data-en="Featured (4)" data-fi="Suosituimmat (4)">Featured (4)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="jalkahoidot" aria-pressed="false" data-en="Pedicures (6)" data-fi="Jalkahoidot (6)">Pedicures (6)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="kadet-kynnet" aria-pressed="false" data-en="Hands/Nails (12)" data-fi="Kädet/kynnet (12)">Hands/Nails (12)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="urheiluhieronta" aria-pressed="false" data-en="Sports Massage (12)" data-fi="Urheiluhieronta (12)">Sports Massage (12)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="thaihieronta" aria-pressed="false" data-en="Thai Massage (11)" data-fi="Thaihieronta (11)">Thai Massage (11)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="vietnamilainen-hieronta" aria-pressed="false" data-en="Vietnamese Massage (7)" data-fi="Vietnamilainen hieronta (7)">Vietnamese Massage (7)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="hius-paanahan-hoito" aria-pressed="false" data-en="Relaxing Hair &amp; Scalp Care (3)" data-fi="Rentouttava hius- ja päänahan hoito (3)">Relaxing Hair &amp; Scalp Care (3)</button>
+              <button type="button" class="spa-menu-tab" data-spa-cat="harjoittelijahoidot" aria-pressed="false" data-en="Trainee Treatments (7)" data-fi="Harjoittelijahoidot (7)">Trainee Treatments (7)</button>
+            </div>
+            <div id="spa-active-cat-meta" class="spa-active-cat-meta" hidden></div>
             <ul id="spa-detail-list" class="spa-detail-list"></ul>
+            <div id="spa-addons-box" class="spa-addons-box" hidden></div>
           </div>
         </div>
       </div>
@@ -350,14 +364,16 @@
     <section id="about" class="folio-section folio-section-surface">
       <div class="container">
         <div class="story-frame">
-          <img
-            id="story-photo"
-            src="./assets/images/boutique-story.jpg"
-            alt="Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign"
-            width="1376"
-            height="768"
-            decoding="async"
-          >
+          <div class="story-frame-media">
+            <img
+              id="story-photo"
+              src="./assets/images/boutique-story.jpg"
+              alt="Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign"
+              width="1376"
+              height="768"
+              decoding="async"
+            >
+          </div>
         </div>
 
         <div class="story-grid">
@@ -366,7 +382,8 @@
             <div class="story-meta-bar">
               <span>Est. 2016</span>
               <span>Tmi - Trian</span>
-              <span>MobilePay &amp; S-Pankki</span>
+              <span>Puistolantori 1, Helsinki</span>
+              <span>MobilePay, S-Pankki, Edenred &amp; ePassi</span>
             </div>
           </div>
 
@@ -436,14 +453,14 @@
               </h3>
               <address class="address-copy">
                 <strong>Aava Floristi &amp; Spa (Tmi - Trian)</strong><br>
-                <span id="shop-address-line">[Insert Street Address Here], Finland</span>
-                <span id="shop-address-hint" class="address-hint">Update with exact street address and postcode before publishing.</span>
+                <span id="shop-address-line">Puistolantori 1, 00760 Helsinki (Puistola)</span>
+                <span id="shop-address-hint" class="address-hint">Puistola station square · MobilePay, S-Pankki, Edenred &amp; ePassi</span>
               </address>
 
               <div class="contact-stack">
-                <a id="shop-phone-link" href="tel:+358401234567" class="contact-item">
+                <a id="shop-phone-link" href="tel:+358413191686" class="contact-item">
                   <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
-                  <span id="shop-phone-text" class="tabular-nums">+358 40 123 4567</span>
+                  <span id="shop-phone-text" class="tabular-nums">+358 41 319 1686</span>
                 </a>
                 <span class="contact-item">
                   <svg class="icon" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
@@ -455,20 +472,74 @@
             <div class="review-colophon">
               <div class="review-score tabular-nums">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-star"/></svg>
-                <span id="shop-rating-val">4.9 / 5</span>
+                <span id="shop-rating-val">4.9 / 5 Google · 4.5 / 5 Timma</span>
               </div>
-              <p class="review-caption" data-en="Rated by local customers on Google Reviews" data-fi="Paikallisten asiakkaiden arvio Googlessa">Rated by local customers on Google Reviews</p>
+              <p class="review-caption" data-en="Rated by Puistola locals on Google &amp; Timma" data-fi="Puistolan paikallisten arvio Googlessa &amp; Timmassa">Rated by Puistola locals on Google &amp; Timma</p>
             </div>
           </div>
 
           <div class="request-panel">
             <div class="request-panel-inner">
-              <h3 class="request-panel-title" data-en="Gift Card, Bouquet or Appointment Request" data-fi="Lahjakortti-, kukka- tai ajanvarauspyyntö">Gift Card, Bouquet or Appointment Request</h3>
-              <p class="request-panel-lead" data-en="Share your preferred pickup day, bouquet colors, or spa treatment time and we will confirm directly." data-fi="Kerro toivomasi noutopäivä, kukka- tai hoitotoiveet sekä sopiva ajankohta.">
-                Share your preferred pickup day, bouquet colors, or spa treatment time and we will confirm directly.
-              </p>
+              <div id="booking-mode-switch" class="panel-mode-switch" role="tablist" aria-label="Choose booking or gift inquiry">
+                <button type="button" role="tab" class="panel-mode-tab" data-panel-mode="booking" aria-selected="true" aria-pressed="true" data-en="Book Nail / Spa Time" data-fi="Varaa kynsi- tai spahoito">Book Nail / Spa Time</button>
+                <button type="button" role="tab" class="panel-mode-tab" data-panel-mode="inquiry" aria-selected="false" aria-pressed="false" data-en="Gift Card &amp; Flowers" data-fi="Lahjakortti &amp; kukat">Gift Card &amp; Flowers</button>
+              </div>
 
-              <form id="inquiry-form" name="aava-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="inquiry-form" novalidate>
+              <div id="timma-booking-pane" class="timma-booking-pane">
+                <h3 class="request-panel-title" data-en="Book Your Nail, Pedicure or Spa Session" data-fi="Varaa kynsi-, jalkahoito- tai spahoitoaika">Book Your Nail, Pedicure or Spa Session</h3>
+                <p class="request-panel-lead" data-en="Pick a Timma treatment category, choose a convenient date and time slot, or open live availability on Timma." data-fi="Valitse hoitokategoria Timma-hinnastosta, toivottu päivä ja kellonaika, tai avaa reaaliaikainen Timma-kalenteri.">
+                  Pick a Timma treatment category, choose a convenient date and time slot, or open live availability on Timma.
+                </p>
+
+                <div id="timma-embed-slot" class="timma-embed-slot" hidden></div>
+
+                <div id="timma-custom-picker" class="timma-custom-picker">
+                  <div class="booking-step-label" data-en="1. Category &amp; Treatment" data-fi="1. Kategoria &amp; hoito">1. Category &amp; Treatment</div>
+                  <div id="booking-cat-tabs" class="booking-cat-tabs" role="group" aria-label="Booking treatment category"></div>
+
+                  <div class="field-group">
+                    <label for="booking-treatment-select" class="field-label" data-en="Select Treatment (Real Timma Price)" data-fi="Valitse hoito (Timma-hinta)">Select Treatment (Real Timma Price)</label>
+                    <div class="select-wrap">
+                      <select id="booking-treatment-select" class="field-input" style="appearance:none;-webkit-appearance:none;padding-right:2.4rem;"></select>
+                      <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
+                    </div>
+                  </div>
+
+                  <div class="timma-picker-grid">
+                    <div class="field-group">
+                      <label for="booking-date-input" class="field-label" data-en="2. Preferred Date" data-fi="2. Toivottu päivä">2. Preferred Date</label>
+                      <input id="booking-date-input" type="date" class="field-input tabular-nums">
+                      <span id="booking-hours-note" class="field-helper">Mon-Fri 09:00 - 19:00 · Sat-Sun 09:00 - 16:00</span>
+                    </div>
+
+                    <div class="field-group">
+                      <span class="field-label" data-en="3. Preferred Time" data-fi="3. Toivottu aika">3. Preferred Time</span>
+                      <div id="booking-slot-grid" class="time-slot-grid" role="group" aria-label="Preferred time slot"></div>
+                    </div>
+                  </div>
+
+                  <div id="booking-summary-line" class="booking-summary-bar" aria-live="polite"></div>
+
+                  <div class="timma-picker-actions">
+                    <button type="button" id="booking-confirm-btn" class="btn btn-primary">
+                      <span data-en="Continue Booking Request" data-fi="Jatka ajanvarauspyyntöön">Continue Booking Request</span>
+                      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+                    </button>
+                    <a id="booking-timma-link" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                      <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-calendar"/></svg>
+                      <span data-en="Open Live Timma Calendar" data-fi="Avaa suora Timma-kalenteri">Open Live Timma Calendar</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div id="timma-inquiry-pane" class="timma-inquiry-pane" hidden>
+                <h3 class="request-panel-title" data-en="Gift Card, Bouquet or Appointment Request" data-fi="Lahjakortti-, kukka- tai ajanvarauspyyntö">Gift Card, Bouquet or Appointment Request</h3>
+                <p class="request-panel-lead" data-en="Share your preferred pickup day, bouquet colors, or spa treatment time and we will confirm directly." data-fi="Kerro toivomasi noutopäivä, kukka- tai hoitotoiveet sekä sopiva ajankohta.">
+                  Share your preferred pickup day, bouquet colors, or spa treatment time and we will confirm directly.
+                </p>
+
+                <form id="inquiry-form" name="aava-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="inquiry-form" novalidate>
                 <input type="hidden" name="form-name" value="aava-inquiry">
                 <p class="sr-only" aria-hidden="true">
                   <label>Leave this field blank <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -551,6 +622,7 @@
                   <span id="form-feedback-text"></span>
                 </div>
               </form>
+              </div>
             </div>
           </div>
         </div>
@@ -616,7 +688,12 @@
     </div>
   </div>
 
+  <script src="./assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="./assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="./assets/vendor/gsap/Flip.min.js" defer></script>
+  <script src="./assets/vendor/gsap/ScrollToPlugin.min.js" defer></script>
   <script src="./assets/content-fallback.js" defer></script>
+  <script src="./assets/motion.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </body>
 </html>

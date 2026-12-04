@@ -2,21 +2,27 @@
   "brandName": "Aava Floristi & Spa",
   "established": "Est. 2016",
   "legalName": "Tmi - Trian",
-  "googleRating": "4.9 / 5",
-  "phoneDisplay": "+358 40 123 4567",
+  "googleRating": "4.9 / 5 Google · 4.5 / 5 Timma",
+  "phoneDisplay": "+358 41 319 1686",
+  "timmaUrl": "https://timma.fi/yritys/aava-floristi-sincere-9-master",
+  "timmaEmbedUrl": "",
+  "paymentsNote": {
+    "en": "MobilePay, S-Pankki, Edenred & ePassi (Western Sports/Classic Massage)",
+    "fi": "MobilePay, S-Pankki, Edenred & ePassi (länsimainen urheilu- ja klassinen hieronta)"
+  },
   "addressLine": {
-    "en": "[Insert Street Address Here], Finland",
-    "fi": "[Lisää katuosoite tähän], Suomi"
+    "en": "Puistolantori 1, 00760 Helsinki (Puistola)",
+    "fi": "Puistolantori 1, 00760 Helsinki (Puistola)"
   },
   "addressHint": {
-    "en": "Update with exact street address and postcode before publishing.",
-    "fi": "Lisää tarkka katuosoite ja postinumero ennen julkaisua."
+    "en": "Puistola station square (Puistori) · Free parking · WhatsApp & phone bookings welcome.",
+    "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Ajanvaraus myös WhatsAppilla."
   },
   "hours": [
     {
       "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
-      "open": "09:30",
-      "close": "18:00",
+      "open": "09:00",
+      "close": "19:00",
       "day": {
         "en": "Monday - Friday",
         "fi": "Maanantai - Perjantai"
@@ -24,7 +30,7 @@
     },
     {
       "days": ["Sat"],
-      "open": "10:00",
+      "open": "09:00",
       "close": "16:00",
       "day": {
         "en": "Saturday",
@@ -33,8 +39,8 @@
     },
     {
       "days": ["Sun"],
-      "open": "11:00",
-      "close": "15:00",
+      "open": "09:00",
+      "close": "16:00",
       "day": {
         "en": "Sunday",
         "fi": "Sunnuntai"

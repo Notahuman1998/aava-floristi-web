@@ -554,7 +554,42 @@
     });
 
     var spaList = document.getElementById('spa-detail-list');
-    if (spaList && !document.getElementById('aava-add-spa-wrap')) {
+    var activeMenuTab = typeof STUDIO.getActiveSpaMenuTab === 'function' ? STUDIO.getActiveSpaMenuTab() : 'overview';
+
+    document.querySelectorAll('#spa-detail-list .spa-detail-row[data-menu-cat][data-menu-index]').forEach(function (row) {
+      var catId = row.getAttribute('data-menu-cat');
+      var mIdx = parseInt(row.getAttribute('data-menu-index'), 10);
+      var catObj = data.spa && Array.isArray(data.spa.menuCategories)
+        ? data.spa.menuCategories.find(function (c) { return c.id === catId; })
+        : null;
+      var item = catObj && catObj.items && catObj.items[mIdx];
+      if (!item) return;
+
+      makeEditable(row.querySelector('h4'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return item.title && item.title[getLang()]; },
+        setValue: function (v) { setLocalized(item, 'title', v); }
+      });
+      makeEditable(row.querySelector('.spa-detail-duration'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return item.duration || ''; },
+        setValue: function (v) { item.duration = v; }
+      });
+      makeEditable(row.querySelector('p'), {
+        filePath: 'data/spa.json',
+        singleLine: false,
+        getValue: function () { return item.description && item.description[getLang()]; },
+        setValue: function (v) { setLocalized(item, 'description', v); }
+      });
+      makeEditable(row.querySelector('.spa-detail-price'), {
+        filePath: 'data/spa.json',
+        getValue: function () { return item.price; },
+        setValue: function (v) { item.price = v; },
+        rerenderAfter: true
+      });
+    });
+
+    if (spaList && activeMenuTab === 'overview' && !document.getElementById('aava-add-spa-wrap')) {
       var addSpaWrap = document.createElement('div');
       addSpaWrap.id = 'aava-add-spa-wrap';
       addSpaWrap.className = 'aava-add-row';
@@ -580,6 +615,10 @@
       });
       addSpaWrap.appendChild(addSpaBtn);
       spaList.parentNode.insertBefore(addSpaWrap, spaList.nextSibling);
+    }
+    var existingAddSpaWrap = document.getElementById('aava-add-spa-wrap');
+    if (existingAddSpaWrap) {
+      existingAddSpaWrap.style.display = activeMenuTab === 'overview' ? '' : 'none';
     }
 
     // 5B. Dedicated nails.html Lookbook Hero & Gallery Cards

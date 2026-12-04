@@ -17,6 +17,27 @@
   var activeFolioTab = 'bouquets';
   var activeFlowerCategory = 'all';
   var activeNailCategory = 'all';
+  var activeSpaMenuTab = (document.body && document.body.getAttribute('data-page') === 'nails') ? 'kadet-kynnet' : 'overview';
+  var activePanelMode = 'booking';
+  var activeBookingCat = 'jalkahoidot';
+  var selectedBookingItemId = '';
+  var selectedBookingDate = '';
+  var selectedBookingTime = '11:00';
+  var BOOKING_TIME_SLOTS = ['09:30', '11:00', '12:30', '14:00', '15:30', '17:00'];
+  var lastGiftTotal = null;
+
+  function getMotion() {
+    return window.__AAVA_MOTION__ || null;
+  }
+
+  function normalizeCategoryId(raw) {
+    var key = String(raw || '').trim();
+    if (key === 'pedicures') return 'jalkahoidot';
+    if (key === 'hands') return 'kadet-kynnet';
+    if (key === 'headspa') return 'hius-paanahan-hoito';
+    if (key === 'massage') return 'thaihieronta';
+    return key;
+  }
 
   var UI_COPY = {
     en: {
@@ -59,7 +80,20 @@
       },
       nailLookMessage: function (title) {
         return 'Nail/Spa appointment inquiry inspired by "' + title + '". Preferred day and time: ';
-      }
+      },
+      bookingSummary: function (title, price, dateStr, timeStr) {
+        return 'Selected: ' + title + ' (' + price + ') on ' + dateStr + ' at ' + timeStr;
+      },
+      bookingPrefill: function (catLabel, title, price, dateStr, timeStr) {
+        return 'Appointment Request (' + catLabel + '): ' + title + ' (' + price + '). Preferred date & time: ' + dateStr + ' at ' + timeStr + '. Additional notes: ';
+      },
+      timmaIframeTitle: 'Live Timma booking calendar for Aava Floristi & Spa',
+      weekdayHoursNote: 'Mon-Fri 09:00 - 19:00 · Sat-Sun 09:00 - 16:00',
+      weekendHoursNote: 'Weekend closing at 16:00 (17:00 slot closed)',
+      featuredTab: 'Featured',
+      addonsTitle: 'Nail Art & Extension Add-ons (Lisäpalvelut)',
+      addonsNote: 'Add any finish when booking Hands/Nails',
+      servicesCount: function (n) { return n + (n === 1 ? ' service' : ' services'); }
     },
     fi: {
       pageTitle: 'Aava Floristi & Spa | Kukkakauppa, Kynnet & Hyvinvointi',
@@ -101,7 +135,20 @@
       },
       nailLookMessage: function (title) {
         return 'Kynsi-/Spa-ajanvaraus tyylillä "' + title + '". Toivottu päivä ja aika: ';
-      }
+      },
+      bookingSummary: function (title, price, dateStr, timeStr) {
+        return 'Valittu: ' + title + ' (' + price + ') · ' + dateStr + ' klo ' + timeStr;
+      },
+      bookingPrefill: function (catLabel, title, price, dateStr, timeStr) {
+        return 'Ajanvarauspyyntö (' + catLabel + '): ' + title + ' (' + price + '). Toivottu päivä ja aika: ' + dateStr + ' klo ' + timeStr + '. Lisätiedot: ';
+      },
+      timmaIframeTitle: 'Aava Floristi & Span sähköinen Timma-ajanvarauskalenteri',
+      weekdayHoursNote: 'Ma-Pe 09:00 - 19:00 · La-Su 09:00 - 16:00',
+      weekendHoursNote: 'Viikonloppuisin suljemme klo 16:00 (klo 17:00 ei varattavissa)',
+      featuredTab: 'Suosituimmat',
+      addonsTitle: 'Lisäpalvelut (Kädet/kynnet)',
+      addonsNote: 'Valittavissa kynsipalvelun yhteyteen',
+      servicesCount: function (n) { return n + (n === 1 ? ' palvelu' : ' palvelua'); }
     }
   };
 
@@ -236,7 +283,13 @@
               (tOpt ? parseInt(tOpt.getAttribute('data-price') || '0', 10) : 0);
 
     if (totalLabel) totalLabel.textContent = UI_COPY[currentLang].guideTotal;
-    totalEl.textContent = sum + '€';
+    var motion = getMotion();
+    if (lastGiftTotal !== null && lastGiftTotal !== sum && motion && typeof motion.animateGiftTotal === 'function') {
+      motion.animateGiftTotal(totalEl, lastGiftTotal, sum, document.getElementById('gift-pocket'));
+    } else {
+      totalEl.textContent = sum + '€';
+    }
+    lastGiftTotal = sum;
   }
 
   function renderFolioTabs() {
@@ -257,7 +310,7 @@
         btn.addEventListener('click', function () {
           activeFolioTab = btn.getAttribute('data-folio-tab');
           renderFolioTabs();
-          updateFolioPreviewPhoto();
+          updateFolioPreviewPhoto(true);
           notifyRendered();
         });
       });
@@ -291,14 +344,20 @@
     updateFolioPreviewPhoto();
   }
 
-  function updateFolioPreviewPhoto() {
+  function updateFolioPreviewPhoto(animateSwap) {
     if (!siteData || !siteData.folioTabs || !siteData.folioTabs.length) return;
     var img = document.getElementById('folio-flower-photo');
     if (!img) return;
     var tab = siteData.folioTabs.find(function (item, idx) { return safeItemId(item, 'tab', idx) === activeFolioTab; }) || siteData.folioTabs[0];
     if (!tab) return;
-    img.src = resolveImagePath(tab.image);
+    var nextSrc = resolveImagePath(tab.image);
+    var changed = img.getAttribute('src') !== nextSrc;
+    img.src = nextSrc;
     img.alt = t(tab.imageAlt);
+    var motion = getMotion();
+    if (animateSwap && changed && motion && typeof motion.animatePhotoSwap === 'function') {
+      motion.animatePhotoSwap(img);
+    }
   }
 
   function renderOpeningSpaLedger() {
@@ -417,15 +476,16 @@
         var item = siteData.spa.gallery.find(function (g, i) { return safeItemId(g, 'nail', i) === lookId; });
         if (!item) return;
         var svc = item.serviceOption || 'nails';
+        var bookCat = item.category === 'pedicure-spa' ? 'jalkahoidot' : 'kadet-kynnet';
         var note = UI_COPY[currentLang].nailLookMessage(t(item.title));
-        window.location.href = 'index.html?service=' + encodeURIComponent(svc) + '&note=' + encodeURIComponent(note) + '#visit';
+        window.location.href = 'index.html?bookCat=' + encodeURIComponent(bookCat) + '&service=' + encodeURIComponent(svc) + '&note=' + encodeURIComponent(note) + '#visit';
       });
     });
 
-    applyNailFilter(activeNailCategory);
+    applyNailFilter(activeNailCategory, false);
   }
 
-  function applyNailFilter(category) {
+  function applyNailFilter(category, animate) {
     activeNailCategory = category || 'all';
     var grid = document.getElementById('nail-gallery-grid');
     var empty = document.getElementById('nail-gallery-empty');
@@ -435,14 +495,22 @@
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-nail-target') === activeNailCategory));
     });
 
-    var visible = 0;
-    grid.querySelectorAll('.nail-plate').forEach(function (card) {
-      var match = activeNailCategory === 'all' || card.getAttribute('data-nail-category') === activeNailCategory;
-      card.classList.toggle('is-hidden', !match);
-      if (match) visible += 1;
-    });
+    var mutate = function () {
+      var visible = 0;
+      grid.querySelectorAll('.nail-plate').forEach(function (card) {
+        var match = activeNailCategory === 'all' || card.getAttribute('data-nail-category') === activeNailCategory;
+        card.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+    };
 
-    if (empty) empty.classList.toggle('is-visible', visible === 0);
+    var motion = getMotion();
+    if (animate !== false && motion && typeof motion.flipFilter === 'function') {
+      motion.flipFilter(grid, '.nail-plate', mutate);
+    } else {
+      mutate();
+    }
   }
 
   function renderFlowerCatalog() {
@@ -489,20 +557,142 @@
       });
     });
 
-    applyFlowerFilter(activeFlowerCategory);
+    applyFlowerFilter(activeFlowerCategory, false);
   }
 
-  function renderDetailedSpaLedger() {
+  function mapTreatmentToBookingTarget(item, catId) {
+    var normCat = normalizeCategoryId(catId);
+    if (normCat && normCat !== 'overview') {
+      return { cat: normCat, itemId: item && item.id ? item.id : '' };
+    }
+    var id = item && item.id ? item.id : '';
+    if (id === 'spa-pedicure') return { cat: 'jalkahoidot', itemId: 'spa-jalkahoito' };
+    if (id === 'gel-manicure' || id === 'gel-polish') return { cat: 'kadet-kynnet', itemId: 'geelilakkaus-uudet' };
+    if (id === 'gel-nails') return { cat: 'kadet-kynnet', itemId: 'rakennekynnet-uudet-uv' };
+    if (id === 'head-spa') return { cat: 'hius-paanahan-hoito', itemId: 'head-spa-classic' };
+    if (id === 'relaxing-massage') return { cat: 'thaihieronta', itemId: 'thaihieronta-45' };
+    return { cat: item && item.serviceOption === 'spa' ? 'hius-paanahan-hoito' : 'jalkahoidot', itemId: '' };
+  }
+
+  function renderSpaMenuTabs() {
+    var tabsEl = document.getElementById('spa-menu-tabs');
+    if (!tabsEl || !siteData || !siteData.spa) return;
+    var categories = Array.isArray(siteData.spa.menuCategories) ? siteData.spa.menuCategories : [];
+    var isNailsPage = document.body && document.body.getAttribute('data-page') === 'nails';
+
+    var featuredCount = Array.isArray(siteData.spa.treatments) ? siteData.spa.treatments.length : 0;
+    var tabDefs = [];
+
+    if (!isNailsPage) {
+      tabDefs.push({
+        id: 'overview',
+        text: UI_COPY[currentLang].featuredTab + ' (' + featuredCount + ')'
+      });
+    }
+
+    // On nails.html put Hands/Nails first so visitors see the complete nail menu immediately
+    var orderedCats = categories.slice();
+    if (isNailsPage) {
+      orderedCats.sort(function (a, b) {
+        if (a.id === 'kadet-kynnet') return -1;
+        if (b.id === 'kadet-kynnet') return 1;
+        return 0;
+      });
+    }
+
+    orderedCats.forEach(function (cat) {
+      var count = Array.isArray(cat.items) ? cat.items.length : 0;
+      tabDefs.push({
+        id: cat.id,
+        text: t(cat.label) + ' (' + count + ')'
+      });
+    });
+
+    if (isNailsPage) {
+      tabDefs.push({
+        id: 'overview',
+        text: UI_COPY[currentLang].featuredTab + ' (' + featuredCount + ')'
+      });
+    }
+
+    var validIds = tabDefs.map(function (d) { return d.id; });
+    if (validIds.indexOf(activeSpaMenuTab) === -1) {
+      activeSpaMenuTab = tabDefs[0] ? tabDefs[0].id : 'overview';
+    }
+
+    tabsEl.innerHTML = tabDefs.map(function (def) {
+      var active = def.id === activeSpaMenuTab;
+      return (
+        '<button type="button" class="spa-menu-tab" data-spa-cat="' + escapeHtml(def.id) + '" aria-pressed="' + String(active) + '">' +
+          escapeHtml(def.text) +
+        '</button>'
+      );
+    }).join('');
+
+    tabsEl.querySelectorAll('.spa-menu-tab[data-spa-cat]').forEach(function (tabBtn) {
+      tabBtn.addEventListener('click', function () {
+        var nextCat = tabBtn.getAttribute('data-spa-cat') || 'overview';
+        if (nextCat === activeSpaMenuTab) return;
+        activeSpaMenuTab = nextCat;
+        renderDetailedSpaLedger(true);
+        notifyRendered();
+      });
+    });
+  }
+
+  function renderDetailedSpaLedger(animateRows) {
     if (!siteData || !siteData.spa || !siteData.spa.treatments) return;
     var list = document.getElementById('spa-detail-list');
     if (!list) return;
 
-    list.innerHTML = siteData.spa.treatments.map(function (item, idx) {
-      var id = safeItemId(item, 'spa', idx);
+    var payNote = document.getElementById('spa-payments-note');
+    if (payNote && siteData.meta && siteData.meta.paymentsNote) {
+      payNote.textContent = t(siteData.meta.paymentsNote);
+    }
+
+    renderSpaMenuTabs();
+
+    var categories = Array.isArray(siteData.spa.menuCategories) ? siteData.spa.menuCategories : [];
+    var activeCategoryObj = activeSpaMenuTab !== 'overview'
+      ? categories.find(function (c) { return c.id === activeSpaMenuTab; })
+      : null;
+
+    var rowsToRender = activeCategoryObj && Array.isArray(activeCategoryObj.items)
+      ? activeCategoryObj.items
+      : siteData.spa.treatments;
+
+    var isOverview = !activeCategoryObj;
+
+    var metaBar = document.getElementById('spa-active-cat-meta');
+    if (metaBar) {
+      if (activeCategoryObj) {
+        var catTitle = t(activeCategoryObj.label);
+        var timmaOrig = activeCategoryObj.timmaName || '';
+        var showTimmaTag = currentLang === 'en' && timmaOrig && timmaOrig.toLowerCase() !== catTitle.toLowerCase();
+        metaBar.hidden = false;
+        metaBar.innerHTML =
+          '<span class="spa-cat-meta-title">' + escapeHtml(catTitle) +
+            (showTimmaTag ? ' <span class="spa-cat-meta-timma">· ' + escapeHtml(timmaOrig) + '</span>' : '') +
+          '</span>' +
+          '<span class="spa-cat-meta-count tabular-nums">' + escapeHtml(UI_COPY[currentLang].servicesCount(rowsToRender.length)) + '</span>';
+      } else {
+        metaBar.hidden = true;
+        metaBar.innerHTML = '';
+      }
+    }
+
+    list.innerHTML = rowsToRender.map(function (item, idx) {
+      var id = safeItemId(item, isOverview ? 'spa' : activeCategoryObj.id, idx);
+      var rowAttr = isOverview
+        ? 'data-spa-index="' + idx + '"'
+        : 'data-menu-cat="' + escapeHtml(activeCategoryObj.id) + '" data-menu-index="' + idx + '"';
+      var durHtml = item.duration
+        ? ' <span class="spa-detail-duration tabular-nums">' + escapeHtml(item.duration) + '</span>'
+        : '';
       return (
-        '<li class="spa-detail-row" data-spa-index="' + idx + '">' +
+        '<li class="spa-detail-row" ' + rowAttr + '>' +
           '<div>' +
-            '<h4>' + escapeHtml(t(item.title)) + '</h4>' +
+            '<div class="spa-detail-head"><h4>' + escapeHtml(t(item.title)) + '</h4>' + durHtml + '</div>' +
             '<p>' + escapeHtml(t(item.description)) + '</p>' +
           '</div>' +
           '<div class="spa-detail-actions">' +
@@ -514,30 +704,74 @@
       );
     }).join('');
 
+    var addonsBox = document.getElementById('spa-addons-box');
+    if (addonsBox) {
+      var addons = activeCategoryObj && Array.isArray(activeCategoryObj.additionalServices)
+        ? activeCategoryObj.additionalServices
+        : [];
+      if (addons.length) {
+        addonsBox.hidden = false;
+        addonsBox.innerHTML =
+          '<div class="spa-addons-head">' +
+            '<h4>' + escapeHtml(UI_COPY[currentLang].addonsTitle) + '</h4>' +
+            '<span>' + escapeHtml(UI_COPY[currentLang].addonsNote) + '</span>' +
+          '</div>' +
+          '<ul class="spa-addons-grid">' +
+            addons.map(function (a) {
+              return (
+                '<li class="spa-addon-item">' +
+                  '<span>' + escapeHtml(t(a.title)) + '</span>' +
+                  '<strong class="tabular-nums">' + escapeHtml(a.price) + '</strong>' +
+                '</li>'
+              );
+            }).join('') +
+          '</ul>';
+      } else {
+        addonsBox.hidden = true;
+        addonsBox.innerHTML = '';
+      }
+    }
+
     list.querySelectorAll('[data-pair-gift]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (document.body.classList.contains('aava-edit-active')) return;
         var trId = btn.getAttribute('data-pair-gift');
+        var item = rowsToRender.find(function (x, idx) {
+          return safeItemId(x, isOverview ? 'spa' : activeCategoryObj.id, idx) === trId;
+        });
         if (!document.getElementById('gift-treatment')) {
           window.location.href = 'index.html?pair=' + encodeURIComponent(trId) + '#gift-pocket';
           return;
         }
-        pairTreatmentInPocket(trId, true);
+        pairTreatmentInPocket(trId, true, item);
       });
     });
 
     list.querySelectorAll('[data-book-spa]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (document.body.classList.contains('aava-edit-active')) return;
         var id = btn.getAttribute('data-book-spa');
-        var item = siteData.spa.treatments.find(function (x, idx) { return safeItemId(x, 'spa', idx) === id; });
+        var item = rowsToRender.find(function (x, idx) {
+          return safeItemId(x, isOverview ? 'spa' : activeCategoryObj.id, idx) === id;
+        });
         if (!item) return;
-        var msg = UI_COPY[currentLang].spaMessage(t(item.title), item.price);
-        if (!document.getElementById('inquiry-form')) {
-          window.location.href = 'index.html?service=' + encodeURIComponent(item.serviceOption || 'nails') + '&note=' + encodeURIComponent(msg) + '#visit';
+        var target = mapTreatmentToBookingTarget(item, isOverview ? 'overview' : activeCategoryObj.id);
+        var svc = (!isOverview && activeCategoryObj.serviceOption) ? activeCategoryObj.serviceOption : (item.serviceOption || 'nails');
+        if (!document.getElementById('timma-booking-pane')) {
+          var msg = UI_COPY[currentLang].spaMessage(t(item.title), item.price);
+          window.location.href = 'index.html?bookCat=' + encodeURIComponent(target.cat) + '&bookItem=' + encodeURIComponent(target.itemId) + '&service=' + encodeURIComponent(svc) + '&note=' + encodeURIComponent(msg) + '#visit';
           return;
         }
-        prefillAndScrollToForm(item.serviceOption || 'nails', msg);
+        openBookingForTarget(target.cat, target.itemId, svc);
       });
     });
+
+    var motion = getMotion();
+    if (animateRows && motion && typeof motion.animateSpaLedger === 'function') {
+      motion.animateSpaLedger(list, addonsBox);
+    } else if (motion && typeof motion.refresh === 'function') {
+      motion.refresh();
+    }
   }
 
   function renderMetaAndHours() {
@@ -570,6 +804,12 @@
     var mobPhoneText = document.getElementById('mobile-phone-text');
     if (mobPhoneLink) mobPhoneLink.setAttribute('href', derivePhoneHref(siteData.meta.phoneDisplay, siteData.meta.phoneHref));
     if (mobPhoneText) mobPhoneText.textContent = siteData.meta.phoneDisplay;
+
+    var timmaHref = (siteData.meta && siteData.meta.timmaUrl) || 'https://timma.fi/yritys/aava-floristi-sincere-9-master';
+    var lookbookTimma = document.getElementById('lookbook-timma-link');
+    var bookingTimma = document.getElementById('booking-timma-link');
+    if (lookbookTimma) lookbookTimma.setAttribute('href', timmaHref);
+    if (bookingTimma) bookingTimma.setAttribute('href', timmaHref);
 
     if (siteData.spa) {
       var spaHeroImg = document.getElementById('spa-hero-photo');
@@ -692,6 +932,10 @@
     renderCampaignPopup();
     backdrop.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    var motion = getMotion();
+    if (motion && typeof motion.animateCampaignOpen === 'function') {
+      motion.animateCampaignOpen(backdrop, dialog);
+    }
     if (dialog) dialog.focus();
   }
 
@@ -803,7 +1047,7 @@
   /* ------------------------------------------------------------------------
    * 4. Interactive Gift Card Pocket + Form Pre-fill
    * ------------------------------------------------------------------------ */
-  function pairTreatmentInPocket(treatmentId, scrollToTop) {
+  function pairTreatmentInPocket(treatmentId, scrollToTop, fallbackItem) {
     var treatmentSelect = document.getElementById('gift-treatment');
     var pocket = document.getElementById('gift-pocket');
     if (!treatmentSelect) return;
@@ -813,6 +1057,20 @@
     });
     if (hasMatch) {
       treatmentSelect.value = treatmentId;
+    } else if (fallbackItem) {
+      var priceDigits = String(fallbackItem.price || '').match(/\d+/);
+      var parsedPrice = priceDigits ? parseInt(priceDigits[0], 10) : 0;
+      if (parsedPrice > 0) {
+        var customOpt = treatmentSelect.querySelector('option[value="__custom__"]');
+        if (!customOpt) {
+          customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          treatmentSelect.appendChild(customOpt);
+        }
+        customOpt.setAttribute('data-price', String(parsedPrice));
+        customOpt.textContent = t(fallbackItem.title) + ' (' + fallbackItem.price + ')';
+        treatmentSelect.value = '__custom__';
+      }
     }
     updateGiftTotal();
 
@@ -824,12 +1082,246 @@
     }
 
     if (scrollToTop) {
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      var motion = getMotion();
+      if (motion && typeof motion.scrollTo === 'function') {
+        motion.scrollTo(0);
+      } else {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
+  }
+
+  function formatLocalYyyyMmDd(dateObj) {
+    var y = dateObj.getFullYear();
+    var m = String(dateObj.getMonth() + 1);
+    var d = String(dateObj.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (d.length < 2) d = '0' + d;
+    return y + '-' + m + '-' + d;
+  }
+
+  function setPanelMode(mode, animatePane) {
+    activePanelMode = mode === 'inquiry' ? 'inquiry' : 'booking';
+    var bookingPane = document.getElementById('timma-booking-pane');
+    var inquiryPane = document.getElementById('timma-inquiry-pane');
+    document.querySelectorAll('#booking-mode-switch .panel-mode-tab').forEach(function (tab) {
+      var isMatch = tab.getAttribute('data-panel-mode') === activePanelMode;
+      tab.setAttribute('aria-pressed', String(isMatch));
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+    if (bookingPane) bookingPane.hidden = activePanelMode !== 'booking';
+    if (inquiryPane) inquiryPane.hidden = activePanelMode !== 'inquiry';
+    var activePane = activePanelMode === 'booking' ? bookingPane : inquiryPane;
+    var motion = getMotion();
+    if (animatePane && activePane && motion && typeof motion.animatePaneSwap === 'function') {
+      motion.animatePaneSwap(activePane);
+    }
+  }
+
+  function isWeekendDateStr(dateStr) {
+    if (!dateStr) return false;
+    var parsed = new Date(dateStr + 'T12:00:00');
+    if (isNaN(parsed.getTime())) return false;
+    var day = parsed.getDay();
+    return day === 0 || day === 6;
+  }
+
+  function renderTimmaBookingPane() {
+    var bookingPane = document.getElementById('timma-booking-pane');
+    if (!bookingPane || !siteData || !siteData.spa) return;
+
+    var embedSlot = document.getElementById('timma-embed-slot');
+    var customPicker = document.getElementById('timma-custom-picker');
+    var embedUrl = siteData.meta && siteData.meta.timmaEmbedUrl ? String(siteData.meta.timmaEmbedUrl).trim() : '';
+
+    if (embedSlot && customPicker && /^https:\/\/varaa\.timma\.fi\//i.test(embedUrl)) {
+      customPicker.hidden = true;
+      embedSlot.hidden = false;
+      var existingFrame = embedSlot.querySelector('iframe.timma-embed-frame');
+      if (!existingFrame || existingFrame.getAttribute('src') !== embedUrl) {
+        embedSlot.innerHTML =
+          '<iframe class="timma-embed-frame" src="' + escapeHtml(embedUrl) + '" title="' + escapeHtml(UI_COPY[currentLang].timmaIframeTitle) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+      } else {
+        existingFrame.title = UI_COPY[currentLang].timmaIframeTitle;
+      }
+      return;
+    }
+
+    if (embedSlot) embedSlot.hidden = true;
+    if (customPicker) customPicker.hidden = false;
+
+    var categories = Array.isArray(siteData.spa.menuCategories) ? siteData.spa.menuCategories : [];
+    if (!categories.length) return;
+
+    var activeCatObj = categories.find(function (c) { return c.id === activeBookingCat; }) || categories[0];
+    activeBookingCat = activeCatObj.id;
+
+    var catTabsEl = document.getElementById('booking-cat-tabs');
+    if (catTabsEl) {
+      catTabsEl.innerHTML = categories.map(function (cat) {
+        var pressed = cat.id === activeBookingCat;
+        return (
+          '<button type="button" class="booking-cat-btn" data-booking-cat="' + escapeHtml(cat.id) + '" aria-pressed="' + String(pressed) + '">' +
+            escapeHtml(t(cat.label)) +
+          '</button>'
+        );
+      }).join('');
+
+      catTabsEl.querySelectorAll('[data-booking-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeBookingCat = btn.getAttribute('data-booking-cat');
+          selectedBookingItemId = '';
+          renderTimmaBookingPane();
+        });
+      });
+    }
+
+    var treatmentSelect = document.getElementById('booking-treatment-select');
+    var items = Array.isArray(activeCatObj.items) ? activeCatObj.items : [];
+    if (treatmentSelect && items.length) {
+      treatmentSelect.innerHTML = items.map(function (item, idx) {
+        var itemId = safeItemId(item, activeCatObj.id, idx);
+        var durLabel = item.duration ? ' (' + item.duration + ')' : '';
+        return '<option value="' + escapeHtml(itemId) + '">' + escapeHtml(t(item.title) + durLabel + ' — ' + item.price) + '</option>';
+      }).join('');
+
+      var matchingItem = items.find(function (item, idx) {
+        return safeItemId(item, activeCatObj.id, idx) === selectedBookingItemId;
+      });
+      if (!matchingItem) {
+        selectedBookingItemId = safeItemId(items[0], activeCatObj.id, 0);
+      }
+      treatmentSelect.value = selectedBookingItemId;
+    }
+
+    var dateInput = document.getElementById('booking-date-input');
+    var now = new Date();
+    var todayStr = formatLocalYyyyMmDd(now);
+    if (!selectedBookingDate) {
+      var tomorrow = new Date(now.getTime() + 86400000);
+      selectedBookingDate = formatLocalYyyyMmDd(tomorrow);
+    }
+    if (dateInput) {
+      dateInput.min = todayStr;
+      dateInput.value = selectedBookingDate;
+    }
+
+    var isWeekend = isWeekendDateStr(selectedBookingDate);
+    if (isWeekend && selectedBookingTime === '17:00') {
+      selectedBookingTime = '14:00';
+    }
+
+    var hoursNote = document.getElementById('booking-hours-note');
+    if (hoursNote) {
+      hoursNote.textContent = isWeekend ? UI_COPY[currentLang].weekendHoursNote : UI_COPY[currentLang].weekdayHoursNote;
+    }
+
+    var slotGrid = document.getElementById('booking-slot-grid');
+    if (slotGrid) {
+      slotGrid.innerHTML = BOOKING_TIME_SLOTS.map(function (slot) {
+        var disabled = isWeekend && slot === '17:00';
+        var pressed = !disabled && slot === selectedBookingTime;
+        return (
+          '<button type="button" class="time-slot-btn" data-time-slot="' + slot + '" aria-pressed="' + String(pressed) + '"' + (disabled ? ' disabled' : '') + '>' +
+            slot +
+          '</button>'
+        );
+      }).join('');
+
+      slotGrid.querySelectorAll('[data-time-slot]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          selectedBookingTime = btn.getAttribute('data-time-slot');
+          renderTimmaBookingPane();
+        });
+      });
+    }
+
+    var summaryLine = document.getElementById('booking-summary-line');
+    var chosenItem = items.find(function (item, idx) {
+      return safeItemId(item, activeCatObj.id, idx) === selectedBookingItemId;
+    }) || items[0];
+    if (summaryLine && chosenItem) {
+      summaryLine.innerHTML =
+        '<strong>' + escapeHtml(UI_COPY[currentLang].bookingSummary(t(chosenItem.title), chosenItem.price, selectedBookingDate, selectedBookingTime)) + '</strong>';
+    }
+  }
+
+  function openBookingForTarget(catId, itemId, fallbackService) {
+    if (catId) activeBookingCat = normalizeCategoryId(catId);
+    if (itemId) selectedBookingItemId = itemId;
+    setPanelMode('booking', true);
+    renderTimmaBookingPane();
+    var visitEl = document.getElementById('visit');
+    if (visitEl) {
+      var motion = getMotion();
+      if (motion && typeof motion.scrollTo === 'function') {
+        motion.scrollTo(visitEl);
+      } else {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        visitEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
+    var selectEl = document.getElementById('booking-treatment-select');
+    if (selectEl) {
+      selectEl.classList.add('is-highlighted');
+      window.setTimeout(function () {
+        selectEl.classList.remove('is-highlighted');
+      }, 1500);
+    } else if (fallbackService) {
+      prefillAndScrollToForm(fallbackService, '');
+    }
+  }
+
+  function initTimmaBooking() {
+    document.querySelectorAll('#booking-mode-switch .panel-mode-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        setPanelMode(tab.getAttribute('data-panel-mode'), true);
+      });
+    });
+
+    var treatmentSelect = document.getElementById('booking-treatment-select');
+    if (treatmentSelect) {
+      treatmentSelect.addEventListener('change', function () {
+        selectedBookingItemId = treatmentSelect.value;
+        renderTimmaBookingPane();
+      });
+    }
+
+    var dateInput = document.getElementById('booking-date-input');
+    if (dateInput) {
+      dateInput.addEventListener('change', function () {
+        if (dateInput.value) {
+          selectedBookingDate = dateInput.value;
+          renderTimmaBookingPane();
+        }
+      });
+    }
+
+    var confirmBtn = document.getElementById('booking-confirm-btn');
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function () {
+        if (!siteData || !siteData.spa || !siteData.spa.menuCategories) return;
+        var cat = siteData.spa.menuCategories.find(function (c) { return c.id === activeBookingCat; }) || siteData.spa.menuCategories[0];
+        if (!cat || !cat.items || !cat.items.length) return;
+        var item = cat.items.find(function (x, idx) {
+          return safeItemId(x, cat.id, idx) === selectedBookingItemId;
+        }) || cat.items[0];
+        var note = UI_COPY[currentLang].bookingPrefill(
+          t(cat.label),
+          t(item.title),
+          item.price,
+          selectedBookingDate,
+          selectedBookingTime
+        );
+        prefillAndScrollToForm(cat.serviceOption || 'nails', note);
+      });
     }
   }
 
   function prefillAndScrollToForm(serviceValue, noteText) {
+    setPanelMode('inquiry', true);
     var selectEl = document.getElementById('inquiry-service');
     var messageEl = document.getElementById('inquiry-message');
     var visitEl = document.getElementById('visit');
@@ -844,8 +1336,13 @@
       messageEl.value = noteText;
     }
     if (visitEl) {
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      visitEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      var motion = getMotion();
+      if (motion && typeof motion.scrollTo === 'function') {
+        motion.scrollTo(visitEl);
+      } else {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        visitEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      }
     }
     window.setTimeout(function () {
       if (messageEl) messageEl.focus();
@@ -900,7 +1397,7 @@
   /* ------------------------------------------------------------------------
    * 5. Flower Category Filter
    * ------------------------------------------------------------------------ */
-  function applyFlowerFilter(category) {
+  function applyFlowerFilter(category, animate) {
     activeFlowerCategory = category || 'all';
     var grid = document.getElementById('flower-grid');
     var empty = document.getElementById('flower-empty');
@@ -910,16 +1407,24 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.target === activeFlowerCategory));
     });
 
-    var visible = 0;
-    grid.querySelectorAll('.flower-card').forEach(function (card) {
-      var cats = (card.dataset.category || '').split(' ');
-      var match = activeFlowerCategory === 'all' || cats.indexOf(activeFlowerCategory) !== -1;
-      card.classList.toggle('is-hidden', !match);
-      if (match) visible += 1;
-    });
+    var mutate = function () {
+      var visible = 0;
+      grid.querySelectorAll('.flower-card').forEach(function (card) {
+        var cats = (card.dataset.category || '').split(' ');
+        var match = activeFlowerCategory === 'all' || cats.indexOf(activeFlowerCategory) !== -1;
+        card.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+      grid.classList.toggle('is-filtered', activeFlowerCategory !== 'all');
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+    };
 
-    grid.classList.toggle('is-filtered', activeFlowerCategory !== 'all');
-    if (empty) empty.classList.toggle('is-visible', visible === 0);
+    var motion = getMotion();
+    if (animate !== false && motion && typeof motion.flipFilter === 'function') {
+      motion.flipFilter(grid, '.flower-card', mutate);
+    } else {
+      mutate();
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -939,6 +1444,7 @@
     renderSpaLookbookTeaser();
     renderNailLookbookGallery();
     renderDetailedSpaLedger();
+    renderTimmaBookingPane();
     renderMetaAndHours();
     renderCampaignHeroBanner();
     renderCampaignPopup();
@@ -988,6 +1494,12 @@
     rerender: renderAllSections,
     getLang: function () { return currentLang; },
     setLang: applyLanguage,
+    getActiveSpaMenuTab: function () { return activeSpaMenuTab; },
+    setSpaMenuTab: function (cat) {
+      activeSpaMenuTab = cat || 'overview';
+      renderDetailedSpaLedger();
+      notifyRendered();
+    },
     getActiveFolioTabIndex: function () {
       if (!siteData || !siteData.folioTabs) return 0;
       var idx = siteData.folioTabs.findIndex(function (tab, i) {
@@ -1249,6 +1761,7 @@
       initThemeToggle();
       initMobileMenu();
       initGiftPocketActions();
+      initTimmaBooking();
       initForm();
       initCampaignPopup();
 
@@ -1259,36 +1772,45 @@
 
       document.querySelectorAll('.filter-pill[data-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          applyFlowerFilter(btn.dataset.target);
+          applyFlowerFilter(btn.dataset.target, true);
         });
       });
 
       var resetBtn = document.getElementById('reset-filter-btn');
       if (resetBtn) {
-        resetBtn.addEventListener('click', function () { applyFlowerFilter('all'); });
+        resetBtn.addEventListener('click', function () { applyFlowerFilter('all', true); });
       }
 
       document.querySelectorAll('.nail-filter-pill').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          applyNailFilter(btn.getAttribute('data-nail-target'));
+          applyNailFilter(btn.getAttribute('data-nail-target'), true);
         });
       });
 
       var resetNailBtn = document.getElementById('reset-nail-filter-btn');
       if (resetNailBtn) {
-        resetNailBtn.addEventListener('click', function () { applyNailFilter('all'); });
+        resetNailBtn.addEventListener('click', function () { applyNailFilter('all', true); });
       }
 
-      // Handle cross-page deep links from nails.html (?service=..., ?note=..., ?pair=...)
+      var motion = getMotion();
+      if (motion && typeof motion.init === 'function') {
+        motion.init();
+      }
+
+      // Handle cross-page deep links from nails.html (?bookCat=..., ?service=..., ?note=..., ?pair=...)
       try {
         var qsPrefill = new URLSearchParams(window.location.search);
         var pairParam = qsPrefill.get('pair');
+        var bookCatParam = qsPrefill.get('bookCat');
+        var bookItemParam = qsPrefill.get('bookItem');
         var svcParam = qsPrefill.get('service');
         var noteParam = qsPrefill.get('note');
         if (pairParam && document.getElementById('gift-treatment')) {
           pairTreatmentInPocket(pairParam, false);
         }
-        if ((svcParam || noteParam) && document.getElementById('inquiry-form')) {
+        if (bookCatParam && document.getElementById('timma-booking-pane')) {
+          openBookingForTarget(bookCatParam, bookItemParam || '', svcParam || 'nails');
+        } else if ((svcParam || noteParam) && document.getElementById('inquiry-form')) {
           prefillAndScrollToForm(svcParam || 'nails', noteParam || '');
         }
       } catch (_) {}

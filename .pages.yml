@@ -117,8 +117,25 @@ content:
         type: string
         required: true
       - name: googleRating
-        label: Google Rating Text
+        label: Google & Timma Rating Text
         type: string
+      - name: timmaUrl
+        label: Public Timma Booking Profile URL
+        type: string
+      - name: timmaEmbedUrl
+        label: Live Timma Embed URL (varaa.timma.fi, optional)
+        description: Paste the varaa.timma.fi URL from Timma Pro -> Yritys -> Tiedot -> Upota to render the live Timma calendar directly inside #visit.
+        type: string
+      - name: paymentsNote
+        label: Payment Methods Line
+        type: object
+        fields:
+          - name: en
+            label: English
+            type: string
+          - name: fi
+            label: Finnish (Suomi)
+            type: string
       - name: addressLine
         label: Street Address
         type: object
@@ -408,8 +425,88 @@ content:
           - name: price
             label: Guide Price (e.g. 45€ - 55€)
             type: string
+      - name: menuCategories
+        label: Categorized Timma Service Menu (7 Sections)
+        description: Complete 7-section service menu matching Timma (Jalkahoidot, Kädet/kynnet, Urheiluhieronta, Thaihieronta, Vietnamilainen hieronta, Rentouttava hius- ja päänahan hoito, Harjoittelijahoidot).
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Category ID
+            type: string
+          - name: serviceOption
+            label: Inquiry Service Key (nails or spa)
+            type: string
+          - name: timmaName
+            label: Exact Timma Section Name
+            type: string
+          - name: label
+            label: Category Label
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+          - name: items
+            label: Category Services
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: id
+                label: Item Key
+                type: string
+              - name: duration
+                label: Duration (e.g. 60 min)
+                type: string
+              - name: title
+                label: Service Title
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: string
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: string
+              - name: description
+                label: Description
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: text
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: text
+              - name: price
+                label: Price
+                type: string
+          - name: additionalServices
+            label: Optional Add-on Services (Lisäpalvelut)
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                label: Add-on Name
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: string
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: string
+              - name: price
+                label: Add-on Price (e.g. +10€)
+                type: string
       - name: treatments
-        label: Treatments & Sample Guide Prices
+        label: Featured Treatments & Guide Prices
         type: object
         list:
           collapsible: true
@@ -423,6 +520,9 @@ content:
             default: nails
             options:
               values: [nails, spa]
+          - name: duration
+            label: Duration (e.g. 45–60 min)
+            type: string
           - name: title
             label: Full Treatment Name (Service Menu)
             type: object
@@ -463,59 +563,6 @@ content:
             label: Sample Guide Price (e.g. 55€ or 40€ - 50€)
             type: string
             required: true
-      - name: gallery
-        label: Nail & Spa Lookbook Gallery (nails.html)
-        type: object
-        list:
-          collapsible: true
-        fields:
-          - name: id
-            label: Look Key
-            type: string
-          - name: category
-            label: Lookbook Filter Category
-            type: select
-            default: manicure
-            options:
-              values: [extensions, manicure, pedicure, sanctuary]
-          - name: image
-            label: Nail or Spa Photo
-            type: image
-            required: true
-          - name: imageAlt
-            label: Photo Description (Accessibility)
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-              - name: fi
-                label: Finnish (Suomi)
-                type: string
-          - name: title
-            label: Look Title
-            type: object
-            fields:
-              - name: en
-                label: English
-                type: string
-                required: true
-              - name: fi
-                label: Finnish (Suomi)
-                type: string
-                required: true
-          - name: tag
-            label: Price or Note Tag
-            type: object
-            fields:
-              - name: en
-                label: English (e.g. 55€ - 75€)
-                type: string
-                required: true
-              - name: fi
-                label: Finnish (Suomi)
-                type: string
-                required: true
 
   - name: gift_story
     label: 2-in-1 Gift Card & Story Photo
@@ -552,7 +599,62 @@ content:
                     label: Finnish (Suomi)
                     type: string
                     required: true
-          - name: treatments
+          - name: menuCategories
+        label: Categorized Timma Service Menu (4 Categories)
+        description: Complete service menu synced with Timma (Pedicures, Hands & Nails, Head Spa, Massage).
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: id
+            label: Category ID
+            type: string
+          - name: serviceOption
+            label: Inquiry Service Key (nails or spa)
+            type: string
+          - name: label
+            label: Category Label
+            type: object
+            fields:
+              - name: en
+                label: English
+                type: string
+              - name: fi
+                label: Finnish (Suomi)
+                type: string
+          - name: items
+            label: Category Services
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: id
+                label: Item Key
+                type: string
+              - name: title
+                label: Service Title
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: string
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: string
+              - name: description
+                label: Description
+                type: object
+                fields:
+                  - name: en
+                    label: English
+                    type: text
+                  - name: fi
+                    label: Finnish (Suomi)
+                    type: text
+              - name: price
+                label: Timma Price
+                type: string
+      - name: treatments
             label: Spa Treatment Choices
             type: object
             list:

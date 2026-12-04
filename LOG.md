@@ -6,6 +6,24 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-04
 
+### Complete 7-Section Timma Menu Sync & GSAP Conservatory Motion System (`redesign-v4`)
+- Created `redesign-v4` branch and synced `data/spa.json`, `data/shop.json`, `assets/content-fallback.js`, and `.pages.yml` with the complete 7-section Timma service catalog (58 individual treatments with exact durations and euro prices, plus 7 `Kädet/kynnet` `Lisäpalvelut` nail art/extension add-ons):
+  1. `Jalkahoidot` (6)
+  2. `Kädet/kynnet` (12 + 7 `Lisäpalvelut` add-ons)
+  3. `Urheiluhieronta` (12)
+  4. `Thaihieronta` (11)
+  5. `Vietnamilainen hieronta` (7)
+  6. `Rentouttava hius- ja päänahan hoito` (3)
+  7. `Harjoittelijahoidot` (7)
+- Updated `data/shop.json` (and fallback HTML) with verified Timma phone number (`+358 41 319 1686`) and free parking hint (`Ilmainen pysäköinti`).
+- Refactored `#spa-menu-tabs` on both `index.html#spa` and `nails.html#nail-menu` to render dynamically from `data/spa.json` (defaulting `nails.html` to `Kädet/kynnet`), displaying treatment durations, exact Timma section labels, and the `Lisäpalvelut` add-ons ledger, and wired all 7 sections into the `#visit` booking picker and `?edit=1` inline editor.
+- Added self-hosted official GSAP 3.13 (`assets/vendor/gsap/`: `gsap.min.js`, `ScrollTrigger.min.js`, `Flip.min.js`, `ScrollToPlugin.min.js`) and bespoke Nordic Evening Conservatory choreography (`assets/motion.js`): choreographed hero opening timeline, desktop layered collage & Story panorama scroll parallax, `gsap.quickTo()` pointer depth & twilight spotlight tracking, header scroll progress hairline, `ScrollTrigger.batch()` card reveals, `Flip` layout transitions for Flower & Nail Lookbook filters, 2-in-1 Gift Card total roll-up counter, and full `gsap.matchMedia()` reduced-motion + Owner Edit Mode (`?edit=1`) safeguards.
+
+### Real Timma Pricing Sync & Interactive Timma-Style Booking Module (`redesign-v3`)
+- Synced `data/spa.json`, `data/shop.json`, and `data/gift-story.json` with the client's live Timma profile (`https://timma.fi/yritys/aava-floristi-sincere-9-master`): `Puistolantori 1, 00760 Helsinki (Puistola)`, Timma hours (`Mon-Fri 09:00 - 19:00`, `Sat-Sun 09:00 - 16:00`), accepted payments (`MobilePay`, `S-Pankki`, `Edenred & ePassi` for massage), real 4-category service pricing across 25 treatments (`Pedicures`, `Hands & Nails`, `Head Spa`, `Massage`), and synced lookbook + Gift Card prices.
+- Added category tabs (`#spa-menu-tabs`) on both `index.html#spa` and `nails.html#nail-menu` so visitors can browse all 4 Timma categories or the flagship overview, with `?edit=1` inline editing support across all categorized items.
+- Built the tabbed `#visit` booking module (`Book Nail / Spa Time` | `Gift Card & Flowers`) in `index.html`, `assets/app.js`, and `assets/styles.css` with interactive Category → Treatment (exact Timma price) → Date → Time Slot selection (respecting `16:00` weekend closing), pre-filling `aava-inquiry` OR jumping straight to Timma (`timmaUrl`), plus an optional `timmaEmbedUrl` (`varaa.timma.fi`) iframe slot configured in `data/shop.json` / `.pages.yml`.
+
 ### Nordic Evening Conservatory Redesign & Dedicated Nail Lookbook (`redesign-v3`)
 - Created `redesign-v3` branch implementing the approved **Nordic Evening Conservatory** direction (default `#151A17` forest-espresso twilight palette, warm `#F5F1E8` ivory display typography, tactile `#F4EFE6` linen-ivory stitched 2-in-1 Gift Card voucher & Request Panel, subtle pink `Floristi` storefront glow accent, overlapping bouquet + twilight kahvi hero collage, bottom tabular guide-price strip, plus optional Daylight Conservatory toggle).
 - Built dedicated bilingual sub-page `nails.html` (**Nails, Pedicure & Quiet Spa Lookbook**) with category filters (`All Looks`, `Gel Nails`, `Gel Manicure`, `Pedicure & Spa`), synced Treatment Menu & Guide Prices, and cross-page deep-link booking (`index.html?service=...&note=...#visit` and `?pair=...#gift-pocket`).

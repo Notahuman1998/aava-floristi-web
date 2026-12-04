@@ -32,26 +32,35 @@
         "price": 55,
         "serviceOption": "nails",
         "label": {
-          "en": "Pedicure (55€)",
-          "fi": "Jalkahoito (55€)"
+          "en": "Spa Pedicure (55€)",
+          "fi": "Spa-jalkahoito (55€)"
         }
       },
       {
         "id": "gel-manicure",
-        "price": 45,
+        "price": 35,
         "serviceOption": "nails",
         "label": {
-          "en": "Manicure (~45€)",
-          "fi": "Manikyyri (~45€)"
+          "en": "Gel Polish (35€)",
+          "fi": "Geelilakkaus (35€)"
         }
       },
       {
         "id": "gel-nails",
-        "price": 65,
+        "price": 66,
         "serviceOption": "nails",
         "label": {
-          "en": "Gel Nails (~65€)",
-          "fi": "Geelikynnet (~65€)"
+          "en": "UV Gel Nails (66€)",
+          "fi": "UV-geelikynnet (66€)"
+        }
+      },
+      {
+        "id": "head-spa",
+        "price": 48,
+        "serviceOption": "spa",
+        "label": {
+          "en": "Head Spa (48€)",
+          "fi": "Head Spa (48€)"
         }
       },
       {
@@ -59,8 +68,8 @@
         "price": 45,
         "serviceOption": "spa",
         "label": {
-          "en": "Massage (45€)",
-          "fi": "Hieronta (45€)"
+          "en": "Massage 30m (45€)",
+          "fi": "Hieronta 30m (45€)"
         }
       }
     ]
