@@ -66,7 +66,7 @@
       errPhone: 'Please enter a valid phone number.',
       errMessage: 'Please share a brief note about your gift card, bouquet, or appointment.',
       successLive: 'Thank you! Your request has been sent. We will confirm with you shortly.',
-      successDemo: 'Thank you! Your request was recorded in this offline preview. Live submissions go to Netlify Forms.',
+      successDemo: 'Thank you! Your request was recorded in this offline preview. Live submissions are emailed to the salon.',
       submitError: 'Could not send right now. Please call or WhatsApp us directly.',
       themeDark: 'Switch to evening conservatory mode',
       themeLight: 'Switch to daylight mode',
@@ -147,7 +147,7 @@
       errPhone: 'Kirjoita toimiva puhelinnumero.',
       errMessage: 'Kerro lyhyesti lahjakortti-, kukka- tai ajanvaraustoiveestasi.',
       successLive: 'Kiitos! Pyyntösi on lähetetty. Vahvistamme sinulle pian.',
-      successDemo: 'Kiitos! Pyyntösi tallennettiin esikatselussa. Julkaistuna viestit lähetetään suoraan Netlify Forms -palveluun.',
+      successDemo: 'Kiitos! Pyyntösi tallennettiin esikatselussa. Julkaistuna viestit lähetetään suoraan salongin sähköpostiin.',
       submitError: 'Lähetys epäonnistui juuri nyt. Voit soittaa tai lähettää WhatsApp-viestin suoraan.',
       themeDark: 'Vaihda iltatilaan',
       themeLight: 'Vaihda vaaleaan päivätilaan',
@@ -1817,7 +1817,7 @@
           }
         }
 
-        function submitViaNetlifyFormFallback() {
+        function submitViaInquiryFallback() {
           var fallbackRef = 'REQ-' + Date.now().toString(36).slice(-4).toUpperCase();
           var detailNote = 'Direct Web Booking (' + fallbackRef + '): ' + t(item.title) +
             (addonNames.length ? ' + ' + addonNames.join(', ') : '') +
@@ -1851,7 +1851,7 @@
           body.append('service', cat.serviceOption || 'nails');
           body.append('message', detailNote);
 
-          window.fetch('/', {
+          window.fetch('/api/inquiry', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: body.toString()
@@ -1861,7 +1861,7 @@
         }
 
         if (window.location.protocol === 'file:') {
-          submitViaNetlifyFormFallback();
+          submitViaInquiryFallback();
           return;
         }
 
@@ -1894,7 +1894,7 @@
               return;
             }
             if (result.status === 404 || (result.status === 503 && result.data && result.data.fallbackToForm)) {
-              submitViaNetlifyFormFallback();
+              submitViaInquiryFallback();
               return;
             }
             if (result.status === 409) {
@@ -1908,7 +1908,7 @@
             }
           })
           .catch(function () {
-            submitViaNetlifyFormFallback();
+            submitViaInquiryFallback();
           });
       });
     }
@@ -2343,7 +2343,7 @@
         body.append(key, String(val));
       });
 
-      window.fetch('/', {
+      window.fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body.toString()

@@ -13,3 +13,11 @@ Thumbs.db
 
 # Dependencies (if any CLI tools are ever installed locally)
 node_modules/
+
+# Cloudflare Wrangler local state & local secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Playwright MCP snapshots
+.playwright-mcp/

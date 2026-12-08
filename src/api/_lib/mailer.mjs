@@ -169,3 +169,24 @@ export async function sendCancellationAlertToOwner({ bookingRef, summary, startI
   });
   return res.sent;
 }
+
+// Replaces Netlify Forms: website inquiries are emailed straight to the owner.
+export async function sendInquiryToOwner({ name, phone, service, message }) {
+  const apiKey = getEnv("RESEND_API_KEY").trim();
+  const ownerEmail = getEnv("OWNER_BOOKING_EMAIL").trim();
+  if (!apiKey || !ownerEmail) return { sent: false, reason: "not-configured" };
+  const fromEmail = getEnv("RESEND_FROM_EMAIL").trim() || "Aava Floristi & Spa <onboarding@resend.dev>";
+
+  return sendResendEmail({
+    from: fromEmail,
+    to: [ownerEmail],
+    subject: `Website inquiry: ${name} (${service || "general"})`,
+    html: `
+      <p><strong>New inquiry from the website</strong></p>
+      <p><strong>Name:</strong> ${escapeHtml(name)}<br>
+      <strong>Phone:</strong> ${escapeHtml(phone)}<br>
+      <strong>Service:</strong> ${escapeHtml(service)}</p>
+      <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
+    `,
+  });
+}

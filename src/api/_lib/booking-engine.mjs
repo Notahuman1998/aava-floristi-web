@@ -1,34 +1,15 @@
 import crypto from "node:crypto";
-import fs from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+// Workers have no filesystem: the JSON content files are bundled at deploy time.
+// Owner edits commit to GitHub, which triggers a rebuild, so the bundle stays current.
+import spaData from "../../../data/spa.json";
+import shopData from "../../../data/shop.json";
+import bookingData from "../../../data/booking.json";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-async function readDataFile(filename) {
-  const candidates = [
-    path.resolve(__dirname, "..", "..", "..", "data", filename),
-    path.resolve(process.cwd(), "data", filename),
-  ];
-  for (const filePath of candidates) {
-    try {
-      const raw = await fs.readFile(filePath, "utf8");
-      return JSON.parse(raw);
-    } catch {
-      // try next path
-    }
-  }
-  throw new Error(`Could not load data/${filename}`);
-}
-
 export async function loadBookingContext() {
-  const [spa, shop, booking] = await Promise.all([
-    readDataFile("spa.json"),
-    readDataFile("shop.json"),
-    readDataFile("booking.json"),
-  ]);
-  return { spa, shop, booking };
+  // Deep-clone so per-request mutations never leak between requests in the same isolate.
+  return structuredClone({ spa: spaData, shop: shopData, booking: bookingData });
 }
 
 export function parseDurationMinutes(durationStr, fallback = 45) {

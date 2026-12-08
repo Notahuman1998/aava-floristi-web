@@ -4,6 +4,19 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ---
 
+## 2026-12-08
+
+### Move hosting from Netlify to Cloudflare Workers (`cloudflare-migration`)
+- Moved `netlify/functions/` → `src/api/` and added `src/worker.mjs`, which routes `/api/*` to the existing handlers (unchanged Request/Response code) and adds security + `no-store` headers.
+- Added `wrangler.jsonc` (Workers Static Assets, `run_worker_first: ["/api/*"]`, `nodejs_compat`), `_headers` (ported from `netlify.toml`), `.assetsignore` (keeps `src/`, docs, config and `node_modules` private), `package.json` with local Wrangler, and `.nvmrc` (Node 24).
+- `booking-engine.mjs` now bundles `data/*.json` at deploy time (Workers have no filesystem); `security.mjs` reads secrets from `process.env` and the client IP from `cf-connecting-ip`.
+- Replaced Netlify Forms with `POST /api/inquiry` (honeypot, same-origin check, rate limit, Resend email to `OWNER_BOOKING_EMAIL`); `assets/app.js` contact form and booking fallback now post there.
+- Removed `netlify.toml`; updated README, `.env.example`, and editor/app copy that mentioned Netlify.
+- Added `.claude/settings.json` enabling the Cloudflare plugin for this project (and cloud sessions).
+- Verified locally with `wrangler dev`: pages and `/data/*` served, private files 404, `/api/availability` loads the bundled menu, `/api/inquiry` honeypot/same-origin/503-without-Resend paths behave.
+
+---
+
 ## 2026-12-04
 
 ### Zero-Fee Direct Web Booking Engine (Netlify Functions + Google Calendar + Resend) (`redesign-v4`)

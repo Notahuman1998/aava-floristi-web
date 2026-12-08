@@ -37,7 +37,7 @@ export default async (req) => {
         return jsonResponse({
           configured: false,
           bookings: [],
-          message: "Google Calendar environment variables are not configured in Netlify yet.",
+          message: "Google Calendar environment variables are not configured in Cloudflare yet.",
         });
       }
 

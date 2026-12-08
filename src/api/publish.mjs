@@ -51,7 +51,7 @@ export default async (req) => {
 
   if (!ghToken || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ghRepo)) {
     return jsonResponse(
-      { error: "GitHub publish settings (GITHUB_TOKEN / GITHUB_REPO) are not configured in Netlify yet." },
+      { error: "GitHub publish settings (GITHUB_TOKEN / GITHUB_REPO) are not configured in Cloudflare yet." },
       503
     );
   }
@@ -167,9 +167,9 @@ export default async (req) => {
   } catch (err) {
     console.error("Publish error:", err);
     const msg = String((err && err.message) || "");
-    let hint = "Could not save changes to GitHub. Check Netlify environment settings and try again.";
+    let hint = "Could not save changes to GitHub. Check Cloudflare secrets and try again.";
     if (msg.includes("GitHub API 401")) {
-      hint = "GitHub rejected GITHUB_TOKEN (401). Please generate a fresh token and update GITHUB_TOKEN in Netlify.";
+      hint = "GitHub rejected GITHUB_TOKEN (401). Please generate a fresh token and update GITHUB_TOKEN in Cloudflare.";
     } else if (msg.includes("GitHub API 403")) {
       hint = "GitHub token lacks write permission (403). Make sure Repository permissions -> Contents is set to Read and write for Notahuman1998/aava-floristi-web.";
     } else if (msg.includes("GitHub API 404")) {

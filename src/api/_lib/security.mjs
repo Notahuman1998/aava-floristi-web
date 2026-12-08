@@ -23,12 +23,11 @@ const BOOKING_WINDOW_MS = 15 * 60 * 1000;
 const MAX_BOOKINGS_PER_WINDOW = 8;
 const bookingRateMap = new Map();
 
+// On Cloudflare Workers, vars and secrets are exposed on process.env
+// (nodejs_compat + compatibility_date >= 2025-04-01).
 export function getEnv(name) {
-  if (globalThis.Netlify && globalThis.Netlify.env && typeof globalThis.Netlify.env.get === "function") {
-    const val = globalThis.Netlify.env.get(name);
-    if (val !== undefined && val !== "") return val;
-  }
-  return process.env[name] || "";
+  const val = typeof process !== "undefined" && process.env ? process.env[name] : undefined;
+  return val === undefined || val === null ? "" : String(val);
 }
 
 export function getSigningSecret() {
@@ -163,8 +162,8 @@ export function buildLogoutCookie(isHttps) {
 
 export function getClientIp(req, context) {
   if (context && context.ip) return String(context.ip);
-  const nf = req.headers.get("x-nf-client-connection-ip");
-  if (nf) return nf.trim();
+  const cf = req.headers.get("cf-connecting-ip");
+  if (cf) return cf.trim();
   const fwd = req.headers.get("x-forwarded-for");
   if (fwd) return fwd.split(",")[0].trim();
   return "unknown";

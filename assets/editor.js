@@ -1,7 +1,7 @@
 /* Aava Floristi & Spa - On-Page Owner Visual Editor
  * Lets the boutique owner click directly on prices, titles, descriptions, hours,
  * photos, and the seasonal Campaign Pop-up right on the live website and publish
- * securely via Netlify Functions (/api/auth and /api/publish).
+ * securely via Cloudflare Workers (/api/auth and /api/publish).
  */
 
 (function () {
@@ -1019,7 +1019,7 @@
 
     function loadList() {
       if (isLocalPreview) {
-        bodyEl.innerHTML = '<p class="aava-modal-desc">Local Preview Mode: Deploy on Netlify and set <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>, and <code>GOOGLE_CALENDAR_ID</code> to manage live appointments here.</p>';
+        bodyEl.innerHTML = '<p class="aava-modal-desc">Local Preview Mode: Deploy on Cloudflare and set <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>, and <code>GOOGLE_CALENDAR_ID</code> to manage live appointments here.</p>';
         return;
       }
       bodyEl.textContent = 'Loading upcoming bookings...';
@@ -1037,7 +1037,7 @@
             bodyEl.innerHTML =
               '<div class="aava-booking-setup-box">' +
                 '<strong>Google Calendar sync not connected yet</strong>' +
-                '<p>Add <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>, and <code>GOOGLE_CALENDAR_ID</code> in Netlify Environment Variables (see README.md). Until then, customer bookings are safely captured via Netlify Forms &amp; WhatsApp.</p>' +
+                '<p>Add <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>, and <code>GOOGLE_CALENDAR_ID</code> in Cloudflare secrets (see README.md). Until then, customer bookings are safely sent to the owner by email (inquiry form) &amp; WhatsApp.</p>' +
               '</div>';
             return;
           }
@@ -1154,7 +1154,7 @@
   function publishChanges(publishBtn) {
     if (!hasUnsavedChanges()) return;
     if (isLocalPreview) {
-      showToast('Local Preview: Deploy on Netlify to publish changes live in 1 click.');
+      showToast('Local Preview: Deploy on Cloudflare to publish changes live in 1 click.');
       return;
     }
 
@@ -1393,7 +1393,7 @@
     }
   });
 
-  // Boot: Check live Netlify /api/auth session (or unlock Local Preview on file://)
+  // Boot: Check live /api/auth session (or unlock Local Preview on file://)
   if (window.location.protocol === 'file:') {
     isLocalPreview = true;
     startEditingSession();
@@ -1404,7 +1404,7 @@
         if (res.status === 404) {
           isLocalPreview = true;
           startEditingSession();
-          showToast('Preview Mode: Deploy to Netlify to enable 1-click live publishing.');
+          showToast('Preview Mode: Deploy to Cloudflare to enable 1-click live publishing.');
           return null;
         }
         return res.json();

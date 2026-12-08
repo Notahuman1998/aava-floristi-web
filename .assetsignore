@@ -1,0 +1,19 @@
+# Files that must NOT be served publicly as static assets
+.git
+.github
+.claude
+.wrangler
+.impeccable
+.env*
+.dev.vars*
+node_modules
+scratch
+src
+*.md
+wrangler.jsonc
+package.json
+package-lock.json
+.pages.yml
+.gitignore
+.assetsignore
+.playwright-mcp

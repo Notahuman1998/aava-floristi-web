@@ -48,7 +48,7 @@ export default async (req, context) => {
 
   if (!ownerPassword || !signingSecret) {
     return jsonResponse(
-      { error: "Owner password is not configured in Netlify Environment Variables yet." },
+      { error: "Owner password is not configured in Cloudflare secrets yet." },
       503
     );
   }
