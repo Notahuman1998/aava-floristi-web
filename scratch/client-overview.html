@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aava Website Overview</title>
+<meta name="claude:search" content="A one-page overview of a florist and spa website for the shop owner: how an online booking travels from customer to calendar, what customers and the owner can do, what is ready in the demo, running costs and steps before launch. Dark forest-green evening page with ivory serif type and berry-rose accents, like a printed salon menu card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and calm: a client handover for a salon owner, no tech words
+   IDEA the salon's printed treatment menu card, read in the evening conservatory
+   PICTURE one berry-rose route: a booking travelling from customer to the owner's phone
+   COLOUR forest-espresso ground, warm ivory ink, berry rose accent, sage support
+   TYPE Brygada 1918 display + Schibsted Grotesk text (the site's own)
+   LAYOUT title across the top, route full width beneath; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#F3EFE7,#151A17);--band:light-dark(#E4ECE6,#1B221E);--card:light-dark(#FAF8F3,#1A211D);--ink:light-dark(#1A221E,#F5F1E8);--ink2:light-dark(#3C4A43,#C5CEC7);--mute:light-dark(#505F57,#9BA79F);--rose:light-dark(#A82E55,#E8789B);--rosetx:light-dark(#9E264E,#F08DAE);--line:light-dark(#CBD3CC,#2E3A33);--ok:light-dark(#1F6E49,#5DD196);--wait:light-dark(#8A5A12,#E9B872)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+h1,h2,h3{font-family:'Brygada 1918', Georgia, serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700;max-width:18ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.brand{font-family:'Brygada 1918', Georgia, serif;font-size:18px;color:var(--rosetx);margin-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:17px;color:var(--ink2);max-width:60ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:20px}
+.figs b{display:block;font-family:'Brygada 1918', Georgia, serif;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--ink);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:300px;margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:'Schibsted Grotesk', system-ui, -apple-system, sans-serif}
+.cap{font-size:14px;color:var(--mute);margin-top:10px}
+.sub{color:var(--ink2);max-width:62ch;margin-bottom:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.item svg{width:40px;height:40px}
+.item p{color:var(--ink2);font-size:15.5px;margin-top:3px}
+.owner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px}
+.card .how{margin-top:12px;font-size:14.5px;color:var(--mute)}
+.card .how b{color:var(--ink);font-weight:600}
+.note{margin-top:16px;font-size:15px;color:var(--ink2)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok)}.wait{color:var(--wait)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{font-family:'Brygada 1918', Georgia, serif;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--rosetx)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rose);color:var(--rosetx);display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.steps p{color:var(--ink2);font-size:15.5px;margin-top:2px}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:900px){.owner{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2,.owner{grid-template-columns:minmax(0,1fr)}.fig{min-height:520px}table{font-size:13px}th,td{padding:8px 6px 8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400}}
+@media(prefers-reduced-motion:reduce){.token{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <p class="brand">Aava Floristi &amp; Spa</p>
+    <div class="top">
+      <div>
+        <h1>Your new website and what it does for you</h1>
+      </div>
+      <div>
+        <p class="lede">Customers can book a treatment online in Finnish or English, and the booking lands straight in your Google Calendar. There is no commission per booking and no monthly fee.</p>
+        <div class="figs">
+          <div><b>€0</b><span>per month to run</span></div>
+          <div><b>0%</b><span>commission per booking</span></div>
+          <div><b>58</b><span>treatments online</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="route" role="img" aria-label="How a booking travels: the customer picks a treatment, chooses a specialist and a free time, the booking is saved in your Google Calendar, the customer gets a confirmation email, and you see it on your phone."><svg id="rs"></svg></div>
+    <p class="cap">How one online booking travels, from the customer's phone to yours, in a few seconds.</p>
+  </div>
+</header>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>What your customers can do</h2>
+    <p class="sub">Everything works on a phone, and every page switches between Finnish and English with one tap.</p>
+    <div class="grid2" id="cust"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What you can do yourself</h2>
+    <p class="sub">Press <b>Owner</b> at the bottom of the website and enter your password. Changes go live in about a minute, and every change is saved so it can be undone.</p>
+    <div class="owner" id="own"></div>
+    <p class="note">The seasonal pop-up (the Christmas offer right now) is switched on and off by your designer, so it never shows by mistake.</p>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap cols">
+    <div>
+      <h2>Where the demo stands</h2>
+      <p class="sub">The website itself is finished. Two connections need your accounts before real customers use it.</p>
+      <div class="scroll">
+        <table class="stack" id="status">
+          <thead><tr><th>Part</th><th>Status</th><th>What it needs</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Running costs</h2>
+      <p class="total">€0 a month</p>
+      <p class="sub" style="margin-top:8px">Each service below has a free plan that covers a salon of your size many times over.</p>
+      <div class="scroll">
+        <table class="stack" id="cost">
+          <thead><tr><th>Service</th><th>What it does</th><th class="num">Free up to</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">The only yearly cost is your .fi web address, paid to the company you register it with.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Before the website goes live</h2>
+      <p class="sub">A short list. Your designer will guide you through the steps that need your accounts.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">Prepared for the demo, December 2026. The website shown is a working demo, not yet on your own web address.</div>
+</footer>
+
+<script>
+{
+const ICON = {
+  globe:'<circle cx="20" cy="20" r="13"/><path d="M7 20h26M20 7c-5 5-5 21 0 26M20 7c5 5 5 21 0 26"/>',
+  leaf:'<path d="M10 30C10 16 18 9 31 9c0 13-7 21-21 21z"/><path d="M10 30l12-12"/>',
+  list:'<path d="M14 12h17M14 20h17M14 28h17"/><circle cx="9" cy="12" r="1.6"/><circle cx="9" cy="20" r="1.6"/><circle cx="9" cy="28" r="1.6"/>',
+  clock:'<circle cx="20" cy="20" r="13"/><path d="M20 12v8l6 4"/>',
+  cal:'<rect x="8" y="10" width="24" height="22" rx="3"/><path d="M8 17h24M14 7v6M26 7v6"/><path d="M15 25l3 3 7-7"/>',
+  mail:'<rect x="7" y="11" width="26" height="18" rx="3"/><path d="M8 13l12 9 12-9"/>',
+  undo:'<path d="M12 16h13a7 7 0 010 14H15"/><path d="M16 11l-5 5 5 5"/>',
+  gift:'<rect x="8" y="16" width="24" height="16" rx="2"/><path d="M6 12h28v4H6zM20 12v20"/><path d="M20 12c-3-6-9-5-8-1s8 1 8 1c3-6 9-5 8-1s-8 1-8 1"/>',
+  chat:'<path d="M9 10h22a3 3 0 013 3v12a3 3 0 01-3 3H18l-7 5v-5H9a3 3 0 01-3-3V13a3 3 0 013-3z"/><path d="M13 18h14M13 23h9"/>',
+  phone:'<rect x="12" y="6" width="16" height="28" rx="3"/><path d="M18 29h4"/>',
+  person:'<circle cx="20" cy="14" r="6"/><path d="M8 33c1-7 6-11 12-11s11 4 12 11"/>'
+};
+const ico = k => '<svg viewBox="0 0 40 40" fill="none" stroke="var(--rose)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>';
+
+const cust = [
+  ['globe','Read everything in Finnish or English','Flowers, spa menu, prices, opening hours and the gift card, in either language.'],
+  ['leaf','Browse flowers and plants','A showcase of bouquets and plants, filtered by type.'],
+  ['list','See the full treatment menu','7 categories, 58 treatments and 7 nail add-ons, each with price and duration.'],
+  ['clock','See if you are open right now','Opening hours with a live open or closed sign, always on Finnish time.'],
+  ['cal','Book a time online','Choose a treatment, a specialist or anyone free, and a time up to 60 days ahead. Only truly free times are shown.'],
+  ['mail','Get a confirmation email','With all the details and a calendar file to add the visit to their own phone.'],
+  ['undo','Cancel without calling','A link in the email cancels the booking for free up to 12 hours before the visit.'],
+  ['gift','Choose a gift card','A gift card calculator for flowers, nails or spa, with set amounts.'],
+  ['chat','Send you a message','A short contact form that arrives in your email. Spam is filtered out.'],
+  ['phone','Reach you directly','Phone and WhatsApp links stay on every page for people who prefer to call.']
+];
+document.getElementById('cust').innerHTML = cust.map(([i,t,d])=>'<div class="item">'+ico(i)+'<div><h3>'+t+'</h3><p>'+d+'</p></div></div>').join('');
+
+const own = [
+  ['Change text and prices','Update treatment prices, descriptions, opening hours, phone and address.','Tap the text, type, press <b>Publish</b>.'],
+  ['Swap photos','Replace shop, flower and spa photos. Big photos are shrunk automatically.','Tap a photo, choose a new one, <b>Publish</b>.'],
+  ['See and cancel bookings','A list of upcoming web bookings, with a cancel button for each one.','Owner, then <b>Bookings</b>.'],
+  ['Block time off','Holidays, breaks or walk-ins: add a normal event in your Google Calendar.','Those times vanish from the website on their own.']
+];
+document.getElementById('own').innerHTML = own.map(([t,d,h])=>'<div class="card"><h3>'+t+'</h3><p style="margin-top:8px;color:var(--ink2);font-size:15.5px">'+d+'</p><p class="how">'+h+'</p></div>').join('');
+
+const status = [
+  ['Website, menu and photos','ok','Ready','Nothing'],
+  ['Owner editing','ok','Ready','Your own password, set at handover'],
+  ['Online booking','wait','Needs setup','Connect your Google Calendar (free, about 15 minutes)'],
+  ['Emails to customers and you','wait','Needs setup','Confirm your email address with the email service'],
+  ['Your .fi web address','wait','Needs setup','Point your domain to the new website']
+];
+document.querySelector('#status tbody').innerHTML = status.map(([p,c,s,n])=>'<tr><td data-l="Part">'+p+'</td><td data-l="Status"><span class="pill '+c+'">'+s+'</span></td><td data-l="Needs">'+n+'</td></tr>').join('');
+
+const cost = [
+  ['Cloudflare','Shows the website and runs bookings','100,000 visits a day'],
+  ['Google Calendar','Keeps every booking','Unlimited'],
+  ['Resend','Sends confirmation emails','3,000 emails a month'],
+  ['GitHub','Keeps every version of the site','Unlimited']
+];
+document.querySelector('#cost tbody').innerHTML = cost.map(([a,b,c])=>'<tr><td data-l="Service">'+a+'</td><td data-l="Does">'+b+'</td><td class="num" data-l="Free up to">'+c+'</td></tr>').join('');
+
+const steps = [
+  ['Check the details','Confirm the street address, phone and WhatsApp number shown on the site.'],
+  ['Choose your owner password','A long password only you know, for editing and bookings.'],
+  ['Connect Google Calendar','One calendar for the salon, or one per specialist so several people can be booked at once.'],
+  ['Turn on booking emails','Confirm the address that emails are sent from, so they do not land in spam.'],
+  ['Move to your .fi address','The website moves to your own web address and accounts in your name.']
+];
+document.getElementById('steps').innerHTML = steps.map(([t,d])=>'<li><div><h3>'+t+'</h3><p>'+d+'</p></div></li>').join('');
+
+const stops = [
+  ['person','Customer picks','a treatment'],
+  ['clock','Chooses a specialist','and a free time'],
+  ['cal','Saved in your','Google Calendar'],
+  ['mail','Confirmation email','sent to the customer'],
+  ['phone','You see it','on your phone']
+];
+const s = document.getElementById('rs');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight;
+  if (!W || !H) return;
+  const vert = W < 560, n = stops.length;
+  const R = vert ? 24 : Math.min(34, W/26);
+  const pts = stops.map((_,i) => vert
+    ? [44, 48 + i*(H-96)/(n-1)]
+    : [R+24 + i*(W-2*(R+24))/(n-1), H*0.42]);
+  let path = 'M'+pts[0].join(' ');
+  for (let i=1;i<n;i++){
+    const [x0,y0]=pts[i-1],[x1,y1]=pts[i];
+    path += vert ? ' L'+x1+' '+y1 : ' C'+(x0+(x1-x0)/2)+' '+(y0+(i%2?-22:22))+' '+(x0+(x1-x0)/2)+' '+(y1+(i%2?-22:22))+' '+x1+' '+y1;
+  }
+  let out = '<path d="'+path+'" fill="none" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>';
+  out += '<path id="rp" d="'+path+'" fill="none" stroke="var(--rose)" stroke-width="4" stroke-linecap="round"/>';
+  stops.forEach(([k,a,b],i)=>{
+    const [x,y]=pts[i], sc=(R*2)/40;
+    out += '<circle cx="'+x+'" cy="'+(y+4)+'" r="'+R+'" fill="var(--line)"/>';
+    out += '<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="var(--card)" stroke="var(--rose)" stroke-width="2.5"/>';
+    out += '<g transform="translate('+(x-R*0.62)+' '+(y-R*0.62)+') scale('+(sc*0.62)+')" fill="none" stroke="var(--rose)" stroke-width="'+(2.4/(sc*0.62)*0.9)+'" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</g>';
+    if (vert){
+      out += '<text x="'+(x+R+18)+'" y="'+(y-3)+'" fill="var(--ink)" font-size="16" font-weight="600">'+a+'</text>';
+      out += '<text x="'+(x+R+18)+'" y="'+(y+17)+'" fill="var(--ink2)" font-size="14">'+b+'</text>';
+    } else {
+      const ty = y + R + 34;
+      out += '<text x="'+x+'" y="'+ty+'" text-anchor="middle" fill="var(--ink)" font-size="'+(W<820?14:16)+'" font-weight="600">'+a+'</text>';
+      out += '<text x="'+x+'" y="'+(ty+20)+'" text-anchor="middle" fill="var(--ink2)" font-size="14">'+b+'</text>';
+    }
+  });
+  if (!reduce) out += '<circle class="token" r="7" fill="var(--rose)"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#rp"/></animateMotion></circle>';
+  s.innerHTML = out;
+};
+const ro = new ResizeObserver(draw);
+ro.observe(s);
+}
+</script>
+</body>
+</html>
