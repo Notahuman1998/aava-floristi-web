@@ -48,17 +48,22 @@ Don't paste diffs or long code unless the owner asks for them.
 ## 5. Guardrails
 - **Deploy** (`npm run deploy`) only when the owner asks.
 - **Secrets** (`.env*`, `.dev.vars`): never read them aloud, commit them or paste them anywhere.
-- **Config** (`wrangler.jsonc`, `_headers`, `_redirects`, `.assetsignore`): change it only if the plan says so.
-- **Content** (`data/*.json`) belongs to the owner. Edit it only when the task is about content.
+- **Config** (`wrangler.jsonc`, `site/_headers`, `site/_redirects`, `.pages.yml`): change it only if the plan says so.
+- **Content** (`site/data/*.json`) belongs to the owner. Edit it only when the task is about content.
 - Add no new frameworks or dependencies without asking.
 - Keep it small. Prefer deleting to adding, leave no dead code and no stray test files.
 
 ## Project map
+Everything in `site/` is public, and its folder path is the URL (`site/nails/index.html` → `/nails/`). Nothing else goes online.
+Put files in the right folder: never put pages, scripts or images at the root, and never put private files in `site/`.
+
 | Path | What it is |
 |---|---|
-| `index.html`, `nails/index.html` | The pages |
-| `assets/css/`, `assets/js/`, `assets/images/` | Styles, scripts, images |
-| `data/*.json` | Site content (owner-edited) |
-| `src/worker.mjs`, `src/api/` | Cloudflare Worker: owner editor, booking, inquiry API |
-| `docs/` | Client-facing documents |
+| `site/index.html`, `site/nails/index.html` | The pages |
+| `site/assets/{css,js,images,fonts,vendor}/` | Styles, scripts, images, fonts, libraries |
+| `site/data/*.json` | Site content (owner-edited, served at `/data/…`) |
+| `site/_headers`, `site/_redirects` | Cloudflare headers and redirects |
+| `worker/worker.mjs`, `worker/api/` | Cloudflare Worker: owner editor, inquiry API |
+| `docs/` | Client documents (not online) |
+| `CODE_MAP.md` | Full file-by-file map; update it when you add, move or remove files |
 | `LOG.md` | Change history, newest first |

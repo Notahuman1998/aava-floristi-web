@@ -6,6 +6,13 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Split repo into `site/` (public website) and `worker/` (server code) (`task/site-worker-folders`)
+- Moved `index.html`, `nails/`, `assets/`, `data/`, `_headers`, `_redirects` into `site/`, and renamed `src/` to `worker/`. All public URLs are unchanged.
+- `wrangler.jsonc` now uploads only `site/`, so agent files, docs and config can never go online. Removed the now-unneeded `.assetsignore`.
+- Owner editor publish (`/api/publish`) now commits to `site/data/*.json` and `site/assets/images/uploads/` through a new `SITE_DIR` constant in `worker/api/_lib/security.mjs`.
+- Updated `.pages.yml`, `.impeccable/config.json`, `CODE_MAP.md`, `README.md` and `AGENTS.md` to the new paths.
+- Added `AGENTS.md` (rules for every AI agent) and `CLAUDE.md` (imports it).
+
 ### Trilingual Support (EN / FI / VI), 10% Puistola 1-Year & Christmas Offer, Google Maps, Clean Folder Structure & Code Map (`redesign-v5`)
 - Reorganized repository into clean, self-explanatory folders without breaking existing URLs:
   - Moved `nails.html` → `nails/index.html` (clean `/nails/` route + permanent 301 redirect from `/nails.html` via `_redirects` and `src/worker.mjs`).

@@ -3,7 +3,7 @@
 # photos, prices, opening hours, and seasonal pop-up campaigns visually.
 
 media:
-  input: assets/images
+  input: site/assets/images
   output: /assets/images
 
 settings:
@@ -15,7 +15,7 @@ content:
     label: Seasonal Campaign Pop-up
     description: Turn seasonal offers (Mother's Day, Valentine's Day, holidays) on or off and swap the pop-up photo and text.
     type: file
-    path: data/campaign.json
+    path: site/data/campaign.json
     fields:
       - name: enabled
         label: Show Campaign Pop-up on Website
@@ -109,7 +109,7 @@ content:
     label: Shop Info & Hours
     description: Update phone number, street address, Google rating, and opening hours (also powers the live Open/Closed clock).
     type: file
-    path: data/shop.json
+    path: site/data/shop.json
     fields:
       - name: phoneDisplay
         label: Phone / WhatsApp Number
@@ -203,7 +203,7 @@ content:
     label: Flowers & Plants
     description: Edit the top-of-page floral preview tabs and the seasonal flower, plant, and gift cards.
     type: file
-    path: data/flowers.json
+    path: site/data/flowers.json
     fields:
       - name: folioTabs
         label: Opening Spread Preview Tabs (Left Page)
@@ -351,7 +351,7 @@ content:
     label: Nails, Spa & Kahvi
     description: Swap studio photos and update treatment descriptions and sample guide prices.
     type: file
-    path: data/spa.json
+    path: site/data/spa.json
     fields:
       - name: heroImage
         label: Top Opening Spa & Kahvi Photo
@@ -575,7 +575,7 @@ content:
     label: 2-in-1 Gift Card & Story Photo
     description: Configure the dropdown options in the 2-in-1 Gift Card Composer and update the boutique interior photo.
     type: file
-    path: data/gift-story.json
+    path: site/data/gift-story.json
     fields:
       - name: giftBuilder
         label: 2-in-1 Gift Card Composer Options

@@ -1,14 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "aava-floristi-web",
-  "main": "src/worker.mjs",
+  "main": "worker/worker.mjs",
   "compatibility_date": "2026-12-09",
   // node:crypto (HMAC sessions, constant-time password verify) + process.env fallback
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": ".",
+    "directory": "site",
     "binding": "ASSETS",
-    // Only API calls run the Worker; every other path is served as a static asset from the edge.
+    // Only site/ is uploaded (nothing private can leak). Only API calls run the Worker; everything else is a static file.
     "run_worker_first": ["/api/*"]
   },
   "observability": {

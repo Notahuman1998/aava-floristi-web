@@ -5,6 +5,9 @@ export const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 export const MAX_IMAGE_BYTES = Math.floor(2.5 * 1024 * 1024); // 2.5 MB
 export const MAX_IMAGES_PER_PUBLISH = 10;
 
+// Website files live in site/ in the repo, but are served from / (e.g. site/data/shop.json -> /data/shop.json).
+export const SITE_DIR = "site/";
+
 // Strictly allow-listed everyday shop content files for Owner Edit Mode.
 // Seasonal campaigns (data/campaign.json) are managed separately by the designer.
 export const ALLOWED_JSON_FILES = new Set([
@@ -274,7 +277,7 @@ export function validateImageUpload(filename, dataUrl) {
   }
   return {
     safeName,
-    repoPath: `assets/images/uploads/${safeName}`,
+    repoPath: `${SITE_DIR}assets/images/uploads/${safeName}`,
     publicPath: `/assets/images/uploads/${safeName}`,
     base64,
   };

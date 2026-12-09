@@ -8,7 +8,7 @@
         "rule": "cream-palette",
         "value": "*",
         "files": [
-          "index.html"
+          "site/index.html"
         ],
         "createdAt": "2026-12-03T19:12:17.159Z",
         "reason": "user confirmed: selected Studio Menu Folio direction on serve-question decision board (#F3EFE7 linen-cream paired with #DCE6DF eucalyptus-mist)"
@@ -17,7 +17,7 @@
         "rule": "cramped-padding",
         "value": "*",
         "files": [
-          "scratch/client-overview.html"
+          "docs/client-overview.html"
         ],
         "createdAt": "2026-12-08T21:10:43.743Z",
         "reason": "Claude triage: .band.alt sections have padding max(5vw,16px) inline and clamp(28px,4vw,64px) block; text is not flush with the coloured edge"

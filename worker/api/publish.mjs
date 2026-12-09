@@ -1,6 +1,7 @@
 import {
   ALLOWED_JSON_FILES,
   MAX_IMAGES_PER_PUBLISH,
+  SITE_DIR,
   getEnv,
   getSessionCookie,
   getSigningSecret,
@@ -85,7 +86,7 @@ export default async (req, context) => {
       return jsonResponse({ error: `Content file '${filePath}' is too large.` }, 400);
     }
     blobsToCreate.push({
-      path: filePath,
+      path: SITE_DIR + filePath,
       content: serialized,
       encoding: "utf-8",
     });

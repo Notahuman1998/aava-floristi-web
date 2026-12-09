@@ -28,7 +28,7 @@ Built as a fast, zero-framework static site (`HTML` / `CSS` / `JS`) with **data-
 3. Edit directly on your live website:
    - **Change any text or price:** Click directly on a title, description, price, phone number, address, or opening hour and type.
    - **Switch languages (`EN` / `FI` / `VI`):** Click **Editing: EN / FI / VI** in the bottom bar.
-   - **Swap any photo:** Click **Change Photo** on any image and pick a photo from your phone or laptop (large phone photos are automatically compressed and saved to `assets/images/uploads/`).
+   - **Swap any photo:** Click **Change Photo** on any image and pick a photo from your phone or laptop (large phone photos are automatically compressed and saved to `site/assets/images/uploads/`).
    - **Add or remove items:** Use **+ Add Flower or Plant Card**, **+ Add Spa Treatment**, or **Remove** right on the page.
 4. Click **Save & Publish**. Wait ~20 seconds and refresh — your live site updates automatically.
 5. Click **Exit** when finished to sign out.
@@ -37,7 +37,7 @@ Built as a fast, zero-framework static site (`HTML` / `CSS` / `JS`) with **data-
 
 ## Cloudflare Deployment & Secrets
 
-Hosted on **Cloudflare Workers with Static Assets** (free tier). Static files serve directly from the edge; only `/api/*` (and `/nails.html` → `/nails/` redirect) runs `src/worker.mjs`. Requires Node.js 22.12+ (see `.nvmrc`).
+Hosted on **Cloudflare Workers with Static Assets** (free tier). Static files serve directly from the edge; only `/api/*` (and `/nails.html` → `/nails/` redirect) runs `worker/worker.mjs`. Only the `site/` folder is uploaded as the public website; everything else stays private. Requires Node.js 22.12+ (see `.nvmrc`).
 
 1. **Git Auto-Deploy:** Cloudflare Dashboard → **Workers & Pages → `aava-floristi-web` → Settings → Build** → set branch to `redesign-v5`, build command *(none)*, deploy command `npx wrangler deploy`.
    - Or deploy manually: `npm install && npx wrangler login && npm run deploy`.
@@ -68,5 +68,5 @@ Hosted on **Cloudflare Workers with Static Assets** (free tier). Static files se
 
 ## Local Preview & Testing
 
-- **Offline preview:** Double-click `index.html` or `nails/index.html` (uses `assets/js/content-fallback.js`).
+- **Offline preview:** Double-click `site/index.html` or `site/nails/index.html` (uses `site/assets/js/content-fallback.js`).
 - **Full local preview (site + API):** Copy `.env.example` to `.dev.vars`, fill in your values, then `npm install && npm run dev` → `http://localhost:8787`. Run `npm run check` for a Wrangler dry-run check.
