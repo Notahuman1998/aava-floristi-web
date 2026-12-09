@@ -1208,12 +1208,19 @@
 
     var mutate = function () {
       var visible = 0;
+      var lastVisible = null;
       grid.querySelectorAll('.flower-card').forEach(function (card) {
         var cats = (card.dataset.category || '').split(' ');
         var match = activeFlowerCategory === 'all' || cats.indexOf(activeFlowerCategory) !== -1;
         card.classList.toggle('is-hidden', !match);
-        if (match) visible += 1;
+        card.classList.remove('is-odd-last');
+        if (match) {
+          visible += 1;
+          lastVisible = card;
+        }
       });
+      // In two-column layouts a lone last card spans the row instead of leaving half of it empty.
+      if (lastVisible && visible % 2 === 1 && visible > 1) lastVisible.classList.add('is-odd-last');
       grid.classList.toggle('is-filtered', activeFlowerCategory !== 'all');
       if (empty) empty.classList.toggle('is-visible', visible === 0);
     };
@@ -1420,18 +1427,25 @@
   /* ------------------------------------------------------------------------
    * 8. Theme Toggle + Mobile Drawer + Accessible Form
    * ------------------------------------------------------------------------ */
+  // The header switch shows on tablet and desktop; on phones the same switch sits in the menu drawer.
   function updateThemeLabel() {
-    var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
     var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    btn.setAttribute('aria-pressed', String(isLight));
-    btn.setAttribute('aria-label', isLight ? UI_COPY[currentLang].themeDark : UI_COPY[currentLang].themeLight);
+    var label = isLight ? UI_COPY[currentLang].themeDark : UI_COPY[currentLang].themeLight;
+    var btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-label', label);
+    }
+    var drawerBtn = document.getElementById('drawer-theme-toggle');
+    if (drawerBtn) {
+      drawerBtn.setAttribute('aria-pressed', String(isLight));
+      var text = drawerBtn.querySelector('.drawer-theme-label');
+      if (text && label) text.textContent = label;
+    }
   }
 
   function initThemeToggle() {
-    var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
+    var toggle = function () {
       var isLight = document.documentElement.getAttribute('data-theme') === 'light';
       var next = isLight ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
@@ -1439,6 +1453,10 @@
         localStorage.setItem(STORAGE_THEME, next);
       } catch (_) {}
       updateThemeLabel();
+    };
+    ['theme-toggle', 'drawer-theme-toggle'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener('click', toggle);
     });
   }
 

@@ -6,6 +6,12 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Phone and tablet polish (`task/polish-mobile`)
+- Phone header: the menu button (☰) was pushed off the right edge on every phone. The header is now compact (smaller wordmark, EN FI VI without slashes), and the day/night switch moved into the menu on phones. It still sits in the header on tablet and desktop. Fits from 320 px up.
+- Spa price list on phones: the price sits on its own line, then "Add to gift card" and "Book" side by side at equal width. Before, "Book" dropped alone onto a third line.
+- Flower cards on tablets (and filtered views on desktop): a lone last card fills the row with its photo beside the text, so no half-empty row.
+- Bigger touch areas (44 px) for the language buttons, menu button, offer banner ✕ and button, and the small text links. They look the same.
+
 ### Phone pop-up fits the screen, shorter Timma line (`task/mobile-popup-timma`)
 - On phones the offer pop-up is narrower, with a shorter photo and slightly smaller text. It keeps a margin at the top and bottom and never grows taller than the screen. On very small phones it scrolls inside. Desktop is unchanged.
 - Visit section: "Timma · 50 treatments across 7 categories" now reads just "Timma" (EN / FI / VI). Text key renamed to `visit.timma`. Offline mirror regenerated.

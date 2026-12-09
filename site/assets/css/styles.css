@@ -500,6 +500,75 @@ button, input, select, textarea {
   }
 }
 
+/* Phones: the header keeps brand, languages and menu in one row; the day/night switch
+   moves into the menu drawer so the menu button never falls off the screen */
+.drawer-theme-toggle {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .folio-header-inner {
+    gap: 0.5rem;
+  }
+  .brand-wordmark {
+    font-size: clamp(0.95rem, 4.1vw, 1.2rem);
+  }
+  .header-utility {
+    gap: 0.25rem;
+  }
+  .lang-toggle {
+    gap: 0;
+  }
+  .lang-divider {
+    display: none;
+  }
+  .lang-btn {
+    min-width: 38px;
+    min-height: 44px;
+    padding: 0 0.3rem;
+  }
+  #theme-toggle {
+    display: none;
+  }
+  .mobile-menu-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .drawer-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+  .drawer-theme-toggle:active {
+    background: var(--ground-elevated);
+  }
+  .drawer-theme-toggle .icon {
+    color: var(--accent-text);
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-rose-dot {
+    display: none;
+  }
+  .lang-btn {
+    min-width: 34px;
+  }
+}
+
 /* Mobile Drawer */
 .mobile-drawer {
   display: none;
@@ -627,6 +696,26 @@ button, input, select, textarea {
   color: #F6F2EA;
   cursor: pointer;
   transition: background-color 0.16s ease;
+}
+
+/* Small controls keep their look but get a 44px touch area */
+.campaign-hero-dismiss,
+.campaign-hero-cta,
+.lookbook-teaser-link,
+.lookbook-back-link {
+  position: relative;
+}
+.campaign-hero-dismiss::after,
+.campaign-hero-cta::after,
+.lookbook-teaser-link::after,
+.lookbook-back-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }
 
 .campaign-hero-dismiss:hover {
@@ -1202,6 +1291,33 @@ button, input, select, textarea {
   .folio-catalog-grid.is-filtered .catalog-plate-wide,
   .folio-catalog-grid.is-filtered .catalog-plate-std {
     grid-column: span 1;
+  }
+}
+
+/* Two-column grid (tablet, or a filtered desktop view): a lone last card fills the row,
+   photo beside the text so it keeps the same photo size as its neighbours */
+@media (min-width: 720px) and (max-width: 1119px) {
+  .folio-catalog-grid .flower-card.is-odd-last {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+@media (min-width: 1120px) {
+  .folio-catalog-grid.is-filtered .flower-card.is-odd-last {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+.flower-card.is-odd-last .catalog-media {
+  flex: 0 0 calc(50% - 0.75rem);
+}
+@media (min-width: 720px) {
+  .flower-card.is-odd-last .catalog-media {
+    border-bottom: 0;
+    border-right: 1px solid var(--hairline);
+  }
+  .flower-card.is-odd-last .catalog-media img {
+    height: 100%;
   }
 }
 
@@ -1783,6 +1899,22 @@ button, input, select, textarea {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* Phones: price on its own line, then the two actions side by side at equal width */
+@media (max-width: 639px) {
+  .spa-detail-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.6rem;
+  }
+  .spa-detail-actions .spa-detail-price {
+    grid-column: 1 / -1;
+  }
+  .spa-detail-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
 }
 
 .spa-detail-price {
