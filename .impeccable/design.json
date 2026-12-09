@@ -82,7 +82,7 @@
       "forest-espresso": {
         "role": "neutral",
         "displayName": "Forest Espresso",
-        "canonical": "oklch(21.1% 0.010 159.2)",
+        "canonical": "oklch(22.2% 0.009 137.8)",
         "tonalRamp": [
           "#0A0C0A",
           "#232624",
@@ -97,7 +97,7 @@
       "conservatory-moss": {
         "role": "neutral",
         "displayName": "Conservatory Moss",
-        "canonical": "oklch(24.3% 0.013 160.3)",
+        "canonical": "oklch(25.7% 0.013 140.5)",
         "tonalRamp": [
           "#090C0A",
           "#222624",
@@ -112,7 +112,7 @@
       "conservatory-elevated": {
         "role": "neutral",
         "displayName": "Conservatory Elevated",
-        "canonical": "oklch(28.3% 0.015 160.9)",
+        "canonical": "oklch(30.1% 0.015 141.2)",
         "tonalRamp": [
           "#080C0A",
           "#212723",
@@ -127,7 +127,7 @@
       "conservatory-card": {
         "role": "neutral",
         "displayName": "Conservatory Card",
-        "canonical": "oklch(23.9% 0.013 160.2)",
+        "canonical": "oklch(24.9% 0.013 140.5)",
         "tonalRamp": [
           "#090C0A",
           "#222624",
@@ -405,7 +405,7 @@
       "refersTo": "button-primary",
       "description": "Berry Rose primary action with tactile press impression.",
       "html": "<button class=\"ds-btn-primary\">Build 2-in-1 Gift Card</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 6px; border: 1px solid #B9355E; background: #B9355E; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.12s ease; } .ds-btn-primary:hover { background: #9B284C; border-color: #9B284C; } .ds-btn-primary:active { transform: translateY(1px) scale(0.99); } .ds-btn-primary:focus-visible { outline: 2px solid #B9355E; outline-offset: 3px; }"
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 9999px; border: 1px solid #B9355E; background: #B9355E; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.12s ease; } .ds-btn-primary:hover { background: #9B284C; border-color: #9B284C; } .ds-btn-primary:active { transform: translateY(1px) scale(0.99); } .ds-btn-primary:focus-visible { outline: 2px solid #B9355E; outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
@@ -413,7 +413,7 @@
       "refersTo": "button-secondary",
       "description": "Voucher Paper hairline action for pairing or filtering.",
       "html": "<button class=\"ds-btn-secondary\">Pair in Gift Card</button>",
-      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 17px; border-radius: 6px; border: 1px solid rgba(26,34,30,0.28); background: #FAF8F3; color: #1A221E; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease; } .ds-btn-secondary:hover { background: #EAE4D8; border-color: #1A221E; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #B9355E; outline-offset: 3px; }"
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 17px; border-radius: 9999px; border: 1px solid rgba(26,34,30,0.28); background: #FAF8F3; color: #1A221E; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease; } .ds-btn-secondary:hover { background: #EAE4D8; border-color: #1A221E; } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid #B9355E; outline-offset: 3px; }"
     },
     {
       "name": "Stitched Gift Card Pocket",
@@ -421,7 +421,7 @@
       "refersTo": "folio-pocket",
       "description": "Signature double-bordered stitched paper insert straddling the folio spine.",
       "html": "<div class=\"ds-pocket\"><div class=\"ds-pocket-inner\"><h3 class=\"ds-pocket-title\">Combine Bouquet + Spa Gift Card</h3><p class=\"ds-pocket-total\">Guide total <strong>90€</strong></p><button class=\"ds-pocket-btn\">Build 2-in-1 Gift Card</button></div></div>",
-      "css": ".ds-pocket { background: #FAF8F3; border: 1px solid rgba(26,34,30,0.24); border-radius: 8px; padding: 9px; max-width: 380px; } .ds-pocket-inner { border: 1px dashed rgba(26,34,30,0.24); border-radius: 5px; padding: 22px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; } .ds-pocket-title { margin: 0; font-family: 'Brygada 1918', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #1A221E; line-height: 1.15; } .ds-pocket-total { margin: 0; font-family: 'Schibsted Grotesk', sans-serif; color: #3C4A43; font-variant-numeric: tabular-nums; } .ds-pocket-total strong { font-family: 'Brygada 1918', Georgia, serif; font-size: 1.35rem; color: #1A221E; margin-left: 6px; } .ds-pocket-btn { width: 100%; padding: 13px 18px; border-radius: 6px; border: 0; background: #B9355E; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; cursor: pointer; } .ds-pocket-btn:hover { background: #9B284C; }"
+      "css": ".ds-pocket { background: #FAF8F3; border: 1px solid rgba(26,34,30,0.24); border-radius: 20px; padding: 9px; box-shadow: 0 24px 46px -26px rgba(104,48,64,0.34), 0 3px 10px -5px rgba(60,40,40,0.12); max-width: 380px; } .ds-pocket-inner { border: 1px dashed rgba(26,34,30,0.24); border-radius: 11px; padding: 22px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; } .ds-pocket-title { margin: 0; font-family: 'Brygada 1918', Georgia, serif; font-size: 1.45rem; font-weight: 600; color: #1A221E; line-height: 1.15; } .ds-pocket-total { margin: 0; font-family: 'Schibsted Grotesk', sans-serif; color: #3C4A43; font-variant-numeric: tabular-nums; } .ds-pocket-total strong { font-family: 'Brygada 1918', Georgia, serif; font-size: 1.35rem; color: #1A221E; margin-left: 6px; } .ds-pocket-btn { width: 100%; padding: 13px 18px; border-radius: 9999px; border: 0; background: #B9355E; color: #FFFFFF; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; cursor: pointer; } .ds-pocket-btn:hover { background: #9B284C; }"
     },
     {
       "name": "Folio Input Field",
@@ -429,7 +429,7 @@
       "refersTo": "field-input",
       "description": "Labeled linen-ground form control with berry-rose focus halo.",
       "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your Name</span><input class=\"ds-field-input\" type=\"text\" placeholder=\"Sanna Korhonen\"></label>",
-      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Schibsted Grotesk', sans-serif; } .ds-field-label { font-size: 0.875rem; font-weight: 600; color: #1A221E; } .ds-field-input { padding: 13px 15px; border-radius: 6px; border: 1px solid rgba(26,34,30,0.28); background: #F3EFE7; color: #1A221E; font-size: 0.9375rem; } .ds-field-input::placeholder { color: #505F57; } .ds-field-input:focus { outline: none; border-color: #B9355E; box-shadow: 0 0 0 3px rgba(185,53,94,0.12); }"
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Schibsted Grotesk', sans-serif; } .ds-field-label { font-size: 0.875rem; font-weight: 600; color: #1A221E; } .ds-field-input { padding: 13px 15px; border-radius: 12px; border: 1px solid rgba(26,34,30,0.28); background: #F3EFE7; color: #1A221E; font-size: 0.9375rem; } .ds-field-input::placeholder { color: #505F57; } .ds-field-input:focus { outline: none; border-color: #B9355E; box-shadow: 0 0 0 3px rgba(185,53,94,0.12); }"
     },
     {
       "name": "Folio Ledger Row",
@@ -445,12 +445,12 @@
       "refersTo": "button-secondary",
       "description": "Stationery category toggle for the seasonal floral catalog.",
       "html": "<div class=\"ds-pills\"><button class=\"ds-pill is-active\">All Favorites</button><button class=\"ds-pill\">Roses &amp; Tulips</button></div>",
-      "css": ".ds-pills { display: flex; gap: 8px; } .ds-pill { padding: 10px 18px; border-radius: 6px; border: 1px solid rgba(26,34,30,0.28); background: #FAF8F3; color: #3C4A43; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-pill:hover { border-color: #1A221E; color: #1A221E; } .ds-pill.is-active { background: #1A221E; border-color: #1A221E; color: #FAF8F3; }"
+      "css": ".ds-pills { display: flex; gap: 8px; } .ds-pill { padding: 10px 18px; border-radius: 9999px; border: 1px solid rgba(26,34,30,0.28); background: #FAF8F3; color: #3C4A43; font-family: 'Schibsted Grotesk', sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; } .ds-pill:hover { border-color: #1A221E; color: #1A221E; } .ds-pill.is-active { background: #1A221E; border-color: #1A221E; color: #FAF8F3; }"
     }
   ],
   "narrative": {
     "northStar": "Nordic Evening Conservatory",
-    "overview": "Aava Floristi & Spa opens inside a calm twilight Finnish flower conservatory: deep forest-espresso ground (`#151A17`), monumental warm ivory display serif (`Brygada 1918`), tactile linen-ivory (`#F4EFE6`) stitched 2-in-1 Gift Card stationery, an overlapping floral + candlelit kahvi/nails collage, and a subtle pink `Floristi` beacon dot. An optional **Daylight Conservatory** toggle switches surfaces cleanly to warm linen (`#F3EFE7`) and pale sage (`#E4ECE6`), while the dedicated **`nails.html` Lookbook** houses the 8-photo nail and spa gallery so the main flower page remains calm and focused.\n\nThe system favors printed editorial restraint over SaaS chrome. Hierarchy comes from expressive high-contrast serif display headings paired with crisp Nordic grotesque tabular ledgers, flat hairline borders, and tactile press-impression states. It explicitly rejects generic glowing neon gradients, raw emoji icons, decorative section kickers/eyebrows, and nested glossy cards.",
+    "overview": "Aava Floristi & Spa opens inside a calm twilight Finnish flower conservatory: deep forest-espresso ground (`#191C18`), monumental warm ivory display serif (`Brygada 1918`), tactile linen-ivory (`#F4EFE6`) stitched 2-in-1 Gift Card stationery, an overlapping floral + candlelit kahvi/nails collage, and a subtle pink `Floristi` beacon dot. An optional **Daylight Conservatory** toggle switches surfaces cleanly to warm linen (`#F3EFE7`) and pale sage (`#E4ECE6`), while the dedicated **`nails.html` Lookbook** houses the 8-photo nail and spa gallery so the main flower page remains calm and focused.\n\nThe system favors printed editorial restraint over SaaS chrome. Hierarchy comes from expressive high-contrast serif display headings paired with crisp Nordic grotesque tabular ledgers, soft offset depth with round corners, and tactile press-impression states. It explicitly rejects generic glowing neon gradients, raw emoji icons, decorative section kickers/eyebrows, and nested glossy cards.",
     "keyCharacteristics": [
       "Split two-stock folio grammar (`Linen Cream` for floristry, `Eucalyptus Mist` for nails, spa, and kahvi) mirrored in an optional Evening Folio dark theme.",
       "Stitched dashed-line inner paper borders reserved for interactive vouchers, custom bouquet counter slips, request forms, and seasonal campaign inserts.",
@@ -465,7 +465,7 @@
       },
       {
         "name": "The Single-Accent Voice Rule",
-        "body": "Berry Rose signals action, active selection, and price highlights only—never decorate backgrounds with gradients or competing secondary accent hues.",
+        "body": "Berry Rose signals action, active selection, and price highlights only. Backgrounds may hold soft, low-alpha light pools (blush and candle, `--pool-blush` / `--pool-candle`), never hard gradients, gradient text or a second accent hue.",
         "section": "colors"
       },
       {
@@ -474,9 +474,14 @@
         "section": "typography"
       },
       {
-        "name": "The Paper-Over-Shadow Rule",
-        "body": "Rely on paper stock shifts and stitched/solid `1px` borders first; reserve elevation shadows strictly for floating modal dialogs.",
+        "name": "The Soft-Depth Rule",
+        "body": "Photos, cards and paper stock float on one soft, offset shadow (`--shadow-soft`) with no hard `1px` outline; the dashed stitch stays as the paper motif. The heavy `--shadow-modal` is only for modals and the phone menu.",
         "section": "elevation"
+      },
+      {
+        "name": "The Whispered-Line Rule",
+        "body": "Display headings are Brygada 500, not bold; in the hero every line after the first is italic (`::first-line` stays upright), so it works for any copy in any language.",
+        "section": "typography"
       }
     ],
     "dos": [
