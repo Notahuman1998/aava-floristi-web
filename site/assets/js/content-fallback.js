@@ -2059,10 +2059,10 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Ajanvaraus",
         "vi": "Lịch trực tuyến"
       },
-      "visit.timma-50-treatments-across": {
-        "en": "Timma · 50 treatments across 7 categories",
-        "fi": "Timma · 50 hoitoa 7 kategoriassa",
-        "vi": "Timma · 50 dịch vụ thuộc 7 nhóm"
+      "visit.timma": {
+        "en": "Timma",
+        "fi": "Timma",
+        "vi": "Timma"
       },
       "visit.studio-hours": {
         "en": "Studio Hours",

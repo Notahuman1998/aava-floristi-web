@@ -2765,6 +2765,51 @@ textarea.field-input {
   border-color: var(--voucher-ink);
 }
 
+/* Phones: a compact pop-up that always fits the screen with a margin around it */
+@media (max-width: 639px) {
+  .campaign-backdrop {
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .campaign-dialog {
+    max-width: 380px;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+  }
+
+  .campaign-media img {
+    min-height: 0;
+    height: clamp(110px, 22dvh, 170px);
+  }
+
+  .campaign-content {
+    padding: 1.1rem 1.1rem 1.2rem;
+    gap: 0.8rem;
+  }
+
+  .campaign-close-btn {
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  .campaign-title {
+    font-size: 1.3rem;
+  }
+
+  .campaign-body {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .campaign-note {
+    font-size: 0.75rem;
+    padding-top: 0.6rem;
+  }
+}
+
 /* ==========================================================================
    MOTION & REDUCED-MOTION COMPLIANCE (Already-visible default, GPU transform)
    ========================================================================== */

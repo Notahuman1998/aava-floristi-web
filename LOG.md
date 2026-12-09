@@ -6,6 +6,10 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Phone pop-up fits the screen, shorter Timma line (`task/mobile-popup-timma`)
+- On phones the offer pop-up is narrower, with a shorter photo and slightly smaller text. It keeps a margin at the top and bottom and never grows taller than the screen. On very small phones it scrolls inside. Desktop is unchanged.
+- Visit section: "Timma · 50 treatments across 7 categories" now reads just "Timma" (EN / FI / VI). Text key renamed to `visit.timma`. Offline mirror regenerated.
+
 ### Browser tab icon (`task/favicon`)
 - New site icon: a cream serif "A" with the rose dot from the logo, on the dark pine colour. It shows in browser tabs, bookmarks and on an iPhone home screen.
 - Files in `site/assets/images/icons/`, linked from both pages. This removes the favicon 404 error in the console.
