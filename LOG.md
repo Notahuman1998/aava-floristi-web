@@ -6,6 +6,10 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Remove Netlify leftovers and old branches (`task/remove-netlify`)
+- Hosting is Cloudflare Workers only. Removed the last Netlify mentions from `PRODUCT.md` and `.gitignore`. Older entries below stay as history.
+- Deleted old branches (`master`, `redesign`, `redesign-v2`, `redesign-v3`, `cloudflare-migration`). All of their work is already in `redesign-v5`. Kept `redesign-v4` (booking system, for later) and made `redesign-v5` the GitHub default branch.
+
 ### Split repo into `site/` (public website) and `worker/` (server code) (`task/site-worker-folders`)
 - Moved `index.html`, `nails/`, `assets/`, `data/`, `_headers`, `_redirects` into `site/`, and renamed `src/` to `worker/`. All public URLs are unchanged.
 - `wrangler.jsonc` now uploads only `site/`, so agent files, docs and config can never go online. Removed the now-unneeded `.assetsignore`.

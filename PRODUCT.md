@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS (no WordPress, no heavy framework), structured around modular `data/*.json` files managed by Netlify On-Page Owner Edit Mode (everyday content) and Pages CMS / Git presets (seasonal campaigns), across a main boutique landing page (`index.html`) and a dedicated Nail & Spa Lookbook gallery (`nails.html`).
+Static HTML/CSS/JS (no WordPress, no heavy framework), structured around modular `site/data/*.json` files managed by the On-Page Owner Edit Mode on Cloudflare Workers (everyday content) and Pages CMS / Git presets (seasonal campaigns), across a main boutique landing page (`site/index.html`) and a dedicated Nail & Spa Lookbook gallery (`site/nails/index.html`).
 
 ## Users
 
@@ -42,7 +42,7 @@ A decade-old (Est. 2016) Finnish-Vietnamese family boutique (`Tmi - Trian`) comb
 - **Explicitly undecided / editable placeholders (do not fabricate real business details):**
   - Exact street address, city, and postcode (`[Insert Street Address Here], Finland`).
   - Final live shop phone/WhatsApp number (placeholder `+358 40 123 4567`).
-  - Live backend form endpoint (Email / Netlify Forms / Web3Forms / WhatsApp deep link).
+  - Resend API key so the inquiry form (`/api/inquiry`) can email the owner (WhatsApp deep link works already).
   - Spa prices are sample guide rates editable by the owner.
 
 ## Brand Commitments

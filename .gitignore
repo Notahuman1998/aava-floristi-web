@@ -3,9 +3,6 @@
 .env.*
 !.env.example
 
-# Netlify local dev cache
-.netlify/
-
 # OS & editor files
 .DS_Store
 Thumbs.db
