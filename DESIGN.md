@@ -55,6 +55,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0em"
+  body-vi:
+    fontFamily: "'Be Vietnam Pro', system-ui, -apple-system, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.58
+    letterSpacing: "0em"
 rounded:
   inset: "4px"
   stitch: "5px"
@@ -130,6 +136,7 @@ A tactile paper-and-ink palette built from two contrasting studio stocks, deep b
 
 **Display Font:** `Brygada 1918` (self-hosted `.woff2`, fallback `Georgia, serif`)
 **Body Font:** `Schibsted Grotesk` (self-hosted `.woff2`, fallback `system-ui, -apple-system, sans-serif`)
+**Vietnamese Body Font:** `Be Vietnam Pro` (self-hosted `.woff2`), used only when `html[lang="vi"]`. Schibsted Grotesk has no Vietnamese letters, so the browser would otherwise mix fonts inside words. Headings stay `Brygada 1918`, which ships a Vietnamese subset.
 
 **Character:** `Brygada 1918` brings sculptural wedge-serif editorial warmth to headings and folio titles, while `Schibsted Grotesk`—designed specifically for Nordic languages—provides sharp legibility for Finnish/English copy (`ä`, `ö`, `å`, `€`) and crisp `tabular-nums` alignment across prices and hours.
 
