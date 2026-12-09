@@ -963,15 +963,6 @@ button, input, select, textarea {
   display: none;
 }
 
-.timma-fact-highlight[hidden] {
-  display: none;
-}
-
-.timma-fact-highlight dd {
-  color: var(--accent-hover);
-  font-weight: 600;
-}
-
 .gift-pocket-cta {
   width: 100%;
 }
@@ -1687,10 +1678,9 @@ button, input, select, textarea {
 /* Detailed Spa Ledger */
 .spa-detail-ledger-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--spine-rule);
 }

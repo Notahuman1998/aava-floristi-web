@@ -57,7 +57,7 @@
         "fi": "Kestävä geelilakkaus jopa 3 viikoksi (Uudet 35€ · Huolto vanhan poistolla 44€).",
         "vi": "Sơn gel giữ được đến 3 tuần (làm mới 35€ · dặm kèm tháo gel cũ 44€)."
       },
-      "duration": "45–60 min",
+      "duration": "45-60 min",
       "price": "35€ - 44€"
     },
     {
@@ -78,7 +78,7 @@
         "fi": "Kylpy, kuorinta, kovettumien poisto, kynsinauhojen hoito, hieronta ja voide (Perus 40€ · Spa 55€ · Geelilakalla 65€).",
         "vi": "Ngâm chân, tẩy tế bào chết, chà gót, nhặt da, massage và thoa kem (cơ bản 40€ · spa 55€ · kèm sơn gel 65€)."
       },
-      "duration": "45–60 min",
+      "duration": "45-60 min",
       "price": "alk. 55€"
     },
     {
@@ -95,11 +95,11 @@
         "vi": "Head Spa / Massage"
       },
       "description": {
-        "en": "Head Spa Classic 48€–87€, Thai, foot or head massage from 45€, plus sports and Vietnamese full-body massage.",
-        "fi": "Head Spa Classic 48€–87€, thai-, jalka- ja päähieronta alk. 45€ sekä urheilu- ja vietnamilainen hieronta.",
-        "vi": "Gội đầu dưỡng sinh Head Spa Classic 48€–87€, massage Thái, chân hoặc đầu từ 45€, thêm massage thể thao và massage toàn thân kiểu Việt."
+        "en": "Head Spa Classic 48€ - 87€, Thai, foot or head massage from 45€, plus sports and Vietnamese full-body massage.",
+        "fi": "Head Spa Classic 48€ - 87€, thai-, jalka- ja päähieronta alk. 45€ sekä urheilu- ja vietnamilainen hieronta.",
+        "vi": "Gội đầu dưỡng sinh Head Spa Classic 48€ - 87€, massage Thái, chân hoặc đầu từ 45€, thêm massage thể thao và massage toàn thân kiểu Việt."
       },
-      "duration": "30–120 min",
+      "duration": "30-120 min",
       "price": "45€ - 149€"
     }
   ],
@@ -405,9 +405,9 @@
         },
         {
           "title": {
-            "en": "Hand-painted nail art (1–2 nails)",
-            "fi": "Piirto 1–2 kynnelle",
-            "vi": "Vẽ móng tay (1–2 ngón)"
+            "en": "Hand-painted nail art (1-2 nails)",
+            "fi": "Piirto 1-2 kynnelle",
+            "vi": "Vẽ móng tay (1-2 ngón)"
           },
           "price": "+5€"
         },
@@ -445,9 +445,9 @@
         },
         {
           "title": {
-            "en": "Extra-Long Extensions (12–17 mm)",
-            "fi": "Rakennekynsien pitkät kynnet (12–17 mm)",
-            "vi": "Móng đắp dài (12–17 mm)"
+            "en": "Extra-Long Extensions (12-17 mm)",
+            "fi": "Rakennekynsien pitkät kynnet (12-17 mm)",
+            "vi": "Móng đắp dài (12-17 mm)"
           },
           "price": "+15€"
         }
@@ -1125,7 +1125,7 @@
       },
       "caption": {
         "en": "Gel polish on hands and toes (75€), or a Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€).",
-        "fi": "Käsien & varpaiden geelilakkauspaketti (75€) tai rentouttava Head Spa (48€–87€).",
+        "fi": "Käsien & varpaiden geelilakkauspaketti (75€) tai rentouttava Head Spa (48€ - 87€).",
         "vi": "Gói sơn gel tay và chân (75€), hoặc gội đầu dưỡng sinh Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€)."
       },
       "price": "48€ - 87€"
