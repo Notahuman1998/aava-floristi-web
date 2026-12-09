@@ -6,18 +6,18 @@
 
 :root {
   /* Default: Nordic Evening Conservatory */
-  --ground-deep: #151A17;
-  --ground-surface: #1B221E;
-  --ground-elevated: #232C27;
-  --ground-card: #1A211D;
+  --ground-deep: #191C18;
+  --ground-surface: #20251F;
+  --ground-elevated: #2A3029;
+  --ground-card: #1E231D;
 
   --ink-primary: #F5F1E8;
   --ink-secondary: #C5CEC7;
   --ink-muted: #9BA79F;
 
-  --spine-rule: rgba(245, 241, 232, 0.16);
-  --hairline: rgba(245, 241, 232, 0.11);
-  --hairline-strong: rgba(245, 241, 232, 0.24);
+  --spine-rule: rgba(245, 241, 232, 0.12);
+  --hairline: rgba(245, 241, 232, 0.09);
+  --hairline-strong: rgba(245, 241, 232, 0.2);
 
   /* Tactile Linen-Ivory Paper Surfaces (Voucher Card, Request Panel, Modal) */
   --voucher-paper: #F4EFE6;
@@ -44,14 +44,21 @@
   /* Modal Depth */
   --shadow-modal: 0 32px 76px -12px rgba(4, 8, 6, 0.72);
   --shadow-inset: 0 24px 48px -12px rgba(4, 8, 6, 0.62);
+  /* Soft Depth: photos, cards and paper float gently instead of sitting in hard boxes */
+  --shadow-soft: 0 26px 50px -26px rgba(0, 0, 0, 0.7), 0 3px 10px -4px rgba(0, 0, 0, 0.35);
+
+  /* Light pools: blush and candle light, low alpha, never behind text blocks */
+  --pool-blush: rgba(232, 120, 155, 0.13);
+  --pool-candle: rgba(242, 190, 128, 0.07);
 
   /* Typography */
   --font-display: 'Brygada 1918', Georgia, serif;
   --font-body: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
 
   /* Geometry & Rhythm */
-  --radius-frame: 8px;
-  --radius-control: 6px;
+  --radius-frame: 20px;
+  --radius-control: 12px;
+  --radius-inset: 11px;
   --radius-pill: 9999px;
   --header-h: 72px;
   --container-max: 1360px;
@@ -106,6 +113,10 @@ html[lang="vi"] {
 
   --shadow-modal: 0 28px 64px -16px rgba(26, 34, 30, 0.32);
   --shadow-inset: 0 18px 36px -12px rgba(26, 34, 30, 0.24);
+  --shadow-soft: 0 24px 46px -26px rgba(104, 48, 64, 0.34), 0 3px 10px -5px rgba(60, 40, 40, 0.12);
+
+  --pool-blush: rgba(232, 120, 155, 0.12);
+  --pool-candle: rgba(236, 176, 104, 0.1);
 }
 
 /* Reset & Browser Surface Theming */
@@ -244,8 +255,8 @@ button, input, select, textarea {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0.85rem 1.4rem;
-  border-radius: var(--radius-control);
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -299,7 +310,7 @@ button, input, select, textarea {
   width: 38px;
   height: 38px;
   padding: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--hairline-strong);
   background: transparent;
   color: var(--ink-primary);
@@ -453,7 +464,7 @@ button, input, select, textarea {
   border: 0;
   background: transparent;
   padding: 0.45rem 0.5rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   color: var(--ink-muted);
   cursor: pointer;
   transition: color 0.18s ease;
@@ -542,7 +553,7 @@ button, input, select, textarea {
     min-height: 48px;
     padding: 0.75rem 1rem;
     border: 1px solid var(--hairline-strong);
-    border-radius: var(--radius-control);
+    border-radius: var(--radius-pill);
     background: transparent;
     color: var(--ink-primary);
     font-family: var(--font-body);
@@ -664,7 +675,7 @@ button, input, select, textarea {
   align-items: center;
   gap: 0.4rem;
   padding: 0.45rem 0.95rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   border: 1px solid #A82E55;
   background: #A82E55;
   color: #FFFFFF;
@@ -690,7 +701,7 @@ button, input, select, textarea {
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(246, 242, 234, 0.24);
   background: transparent;
   color: #F6F2EA;
@@ -730,13 +741,10 @@ button, input, select, textarea {
   --glow-x: 86%;
   --glow-y: 24%;
   background:
-    radial-gradient(48% 54% at var(--glow-x) var(--glow-y), rgba(232, 120, 155, 0.13) 0%, rgba(232, 120, 155, 0) 70%),
+    radial-gradient(48% 54% at var(--glow-x) var(--glow-y), var(--pool-blush) 0%, transparent 70%),
+    radial-gradient(42% 50% at 6% 96%, var(--pool-candle) 0%, transparent 70%),
     var(--ground-deep);
   border-bottom: 1px solid var(--spine-rule);
-}
-
-[data-theme="light"] .conservatory-hero {
-  background: var(--ground-deep);
 }
 
 .conservatory-hero-grid {
@@ -763,10 +771,15 @@ button, input, select, textarea {
 
 .hero-display-title {
   font-size: clamp(2.45rem, 4.35vw, 4.15rem);
-  font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.028em;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
   max-width: 15ch;
+}
+
+.hero-display-title::first-line {
+  font-style: normal;
 }
 
 .hero-lead {
@@ -786,6 +799,7 @@ button, input, select, textarea {
   border: 1px solid var(--voucher-hairline);
   border-radius: var(--radius-frame);
   padding: 9px;
+  box-shadow: var(--shadow-soft);
   transition: transform 0.25s var(--ease-out-expo), border-color 0.2s ease;
 }
 
@@ -796,7 +810,7 @@ button, input, select, textarea {
 
 .gift-pocket-inner {
   border: 1px dashed var(--voucher-hairline);
-  border-radius: 5px;
+  border-radius: var(--radius-inset);
   padding: 1.35rem 1.35rem;
   display: flex;
   flex-direction: column;
@@ -928,7 +942,7 @@ button, input, select, textarea {
 .spa-discount-pct {
   flex: none;
   padding: 0.45rem 0.7rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-display);
@@ -1022,8 +1036,8 @@ button, input, select, textarea {
 .hero-plate-main {
   border-radius: var(--radius-frame);
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
   background: var(--ground-surface);
+  box-shadow: var(--shadow-soft);
 }
 
 .hero-plate-main img {
@@ -1040,8 +1054,8 @@ button, input, select, textarea {
 .hero-plate-inset {
   border-radius: var(--radius-frame);
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
   background: var(--ground-surface);
+  box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
 }
@@ -1204,7 +1218,7 @@ button, input, select, textarea {
 
 .section-title {
   font-size: clamp(1.85rem, 2.6vw, 2.45rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
@@ -1227,8 +1241,8 @@ button, input, select, textarea {
 }
 
 .filter-pill {
-  padding: 0.6rem 1.1rem;
-  border-radius: var(--radius-control);
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--hairline-strong);
   background: var(--ground-card);
   color: var(--ink-secondary);
@@ -1303,27 +1317,27 @@ button, input, select, textarea {
   flex: 0 0 calc(50% - 0.75rem);
 }
 @media (min-width: 720px) {
-  .flower-card.is-odd-last .catalog-media {
-    border-bottom: 0;
-    border-right: 1px solid var(--hairline);
-  }
   .flower-card.is-odd-last .catalog-media img {
     height: 100%;
   }
 }
 
 .catalog-plate {
-  background: var(--ground-deep);
-  border: 1px solid var(--spine-rule);
+  background: var(--ground-elevated);
   border-radius: var(--radius-frame);
+  box-shadow: var(--shadow-soft);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.22s ease;
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
 }
 
 .catalog-plate:hover {
-  border-color: var(--hairline-strong);
+  transform: translateY(-3px);
+}
+
+[data-theme="light"] .catalog-plate {
+  background: var(--ground-card);
 }
 
 .catalog-plate.is-hidden {
@@ -1332,7 +1346,6 @@ button, input, select, textarea {
 
 .catalog-media {
   overflow: hidden;
-  border-bottom: 1px solid var(--hairline);
   background: var(--ground-card);
 }
 
@@ -1414,7 +1427,7 @@ button, input, select, textarea {
   background: transparent;
   color: var(--ink-primary);
   padding: 0.5rem 0.9rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
@@ -1447,7 +1460,7 @@ button, input, select, textarea {
 
 .custom-order-strip-inner {
   border: 1px dashed var(--hairline-strong);
-  border-radius: 5px;
+  border-radius: var(--radius-inset);
   padding: clamp(1.35rem, 2.6vw, 2rem);
   display: flex;
   flex-direction: column;
@@ -1524,7 +1537,7 @@ button, input, select, textarea {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--radius-inset);
 }
 
 .spa-room-figure figcaption {
@@ -1807,7 +1820,7 @@ button, input, select, textarea {
   font-weight: 600;
   color: var(--ink-muted);
   padding: 0.14rem 0.48rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--hairline-strong);
   background: var(--ground-card);
   white-space: nowrap;
@@ -2102,7 +2115,7 @@ button, input, select, textarea {
 
 .story-frame-media {
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-inset);
 }
 
 .story-frame img {
@@ -2110,7 +2123,7 @@ button, input, select, textarea {
   aspect-ratio: 16 / 9;
   max-height: 540px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--radius-inset);
   will-change: transform;
 }
 
@@ -2386,7 +2399,7 @@ a.contact-item:hover {
 
 .request-panel-inner {
   border: 1px dashed var(--voucher-hairline);
-  border-radius: 5px;
+  border-radius: var(--radius-inset);
   padding: clamp(1.5rem, 3.2vw, 2.35rem);
 }
 
@@ -2727,7 +2740,7 @@ textarea.field-input {
   background: var(--ground-deep);
   color: var(--ink-primary);
   padding: 0.5rem 0.95rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
@@ -2800,7 +2813,7 @@ textarea.field-input {
 
 .campaign-dialog-inner {
   border: 1px dashed var(--voucher-hairline);
-  border-radius: 5px;
+  border-radius: var(--radius-inset);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
