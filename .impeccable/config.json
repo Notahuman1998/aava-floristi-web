@@ -21,6 +21,24 @@
         ],
         "createdAt": "2026-12-08T21:10:43.743Z",
         "reason": "Claude triage: .band.alt sections have padding max(5vw,16px) inline and clamp(28px,4vw,64px) block; text is not flush with the coloured edge"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-09T22:27:09.503Z",
+        "reason": "user confirmed: owner approved rolling out the soft look incl. italic second hero line (2026-12-10)"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "site/nails/index.html"
+        ],
+        "createdAt": "2026-12-09T22:27:09.523Z",
+        "reason": "user confirmed: owner approved rolling out the soft look incl. italic second hero line (2026-12-10)"
       }
     ]
   }

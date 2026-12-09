@@ -7,10 +7,10 @@ colors:
   conservatory-rose: "#F08DAE"
   floristi-glow: "#E8789B"
   berry-rose-ink: "#9E264E"
-  forest-espresso: "#151A17"
-  conservatory-moss: "#1B221E"
-  conservatory-elevated: "#232C27"
-  conservatory-card: "#1A211D"
+  forest-espresso: "#191C18"
+  conservatory-moss: "#20251F"
+  conservatory-elevated: "#2A3029"
+  conservatory-card: "#1E231D"
   banner-evergreen: "#1E2C24"
   warm-ivory: "#F5F1E8"
   eucalyptus-ash: "#C5CEC7"
@@ -28,8 +28,8 @@ typography:
   display:
     fontFamily: "'Brygada 1918', Georgia, serif"
     fontSize: "4.15rem"
-    fontWeight: 700
-    lineHeight: 1.03
+    fontWeight: 500
+    lineHeight: 1.06
     letterSpacing: "-0.028em"
   headline:
     fontFamily: "'Brygada 1918', Georgia, serif"
@@ -62,10 +62,10 @@ typography:
     lineHeight: 1.58
     letterSpacing: "0em"
 rounded:
-  inset: "4px"
-  stitch: "5px"
-  control: "6px"
-  frame: "8px"
+  inset: "11px"
+  stitch: "11px"
+  control: "12px"
+  frame: "20px"
   pill: "9999px"
 spacing:
   xs: "8px"
@@ -77,14 +77,14 @@ components:
   button-primary:
     backgroundColor: "{colors.berry-rose}"
     textColor: "#FFFFFF"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "14px 22px"
   button-primary-hover:
     backgroundColor: "{colors.berry-rose-deep}"
   button-secondary:
     backgroundColor: "{colors.voucher-paper}"
     textColor: "{colors.pine-ink}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "10px 17px"
   folio-pocket:
     backgroundColor: "{colors.voucher-paper}"
@@ -104,7 +104,7 @@ components:
 
 **Creative North Star: "Nordic Evening Conservatory" (`redesign-v3`)**
 
-Aava Floristi & Spa opens inside a calm twilight Finnish flower conservatory: deep forest-espresso ground (`#151A17`), monumental warm ivory display serif (`Brygada 1918`), tactile linen-ivory (`#F4EFE6`) stitched 2-in-1 Gift Card stationery, an overlapping floral + candlelit kahvi/nails collage, and a subtle pink `Floristi` beacon dot. An optional **Daylight Conservatory** toggle switches surfaces cleanly to warm linen (`#F3EFE7`) and pale sage (`#E4ECE6`), while the dedicated **`nails.html` Lookbook** houses the 8-photo nail and spa gallery so the main flower page remains calm and focused.
+Aava Floristi & Spa opens inside a calm twilight Finnish flower conservatory: deep forest-espresso ground (`#191C18`), monumental warm ivory display serif (`Brygada 1918`), tactile linen-ivory (`#F4EFE6`) stitched 2-in-1 Gift Card stationery, an overlapping floral + candlelit kahvi/nails collage, and a subtle pink `Floristi` beacon dot. An optional **Daylight Conservatory** toggle switches surfaces cleanly to warm linen (`#F3EFE7`) and pale sage (`#E4ECE6`), while the dedicated **`nails.html` Lookbook** houses the 8-photo nail and spa gallery so the main flower page remains calm and focused.
 
 The system favors printed editorial restraint over SaaS chrome. Hierarchy comes from expressive high-contrast serif display headings paired with crisp Nordic grotesque tabular ledgers, flat hairline borders, and tactile press-impression states. It explicitly rejects generic glowing neon gradients, raw emoji icons, decorative section kickers/eyebrows, and nested glossy cards.
 
@@ -130,7 +130,7 @@ A tactile paper-and-ink palette built from two contrasting studio stocks, deep b
 
 ### Named Rules
 **The Two-Stock Split Rule.** Floristry lives on Linen Cream; spa and hospitality live on Eucalyptus Mist. Never invert a middle section into an unrelated dark hero block while in daylight mode.
-**The Single-Accent Voice Rule.** Berry Rose signals action, active selection, and price highlights only—never decorate backgrounds with gradients or competing secondary accent hues.
+**The Single-Accent Voice Rule.** Berry Rose signals action, active selection, and price highlights only. Backgrounds may hold soft, low-alpha light pools (blush and candle, `--pool-blush` / `--pool-candle`), never hard gradients, gradient text or a second accent hue.
 
 ## Typography
 
@@ -141,7 +141,7 @@ A tactile paper-and-ink palette built from two contrasting studio stocks, deep b
 **Character:** `Brygada 1918` brings sculptural wedge-serif editorial warmth to headings and folio titles, while `Schibsted Grotesk`—designed specifically for Nordic languages—provides sharp legibility for Finnish/English copy (`ä`, `ö`, `å`, `€`) and crisp `tabular-nums` alignment across prices and hours.
 
 ### Hierarchy
-- **Display** (700, `clamp(2.15rem, 2.95vw, 2.75rem)`, line-height `1.06`, tracking `-0.028em`): Opening folio page titles (`Today's Blooms & Plants`, `Nails, Spa & Kahvi`), stepping down cleanly to section headers (600, `clamp(1.75rem, 2.4vw, 2.25rem)`).
+- **Display** (500, hero `clamp(2.45rem, 4.35vw, 4.15rem)`, line-height `1.06`, tracking `-0.022em`; lines after the first are italic): Opening folio page titles (`Today's Blooms & Plants`, `Nails, Spa & Kahvi`), stepping down cleanly to section headers (500, `clamp(1.85rem, 2.6vw, 2.45rem)`).
 - **Headline** (600, `1.55rem–1.75rem`, line-height `1.15`): Stitched Gift Card pocket, Campaign Pop-up title, and Request Panel heading.
 - **Title** (600, `1.2rem–1.35rem`, line-height `1.2`): Catalog plate headings, treatment menu titles, and visit sub-blocks.
 - **Body** (400/500, `0.9375rem–1rem`, line-height `1.58`, max-width `58–60ch`): Editorial descriptions and story paragraphs.
@@ -149,6 +149,7 @@ A tactile paper-and-ink palette built from two contrasting studio stocks, deep b
 
 ### Named Rules
 **The No-Kicker Rule.** Headings stand alone without uppercase micro-eyebrows or `01 / 02` section numbers above them.
+**The Whispered-Line Rule.** Display headings are Brygada 500, not bold; in the hero every line after the first is italic (`::first-line` stays upright), so it works for any copy in any language.
 
 ## Layout
 
@@ -156,14 +157,14 @@ Desktop (`>= 1040px`) opens with a full-bleed 50/50 split canvas (`max-width: 13
 
 ## Elevation & Depth
 
-The system is **flat and hairline-structured** like printed stationery. Surfaces—including the stitched center Gift Card pocket and Request Form—distinguish themselves through stock tint (`Linen Cream`, `Eucalyptus Mist`, `Voucher Paper`) and crisp `1px` solid/dashed borders with zero drop shadows. Only modal dialogs (`Seasonal Campaign Pop-up`) use pine-tinted elevation (`0 28px 64px -16px rgba(26, 34, 30, 0.34)`) to separate from the dimmed sheet behind them.
+The system is **soft paper in candlelight**. Photos, catalog and nail cards, the Gift Card pocket, story and spa frames and the map float on one soft offset shadow (`--shadow-soft`: dark `0 26px 50px -26px rgba(0,0,0,0.7), 0 3px 10px -4px rgba(0,0,0,0.35)`; daylight blush-tinted `0 24px 46px -26px rgba(104,48,64,0.34), 0 3px 10px -5px rgba(60,40,40,0.12)`) instead of hard `1px` outlines. Raised cards sit one tone lighter than their section (`--ground-elevated` at night, `--ground-card` paper by day) and lift `3px` on hover. Info cards (ritual notes, lookbook teaser) are tonal only, with no shadow. The dashed stitch inside paper frames stays. Modal dialogs and the phone menu keep the heavier `--shadow-modal`. The hero carries two low light pools: blush top right, candle bottom left.
 
 ### Named Rules
-**The Paper-Over-Shadow Rule.** Rely on paper stock shifts and stitched/solid `1px` borders first; reserve elevation shadows strictly for floating modal dialogs.
+**The Soft-Depth Rule.** Photos, cards and paper stock float on one soft, offset shadow (`--shadow-soft`) with no hard `1px` outline; the dashed stitch stays as the paper motif. The heavy `--shadow-modal` is only for modals and the phone menu.
 
 ## Shapes
 
-Sharp-tactile paper geometry locked to two tight corner radii: outer frames, catalog plates, stitched pockets, and modals use subtle book-card corners (`8px`), while interactive buttons, selects, inputs, filter controls, and photographic plates use crisp stationery corners (`6px`). Interactive buttons use tactile press-impression feedback (`translateY(1px) scale(0.99)` on `:active`).
+Soft rounded paper geometry: photos, cards, stitched pockets, panels and modals use `20px` corners, with `11px` on anything nested inside a padded frame (dashed stitch, framed photos). Buttons, filter pills, tabs, chips and icon buttons are full pills/circles; inputs and selects use `12px`. The offer percentage is a round paper seal (italic Brygada 500 on `--voucher-paper`). Interactive buttons use tactile press-impression feedback (`translateY(1px) scale(0.99)` on `:active`).
 
 ## Components
 

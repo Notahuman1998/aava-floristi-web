@@ -6,6 +6,14 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-10
 
+### Softer, warmer look (`task/soft-feel`)
+- Rounder everywhere: photos, cards and paper panels have 20 px corners; buttons, filters, tabs and chips are fully round.
+- Soft depth instead of hard boxes: photos and cards float on a soft shadow with no thin outline, and lift a little on hover. The dashed "stitched" paper frame stays.
+- Warmer evening colours: the dark background is a little lighter and warmer, with a faint pink glow top right and warm candle light bottom left of the hero. Day mode gets a soft blush glow too.
+- Lighter headings: big titles are no longer bold, and the second line of the hero title is italic ("Kukkia, kynsiä / *ja hetki itselle.*"), in every language.
+- The "-10 %" offer badge is now a round paper seal with an italic number instead of a heavy berry block.
+- Design notes (`DESIGN.md`, `.impeccable/`) updated: new corner sizes, the Soft-Depth rule replaces Paper-Over-Shadow, light pools allowed, italic second line recorded as an owner decision.
+
 ### Smaller phone menu (`task/mobile-drawer`)
 - The ☰ menu no longer covers the whole screen. It drops down as a compact panel that ends about halfway down the screen, with the page dimmed behind it.
 - Smaller menu links (still 48 px tall, easy to tap), with the gift card or booking button, day/night switch and phone number right under them instead of at the bottom of the screen.

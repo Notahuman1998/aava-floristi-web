@@ -938,7 +938,6 @@ button, input, select, textarea {
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  border: 1px solid rgba(168, 46, 85, 0.28);
   color: var(--accent-hover);
   font-size: 0.78rem;
   font-weight: 600;
@@ -952,25 +951,30 @@ button, input, select, textarea {
 .spa-discount-banner {
   display: flex;
   align-items: center;
-  gap: 0.85rem 1.1rem;
+  gap: 0.85rem 1rem;
   margin: 1.15rem 0;
-  padding: 0.8rem 1rem;
+  padding: 0.7rem 1.15rem 0.7rem 0.7rem;
   border-radius: var(--radius-frame);
-  border: 1px solid var(--accent-glow);
   background: var(--accent-soft);
   color: var(--ink-primary);
 }
 
-/* Big "-10 %" stamp, kept apart from the offer name so it reads first */
+/* "-10 %" as a soft round seal: italic serif on paper, so it reads first without shouting */
 .spa-discount-pct {
   flex: none;
-  padding: 0.45rem 0.7rem;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  width: 4.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--voucher-paper);
+  box-shadow: var(--shadow-soft);
+  color: var(--accent-hover);
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 3.4vw, 1.95rem);
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -985,7 +989,7 @@ button, input, select, textarea {
 .spa-discount-text strong {
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   color: var(--ink-primary);
 }
@@ -1359,7 +1363,10 @@ button, input, select, textarea {
   transform: translateY(-3px);
 }
 
-[data-theme="light"] .catalog-plate {
+[data-theme="light"] .catalog-plate,
+[data-theme="light"] .nail-plate,
+[data-theme="light"] .custom-order-strip,
+[data-theme="light"] .story-frame {
   background: var(--ground-card);
 }
 
@@ -1475,8 +1482,8 @@ button, input, select, textarea {
 /* Stitched Custom Bouquet / Gift Bridge Strip */
 .custom-order-strip {
   margin-top: 2rem;
-  background: var(--ground-card);
-  border: 1px solid var(--spine-rule);
+  background: var(--ground-elevated);
+  box-shadow: var(--shadow-soft);
   border-radius: var(--radius-frame);
   padding: 10px;
 }
@@ -1551,7 +1558,7 @@ button, input, select, textarea {
 .spa-room-figure {
   margin: 0;
   background: var(--ground-surface);
-  border: 1px solid var(--spine-rule);
+  box-shadow: var(--shadow-soft);
   border-radius: var(--radius-frame);
   padding: 12px;
 }
@@ -1574,7 +1581,6 @@ button, input, select, textarea {
 /* Calm 3-Photo Nail Lookbook Teaser Box on Homepage */
 .lookbook-teaser-card {
   background: var(--ground-surface);
-  border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   padding: 1.1rem 1.15rem;
   display: flex;
@@ -1648,7 +1654,6 @@ button, input, select, textarea {
 
 .ritual-card {
   background: var(--ground-surface);
-  border: 1px solid var(--spine-rule);
   border-radius: var(--radius-frame);
   padding: 1.25rem 1.35rem;
   display: flex;
@@ -2010,7 +2015,7 @@ button, input, select, textarea {
 .lookbook-hero-frame {
   border-radius: var(--radius-frame);
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-soft);
   background: var(--ground-surface);
   max-width: 440px;
   width: 100%;
@@ -2048,17 +2053,17 @@ button, input, select, textarea {
 }
 
 .nail-plate {
-  background: var(--ground-deep);
-  border: 1px solid var(--spine-rule);
+  background: var(--ground-elevated);
+  box-shadow: var(--shadow-soft);
   border-radius: var(--radius-frame);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease;
+  transition: transform 0.5s var(--ease-out-expo);
 }
 
 .nail-plate:hover {
-  border-color: var(--hairline-strong);
+  transform: translateY(-3px);
 }
 
 .nail-plate.is-hidden {
@@ -2067,7 +2072,6 @@ button, input, select, textarea {
 
 .nail-plate-media {
   overflow: hidden;
-  border-bottom: 1px solid var(--hairline);
   background: var(--ground-card);
 }
 
@@ -2129,8 +2133,8 @@ button, input, select, textarea {
    SECTION 4: OUR STORY (#about)
    ========================================================================== */
 .story-frame {
-  background: var(--ground-deep);
-  border: 1px solid var(--spine-rule);
+  background: var(--ground-elevated);
+  box-shadow: var(--shadow-soft);
   border-radius: var(--radius-frame);
   padding: 12px;
   margin-bottom: clamp(2rem, 4vw, 3.25rem);
@@ -2327,7 +2331,7 @@ button, input, select, textarea {
 
 .shop-map-wrap {
   margin-top: 0.35rem;
-  border: 1px solid var(--spine-rule);
+  box-shadow: var(--shadow-soft);
   border-radius: var(--radius-frame);
   overflow: hidden;
   background: var(--ground-card);
@@ -2546,7 +2550,7 @@ textarea.field-input {
 
 .panel-mode-tab {
   padding: 0.78rem 0.9rem;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   border: 1px solid var(--voucher-hairline-strong);
   background: var(--voucher-field);
   color: var(--voucher-ink);
