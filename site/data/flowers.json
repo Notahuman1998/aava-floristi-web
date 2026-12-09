@@ -20,9 +20,9 @@
       "isPrice": true,
       "image": "/assets/images/flowers/roses-bouquet.jpg",
       "imageAlt": {
-        "en": "Hand-tied crimson and berry-rose bouquet wrapped in matte craft paper",
-        "fi": "Käsin sidottu punainen ja roosa ruusukimppu mattapaperissa",
-        "vi": "Bó hoa hồng đỏ thẫm và hồng phấn bó tay bọc giấy thủ công"
+        "en": "Crimson and berry-rose bouquet wrapped in matte craft paper",
+        "fi": "Punainen ja roosa ruusukimppu mattapaperissa",
+        "vi": "Bó hoa hồng đỏ thẫm và hồng phấn gói giấy kraft"
       }
     },
     {
@@ -30,17 +30,17 @@
       "label": {
         "en": "Tulips",
         "fi": "Tulppaanit",
-        "vi": "Hoa Tulip"
+        "vi": "Tulip"
       },
       "ledgerTitle": {
         "en": "Seasonal Tulips",
         "fi": "Kauden tulppaanit",
-        "vi": "Hoa Tulip theo mùa"
+        "vi": "Tulip theo mùa"
       },
       "ledgerDetail": {
         "en": "Single stems & bundles",
         "fi": "Yksittäin & kimppuina",
-        "vi": "Bán lẻ từng cành & bó"
+        "vi": "Bán lẻ từng cành hoặc theo bó"
       },
       "isPrice": false,
       "image": "/assets/images/flowers/tulips-spring.jpg",
@@ -55,12 +55,12 @@
       "label": {
         "en": "Plants & Orchids",
         "fi": "Kasvit & orkideat",
-        "vi": "Cây xanh & Hoa lan"
+        "vi": "Cây xanh & hoa lan"
       },
       "ledgerTitle": {
         "en": "Ficus & Orchids",
         "fi": "Ficus & orkideat",
-        "vi": "Cây Ficus & Hoa lan"
+        "vi": "Ficus & hoa lan"
       },
       "ledgerDetail": {
         "en": "Care tips included",
@@ -82,14 +82,14 @@
       "categories": ["bouquets"],
       "image": "/assets/images/flowers/roses-bouquet.jpg",
       "imageAlt": {
-        "en": "Hand-tied bouquet of crimson, berry-rose, and blush roses wrapped in stone paper",
-        "fi": "Käsin sidottu ruusukimppu vaaleanpunaisista ja punaisista ruusuista",
-        "vi": "Bó hoa hồng đỏ và hồng phấn bó tay bọc giấy gói tinh tế"
+        "en": "Bouquet of crimson, berry and blush roses wrapped in stone paper",
+        "fi": "Ruusukimppu punaisista ja vaaleanpunaisista ruusuista",
+        "vi": "Bó hoa hồng đỏ và hồng phấn gói giấy"
       },
       "title": {
         "en": "Roses & Hand-Tied Bouquets",
         "fi": "Ruusut & sidotut kimput",
-        "vi": "Hoa hồng & Bó hoa tươi bó tay"
+        "vi": "Hoa hồng và hoa bó"
       },
       "price": {
         "en": "25€ - 45€",
@@ -97,14 +97,14 @@
         "vi": "25€ - 45€"
       },
       "description": {
-        "en": "Velvety red and pastel pink roses paired with carnations, baby's breath, and fresh greenery. Ready at the counter or tied while you wait.",
-        "fi": "Samettisen punaisia ja vaaleanpunaisia ruusuja, neilikoita sekä tuoretta vihreää. Valmiina tiskiltä tai toiveidesi mukaan sidottuna.",
-        "vi": "Hoa hồng đỏ nhung và hồng phấn phối cùng cẩm chướng, hoa baby và lá xanh tươi. Có sẵn tại quầy hoặc bó riêng theo ý bạn ngay tại chỗ."
+        "en": "Red and pale pink roses with carnations, baby's breath and greenery. Take a ready bouquet from the counter, or we'll tie one for you while you wait.",
+        "fi": "Punaisia ja vaaleanpunaisia ruusuja, neilikoita, harsokukkaa ja vihreää. Ota valmis kimppu tiskiltä tai sidomme sinulle uuden odottaessasi.",
+        "vi": "Hoa hồng đỏ và hồng phấn, cắm cùng cẩm chướng, hoa baby và lá xanh. Bạn lấy bó có sẵn ở quầy, hoặc chờ vài phút để tiệm bó ngay một bó mới."
       },
       "note": {
-        "en": "Freshly wrapped in store",
-        "fi": "Kauniisti paketoituna myymälässä",
-        "vi": "Gói hoa tươi trực tiếp tại tiệm"
+        "en": "Wrapped in store",
+        "fi": "Paketoidaan myymälässä",
+        "vi": "Gói tại tiệm"
       }
     },
     {
@@ -112,29 +112,29 @@
       "categories": ["bouquets"],
       "image": "/assets/images/flowers/tulips-spring.jpg",
       "imageAlt": {
-        "en": "Crisp seasonal tulips and purple lisianthus arranged in a clear glass vase",
-        "fi": "Raikkaat tulppaanit ja violetit eustomat lasimaljakossa",
-        "vi": "Hoa tulip tươi theo mùa và cát tường tím cắm bình thủy tinh"
+        "en": "Seasonal tulips and purple lisianthus in a clear glass vase",
+        "fi": "Tulppaanit ja violetit eustomat lasimaljakossa",
+        "vi": "Tulip theo mùa và cát tường tím cắm bình thủy tinh"
       },
       "title": {
         "en": "Seasonal Tulips & Lisianthus",
-        "fi": "Raikkaat tulppaanit & eustomat",
-        "vi": "Hoa Tulip & Cát tường theo mùa"
+        "fi": "Tulppaanit & eustomat",
+        "vi": "Tulip & cát tường theo mùa"
       },
       "price": {
         "en": "Single stems & bundles",
         "fi": "Yksittäin & kimppuina",
-        "vi": "Từng cành & theo bó"
+        "vi": "Bán lẻ từng cành hoặc theo bó"
       },
       "description": {
-        "en": "Colorful tulips, violet lisianthus, and chrysanthemums conditioned every morning to brighten everyday Finnish tables.",
-        "fi": "Värikkäät tulppaanit, violetit eustomat ja krysanteemit tuovat raikkautta arkeen ja maljakkoon.",
-        "vi": "Hoa tulip rực rỡ, cát tường tím và hoa cúc được dưỡng tươi mỗi sáng để làm bừng sáng không gian nhà bạn."
+        "en": "Tulips in many colors, violet lisianthus and chrysanthemums, conditioned every morning. Good for an ordinary weekday table.",
+        "fi": "Värikkäitä tulppaaneja, violetteja eustomia ja krysanteemeja, huollettuina joka aamu. Sopivat arjen pöytään.",
+        "vi": "Tulip nhiều màu, cát tường tím và hoa cúc, sáng nào cũng được cắt gốc, thay nước. Cắm bàn ăn hay bàn làm việc đều hợp."
       },
       "note": {
-        "en": "Daily fresh buckets",
-        "fi": "Päivittäin huolletut leikkokukat",
-        "vi": "Hoa cắt cành tươi mới mỗi ngày"
+        "en": "Fresh buckets every day",
+        "fi": "Leikkokukat huolletaan päivittäin",
+        "vi": "Hoa cắt cành mới mỗi ngày"
       }
     },
     {
@@ -142,29 +142,29 @@
       "categories": ["plants"],
       "image": "/assets/images/flowers/ficus-plants.jpg",
       "imageAlt": {
-        "en": "Healthy Ficus tree, Monstera plant, and white Phalaenopsis orchid beside a window",
-        "fi": "Elinvoimainen Ficus, peikonlehti ja valkoinen orkidea ikkunan ääressä",
-        "vi": "Cây Ficus xanh tốt, Monstera và lan hồ điệp trắng bên khung cửa sổ"
+        "en": "Ficus tree, Monstera and white Phalaenopsis orchid by a window",
+        "fi": "Ficus, peikonlehti ja valkoinen orkidea ikkunan ääressä",
+        "vi": "Cây Ficus, Monstera và lan hồ điệp trắng bên cửa sổ"
       },
       "title": {
         "en": "Ficus, Monstera & Orchids",
         "fi": "Ficus, peikonlehti & orkideat",
-        "vi": "Cây Ficus, Monstera & Lan hồ điệp"
+        "vi": "Ficus, Monstera & lan hồ điệp"
       },
       "price": {
         "en": "In-store selection",
         "fi": "Myymälävalikoima",
-        "vi": "Chọn trực tiếp tại tiệm"
+        "vi": "Chọn tại tiệm"
       },
       "description": {
-        "en": "Healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids selected for long life indoors.",
-        "fi": "Elinvoimaiset Ficus-kasvit, peikonlehdet, flamingokukat ja kukkivat orkideat pitkäaikaiseen vihreyteen.",
-        "vi": "Cây Ficus khỏe mạnh, Monstera xanh mướt, hồng môn và lan hồ điệp đang nở được tuyển chọn kỹ để sống bền trong nhà."
+        "en": "Ficus trees, Monsteras, Anthuriums and flowering Phalaenopsis orchids, picked to last indoors.",
+        "fi": "Ficuksia, peikonlehtiä, flamingokukkia ja kukkivia orkideoita, valittuina viihtymään sisällä pitkään.",
+        "vi": "Ficus, Monstera, hồng môn và lan hồ điệp đang nở, chọn loại dễ sống lâu trong nhà."
       },
       "note": {
-        "en": "Free care tips included",
+        "en": "Care tips included",
         "fi": "Hoito-ohjeet kaupan päälle",
-        "vi": "Tặng kèm hướng dẫn chăm sóc"
+        "vi": "Có hướng dẫn cách chăm"
       }
     },
     {
@@ -172,14 +172,14 @@
       "categories": ["gifts"],
       "image": "/assets/images/flowers/gifts-ceramics.jpg",
       "imageAlt": {
-        "en": "Stoneware vase with ranunculus, plush teddy bear pick, and ribbon-tied greeting cards",
-        "fi": "Keraaminen maljakko, suloinen nalle sekä nauhalla sidottuja onnittelukortteja",
+        "en": "Stoneware vase with ranunculus, a small teddy bear pick and ribbon-tied greeting cards",
+        "fi": "Keraaminen maljakko, pieni nalle ja nauhalla sidottuja onnittelukortteja",
         "vi": "Bình gốm cắm hoa mao lương, gấu bông nhỏ và thiệp chúc mừng thắt nơ"
       },
       "title": {
         "en": "Teddy Bear Picks, Cards & Vases",
         "fi": "Nallet, kortit & maljakot",
-        "vi": "Gấu bông cài hoa, Thiệp & Bình gốm"
+        "vi": "Gấu bông cài hoa, thiệp & bình gốm"
       },
       "price": {
         "en": "Gift add-ons",
@@ -187,14 +187,14 @@
         "vi": "Phụ kiện quà tặng"
       },
       "description": {
-        "en": "Finish any bouquet with heart-holding teddy bear picks, greeting cards, decorative ribbons, and ceramic pots.",
-        "fi": "Viimeistele kukkakimppu suloisella sydän-nallella, onnittelukortilla, nauhoilla tai kauniilla suojaruukulla.",
-        "vi": "Hoàn thiện bó hoa với gấu bông ôm tim dễ thương, thiệp chúc mừng, ruy-băng lụa và bình/chậu gốm đẹp mắt."
+        "en": "Add a teddy bear pick holding a heart, a greeting card, ribbon or a ceramic pot to any bouquet.",
+        "fi": "Lisää kimppuun sydäntä halaava nalle, onnittelukortti, nauha tai keraaminen suojaruukku.",
+        "vi": "Thêm vào bó hoa một chú gấu bông ôm tim, thiệp chúc mừng, ruy băng hoặc chậu gốm."
       },
       "note": {
         "en": "Pair with a Nail or Spa Gift Card",
-        "fi": "Yhdistä Kynsi- tai Spa-lahjakorttiin",
-        "vi": "Dễ dàng ghép cùng Thẻ quà tặng Nail/Spa"
+        "fi": "Yhdistä kynsi- tai spa-lahjakorttiin",
+        "vi": "Có thể kèm thẻ quà tặng nail/spa"
       }
     },
     {
@@ -202,14 +202,14 @@
       "categories": ["bouquets"],
       "image": "/assets/images/flowers/celebrations-floral.jpg",
       "imageAlt": {
-        "en": "Airy white and dusty-rose celebration bouquet finished with silk ribbon",
-        "fi": "Juhlava valkoinen ja roosa kukkakimppu silkkirusetilla",
-        "vi": "Bó hoa tiệc tông trắng và hồng phấn nhẹ nhàng thắt ruy-băng lụa"
+        "en": "White and dusty-rose celebration bouquet with a silk ribbon",
+        "fi": "Valkoinen ja roosa juhlakimppu silkkirusetilla",
+        "vi": "Bó hoa tông trắng và hồng phấn thắt ruy băng lụa"
       },
       "title": {
         "en": "Celebrations, Graduations & Weddings",
         "fi": "Juhlakukat, valmistujaiset & häät",
-        "vi": "Hoa sự kiện, Tốt nghiệp & Hoa cưới"
+        "vi": "Hoa sự kiện, tốt nghiệp & hoa cưới"
       },
       "price": {
         "en": "Custom pre-order",
@@ -217,9 +217,9 @@
         "vi": "Đặt trước theo yêu cầu"
       },
       "description": {
-        "en": "From Mother's Day and graduation roses to wedding bouquets and sympathy arrangements, crafted with ten years of floristry.",
-        "fi": "Äitienpäivä, valmistujaisruusut, hääkimput ja surusidonta yli kymmenen vuoden kokemuksella.",
-        "vi": "Từ hoa Ngày của Mẹ, hoa hồng tốt nghiệp đến hoa cưới và vòng hoa chia buồn, được cắm tỉ mỉ với 10 năm kinh nghiệm."
+        "en": "Mother's Day and graduation roses, wedding bouquets and sympathy arrangements. We've been doing them for ten years.",
+        "fi": "Äitienpäivän ja valmistujaisten ruusut, hääkimput ja surusidonnat. Kokemusta on kymmenen vuotta.",
+        "vi": "Hoa Ngày của Mẹ, hoa hồng tốt nghiệp, hoa cưới và hoa chia buồn. Tiệm đã làm những loại này suốt 10 năm."
       },
       "note": {
         "en": "Pre-order via WhatsApp or in store",

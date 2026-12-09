@@ -23,7 +23,7 @@ window.AAVA_FALLBACK_CONTENT = {
     "addressHint": {
       "en": "Puistola station square (Puistori) · Free parking · Buy flowers in-store or via WhatsApp · Book nails & spa on Timma.",
       "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Kukat myymälästä tai WhatsAppilla · Hoidot Timmasta.",
-      "vi": "Quảng trường ga Puistola (Puistori) · Đậu xe miễn phí · Mua hoa tại cửa hàng hoặc qua WhatsApp · Đặt nail & spa qua Timma."
+      "vi": "Quảng trường ga Puistola (Puistori) · Đậu xe miễn phí · Mua hoa tại tiệm hoặc qua WhatsApp · Đặt lịch nail & spa trên Timma."
     },
     "hours": [
       {
@@ -38,8 +38,8 @@ window.AAVA_FALLBACK_CONTENT = {
         "close": "19:00",
         "day": {
           "en": "Monday - Friday",
-          "fi": "Maanantai - Perjantai",
-          "vi": "Thứ Hai - Thứ Sáu"
+          "fi": "Maanantai–perjantai",
+          "vi": "Thứ Hai – Thứ Sáu"
         }
       },
       {
@@ -88,12 +88,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "vi": "1 năm tại Puistola & Giáng sinh · -10%"
           },
           "text": {
-            "en": "10 years of Aava Floristi & Spa — celebrating our 1st year in Puistola & Christmas with 10% off bouquets, houseplants, 2-in-1 Gift Cards, and nail & spa treatments.",
-            "fi": "10 vuotta Aava Floristi & Spata — juhlimme 1. vuottamme Puistolassa & joulua 10 % alennuksella kukkakimpuista, kasveista, 2-in-1 lahjakorteista ja hoidoista.",
-            "vi": "10 năm Aava Floristi & Spa — mừng kỷ niệm 1 năm tại Puistola và Giáng sinh, giảm 10% cho hoa bó, cây xanh, Thẻ quà tặng 2 trong 1 và dịch vụ nail & spa."
+            "en": "Our first year in Puistola, and Christmas: 10% off bouquets, houseplants, 2-in-1 gift cards and nail and spa treatments.",
+            "fi": "Ensimmäinen vuotemme Puistolassa ja joulu: -10 % kukkakimpuista, viherkasveista, 2-in-1-lahjakorteista sekä kynsi- ja spahoidoista.",
+            "vi": "Năm đầu tiên ở Puistola, lại đúng dịp Giáng sinh: giảm 10% cho hoa bó, cây xanh, thẻ quà tặng 2 trong 1 và dịch vụ nail, spa."
           },
           "ctaLabel": {
-            "en": "Claim 10% Offer",
+            "en": "Get 10% Off",
             "fi": "Katso -10 % tarjous",
             "vi": "Xem ưu đãi -10%"
           }
@@ -101,35 +101,35 @@ window.AAVA_FALLBACK_CONTENT = {
         "popup": {
           "image": "/assets/images/flowers/christmas-campaign.jpg",
           "imageAlt": {
-            "en": "Nordic Christmas bouquet of crimson roses, red amaryllis, and spruce tied with burgundy silk ribbon beside a gift card envelope",
+            "en": "Christmas bouquet of crimson roses, red amaryllis and spruce tied with a burgundy silk ribbon, next to a gift card envelope",
             "fi": "Joulukimppu punaisista ruusuista, amarylliksestä ja havuista silkkirusetilla lahjakorttikuoren vieressä",
-            "vi": "Bó hoa Giáng sinh Bắc Âu gồm hoa hồng đỏ, hoa loa kèn đỏ và cành thông thắt ruy-băng lụa cạnh phong bì thẻ quà tặng"
+            "vi": "Bó hoa Giáng sinh gồm hoa hồng đỏ, hoa loa kèn đỏ và cành thông, thắt ruy băng lụa đỏ rượu, đặt cạnh phong bì thẻ quà tặng"
           },
           "title": {
-            "en": "1 Year in Puistola & Christmas — 10% Off",
-            "fi": "1 vuosi Puistolassa & joulu — -10 %",
-            "vi": "Kỷ niệm 1 năm tại Puistola & Giáng sinh — Giảm 10%"
+            "en": "1 Year in Puistola & Christmas: 10% Off",
+            "fi": "1 vuosi Puistolassa & joulu: -10 %",
+            "vi": "1 năm ở Puistola & Giáng sinh: giảm 10%"
           },
           "body": {
-            "en": "Aava Floristi & Spa has been part of local life for 10 years, and we are celebrating our 1st year in our Puistola store together with Christmas! Enjoy 10% off fresh bouquets, houseplants, 2-in-1 Gift Cards, and nail & spa treatments.",
-            "fi": "Aava Floristi & Spa on palvellut jo 10 vuoden ajan — nyt juhlimme 1. vuottamme Puistolan myymälässä yhdessä joulun kanssa! Saat 10 % alennuksen tuoreista kimpuista, viherkasveista, 2-in-1 lahjakorteista sekä kynsi- ja spahoidoista.",
-            "vi": "Aava Floristi & Spa đã đồng hành suốt 10 năm — và nay chúng tôi mừng kỷ niệm 1 năm chuyển cửa hàng về Puistola cùng mùa Giáng sinh! Giảm ngay 10% cho hoa tươi bó tay, cây xanh, Thẻ quà tặng 2 trong 1 cùng các dịch vụ nail & spa."
+            "en": "We opened 10 years ago, and this is our first Christmas in the Puistola shop. To celebrate, bouquets, houseplants, 2-in-1 gift cards and nail and spa treatments are 10% off.",
+            "fi": "Olemme palvelleet asiakkaitamme 10 vuotta, ja tämä on ensimmäinen joulumme Puistolan myymälässä. Sen kunniaksi kukkakimput, viherkasvit, 2-in-1-lahjakortit sekä kynsi- ja spahoidot ovat nyt 10 % edullisempia.",
+            "vi": "Tiệm đã mở được 10 năm, và đây là Giáng sinh đầu tiên ở cửa hàng Puistola. Nhân dịp này, hoa bó, cây cảnh, thẻ quà tặng 2 trong 1 và các dịch vụ nail, spa đều giảm 10%."
           },
           "note": {
             "en": "How to claim: mention \"1 Year in Puistola -10%\" at our counter, on WhatsApp, or in your Timma booking note.",
             "fi": "Näin lunastat: mainitse \"Puistola 1 v -10 %\" myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.",
-            "vi": "Cách nhận ưu đãi: chỉ cần nhắc \"1 năm Puistola -10%\" tại cửa hàng, trên WhatsApp hoặc trong ghi chú đặt lịch Timma."
+            "vi": "Cách nhận ưu đãi: nhắc câu \"1 năm Puistola -10%\" khi tới quầy, khi nhắn WhatsApp, hoặc ghi vào phần ghi chú lúc đặt lịch Timma."
           },
           "ctaLabel": {
             "en": "Order Flowers / Gift Card (-10%)",
             "fi": "Tilaa kukat / lahjakortti (-10 %)",
-            "vi": "Đặt hoa / Thẻ quà tặng (-10%)"
+            "vi": "Đặt hoa / thẻ quà tặng (-10%)"
           },
           "prefillService": "giftcard",
           "prefillNote": {
             "en": "1 Year in Puistola & Christmas (-10% offer): Holiday Bouquet / 2-in-1 Gift Card. Preferred pickup day: ",
-            "fi": "1 vuosi Puistolassa & joulu (-10 % tarjous): Joulukimppu / 2-in-1 lahjakortti. Toivottu noutopäivä: ",
-            "vi": "Ưu đãi 1 năm tại Puistola & Giáng sinh (-10%): Bó hoa Giáng sinh / Thẻ quà tặng 2 trong 1. Ngày dự kiến ghé lấy: "
+            "fi": "1 vuosi Puistolassa & joulu (-10 %): joulukimppu / 2-in-1-lahjakortti. Toivottu noutopäivä: ",
+            "vi": "Ưu đãi 1 năm ở Puistola & Giáng sinh (-10%): bó hoa Giáng sinh / thẻ quà tặng 2 trong 1. Ngày muốn ghé lấy: "
           }
         }
       },
@@ -145,9 +145,9 @@ window.AAVA_FALLBACK_CONTENT = {
             "vi": "Ưu đãi Ngày của Mẹ"
           },
           "text": {
-            "en": "Reserve hand-tied Mother's Day roses paired with a relaxing Spa Pedicure or Gel Manicure voucher.",
-            "fi": "Varaa äitienpäivän ruusukimppu yhdessä rentouttavan jalkahoidon tai kestolakkauksen lahjakortin kanssa.",
-            "vi": "Đặt trước bó hoa hồng bó tay tặng Mẹ kèm phiếu chăm sóc chân Spa hoặc sơn gel thư giãn."
+            "en": "Reserve Mother's Day roses together with a spa pedicure or gel manicure voucher.",
+            "fi": "Varaa äitienpäivän ruusukimppu ja sen kaveriksi jalkahoidon tai kestolakkauksen lahjakortti.",
+            "vi": "Đặt trước bó hoa hồng tặng Mẹ, kèm phiếu chăm sóc chân hoặc sơn gel."
           },
           "ctaLabel": {
             "en": "View Offer",
@@ -160,22 +160,22 @@ window.AAVA_FALLBACK_CONTENT = {
           "imageAlt": {
             "en": "Mother's Day garden rose bouquet tied with silk ribbon",
             "fi": "Äitienpäivän ruusukimppu silkkirusetilla",
-            "vi": "Bó hoa hồng Ngày của Mẹ thắt ruy-băng lụa"
+            "vi": "Bó hoa hồng Ngày của Mẹ thắt ruy băng lụa"
           },
           "title": {
             "en": "Mother's Day 2-in-1 Gift Set",
-            "fi": "Äitienpäivän 2-in-1 lahjasetti",
+            "fi": "Äitienpäivän 2-in-1-lahjasetti",
             "vi": "Quà tặng 2 trong 1 Ngày của Mẹ"
           },
           "body": {
-            "en": "Surprise Mom with fresh hand-tied roses and a quiet Nail or Spa Gift Card from our studio. Ready for walk-in pickup or WhatsApp pre-order.",
-            "fi": "Yllätä äiti tuoreella ruusukimpulla sekä rauhallisella Kynsi- tai Spa-lahjakortilla. Saatavilla myymälästä tai WhatsApp-ennakkotilauksella.",
-            "vi": "Mang bất ngờ tặng Mẹ với bó hoa hồng tươi bó tay và Thẻ quà tặng Nail hoặc Spa êm dịu. Có sẵn tại cửa hàng hoặc đặt trước qua WhatsApp."
+            "en": "Fresh roses for Mom, plus a nail or spa gift card for our treatment room. Pick it up in store or pre-order on WhatsApp.",
+            "fi": "Tuore ruusukimppu äidille ja kaveriksi kynsi- tai spa-lahjakortti. Noudettavissa myymälästä tai ennakkoon WhatsAppilla tilattuna.",
+            "vi": "Một bó hoa hồng tươi cho Mẹ, kèm thẻ quà tặng nail hoặc spa. Bạn mua tại tiệm hoặc nhắn WhatsApp đặt trước."
           },
           "note": {
-            "en": "Pre-order early for Mother's Day weekend pickup.",
-            "fi": "Tee ennakkotilaus ajoissa äitienpäiväviikonlopun noutoa varten.",
-            "vi": "Đặt trước sớm để nhận hoa vào cuối tuần Ngày của Mẹ."
+            "en": "Order early if you want to pick up on Mother's Day weekend.",
+            "fi": "Tilaa ajoissa, jos haluat noutaa äitienpäiväviikonloppuna.",
+            "vi": "Muốn lấy hoa vào cuối tuần Ngày của Mẹ thì bạn nên đặt sớm."
           },
           "ctaLabel": {
             "en": "Reserve Mother's Day Set",
@@ -185,8 +185,8 @@ window.AAVA_FALLBACK_CONTENT = {
           "prefillService": "giftcard",
           "prefillNote": {
             "en": "Mother's Day 2-in-1 Gift Set inquiry: Bouquet + Nail/Spa Gift Card. Preferred pickup day: ",
-            "fi": "Äitienpäivän 2-in-1 lahjasettipyyntö: Kukkakimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä: ",
-            "vi": "Đặt bộ quà 2 trong 1 Ngày của Mẹ: Bó hoa + Thẻ quà tặng Nail/Spa. Ngày ghé lấy: "
+            "fi": "Äitienpäivän 2-in-1-lahjasetti: kukkakimppu + kynsi-/spa-lahjakortti. Toivottu noutopäivä: ",
+            "vi": "Đặt quà 2 trong 1 Ngày của Mẹ: bó hoa + thẻ quà tặng nail/spa. Ngày muốn ghé lấy: "
           }
         }
       },
@@ -202,9 +202,9 @@ window.AAVA_FALLBACK_CONTENT = {
             "vi": "Ưu đãi theo mùa"
           },
           "text": {
-            "en": "Pair any freshly wrapped seasonal bouquet with a Nail or Spa Gift Card in one visit.",
-            "fi": "Yhdistä tuore kukkakimppu ja Kynsi- tai Spa-lahjakortti yhdellä käynnillä.",
-            "vi": "Kết hợp bó hoa tươi theo mùa với Thẻ quà tặng Nail hoặc Spa chỉ trong một lần ghé thăm."
+            "en": "Buy a seasonal bouquet and a nail or spa gift card in one visit.",
+            "fi": "Osta kauden kukkakimppu ja kynsi- tai spa-lahjakortti samalla käynnillä.",
+            "vi": "Mua bó hoa theo mùa và thẻ quà tặng nail hoặc spa trong cùng một lần ghé."
           },
           "ctaLabel": {
             "en": "See Offer",
@@ -217,33 +217,33 @@ window.AAVA_FALLBACK_CONTENT = {
           "imageAlt": {
             "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
             "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla",
-            "vi": "Bó hoa hồng trắng và hồng phấn theo mùa thắt ruy-băng lụa"
+            "vi": "Bó hoa hồng trắng và hồng phấn theo mùa thắt ruy băng lụa"
           },
           "title": {
-            "en": "Seasonal Bouquet & Spa Gift Offer",
-            "fi": "Kauden kukka- & Spa-lahjaidea",
-            "vi": "Gợi ý Quà tặng Hoa & Spa theo mùa"
+            "en": "Seasonal Bouquet & Spa Gift",
+            "fi": "Kauden kukka- ja spa-lahja",
+            "vi": "Quà hoa & spa theo mùa"
           },
           "body": {
-            "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
-            "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme.",
-            "vi": "Kết hợp bó hoa tươi theo mùa với phiếu sơn gel, chăm sóc chân Spa hoặc massage thư giãn. Luôn sẵn sàng tại quầy cửa hàng."
+            "en": "Choose a seasonal bouquet and add a gel manicure, spa pedicure or massage voucher. Pick both up at the counter.",
+            "fi": "Valitse kauden kukkakimppu ja lisää siihen kestolakkaus-, jalkahoito- tai hierontalahjakortti. Molemmat saat tiskiltä.",
+            "vi": "Chọn một bó hoa theo mùa rồi thêm phiếu sơn gel, chăm sóc chân hoặc massage. Lấy cả hai tại quầy."
           },
           "note": {
-            "en": "Available for walk-in pickup or WhatsApp pre-order.",
-            "fi": "Saatavilla myymälästä tai ennakkovarauksella WhatsAppilla.",
-            "vi": "Có sẵn mua trực tiếp tại cửa hàng hoặc đặt trước qua WhatsApp."
+            "en": "Buy in store or pre-order on WhatsApp.",
+            "fi": "Osta myymälästä tai tilaa ennakkoon WhatsAppilla.",
+            "vi": "Mua tại tiệm hoặc nhắn WhatsApp đặt trước."
           },
           "ctaLabel": {
             "en": "Build 2-in-1 Gift Card",
-            "fi": "Kokoa 2-in-1 lahjakortti",
-            "vi": "Chọn Thẻ quà tặng 2 trong 1"
+            "fi": "Kokoa 2-in-1-lahjakortti",
+            "vi": "Chọn thẻ quà tặng 2 trong 1"
           },
           "prefillService": "giftcard",
           "prefillNote": {
-            "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup day: ",
-            "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: ",
-            "vi": "Tôi quan tâm đến Thẻ quà tặng 2 trong 1 Hoa + Spa theo mùa. Ngày dự kiến ghé lấy: "
+            "en": "I'm interested in the seasonal 2-in-1 bouquet + spa gift card. Preferred pickup day: ",
+            "fi": "Olen kiinnostunut kauden 2-in-1-lahjakortista (kukkakimppu + spa). Toivottu noutopäivä: ",
+            "vi": "Mình quan tâm thẻ quà tặng 2 trong 1 hoa + spa theo mùa. Ngày muốn ghé lấy: "
           }
         }
       }
@@ -270,9 +270,9 @@ window.AAVA_FALLBACK_CONTENT = {
       "isPrice": true,
       "image": "/assets/images/flowers/roses-bouquet.jpg",
       "imageAlt": {
-        "en": "Hand-tied crimson and berry-rose bouquet wrapped in matte craft paper",
-        "fi": "Käsin sidottu punainen ja roosa ruusukimppu mattapaperissa",
-        "vi": "Bó hoa hồng đỏ thẫm và hồng phấn bó tay bọc giấy thủ công"
+        "en": "Crimson and berry-rose bouquet wrapped in matte craft paper",
+        "fi": "Punainen ja roosa ruusukimppu mattapaperissa",
+        "vi": "Bó hoa hồng đỏ thẫm và hồng phấn gói giấy kraft"
       }
     },
     {
@@ -280,17 +280,17 @@ window.AAVA_FALLBACK_CONTENT = {
       "label": {
         "en": "Tulips",
         "fi": "Tulppaanit",
-        "vi": "Hoa Tulip"
+        "vi": "Tulip"
       },
       "ledgerTitle": {
         "en": "Seasonal Tulips",
         "fi": "Kauden tulppaanit",
-        "vi": "Hoa Tulip theo mùa"
+        "vi": "Tulip theo mùa"
       },
       "ledgerDetail": {
         "en": "Single stems & bundles",
         "fi": "Yksittäin & kimppuina",
-        "vi": "Bán lẻ từng cành & bó"
+        "vi": "Bán lẻ từng cành hoặc theo bó"
       },
       "isPrice": false,
       "image": "/assets/images/flowers/tulips-spring.jpg",
@@ -305,12 +305,12 @@ window.AAVA_FALLBACK_CONTENT = {
       "label": {
         "en": "Plants & Orchids",
         "fi": "Kasvit & orkideat",
-        "vi": "Cây xanh & Hoa lan"
+        "vi": "Cây xanh & hoa lan"
       },
       "ledgerTitle": {
         "en": "Ficus & Orchids",
         "fi": "Ficus & orkideat",
-        "vi": "Cây Ficus & Hoa lan"
+        "vi": "Ficus & hoa lan"
       },
       "ledgerDetail": {
         "en": "Care tips included",
@@ -334,14 +334,14 @@ window.AAVA_FALLBACK_CONTENT = {
       ],
       "image": "/assets/images/flowers/roses-bouquet.jpg",
       "imageAlt": {
-        "en": "Hand-tied bouquet of crimson, berry-rose, and blush roses wrapped in stone paper",
-        "fi": "Käsin sidottu ruusukimppu vaaleanpunaisista ja punaisista ruusuista",
-        "vi": "Bó hoa hồng đỏ và hồng phấn bó tay bọc giấy gói tinh tế"
+        "en": "Bouquet of crimson, berry and blush roses wrapped in stone paper",
+        "fi": "Ruusukimppu punaisista ja vaaleanpunaisista ruusuista",
+        "vi": "Bó hoa hồng đỏ và hồng phấn gói giấy"
       },
       "title": {
         "en": "Roses & Hand-Tied Bouquets",
         "fi": "Ruusut & sidotut kimput",
-        "vi": "Hoa hồng & Bó hoa tươi bó tay"
+        "vi": "Hoa hồng và hoa bó"
       },
       "price": {
         "en": "25€ - 45€",
@@ -349,14 +349,14 @@ window.AAVA_FALLBACK_CONTENT = {
         "vi": "25€ - 45€"
       },
       "description": {
-        "en": "Velvety red and pastel pink roses paired with carnations, baby's breath, and fresh greenery. Ready at the counter or tied while you wait.",
-        "fi": "Samettisen punaisia ja vaaleanpunaisia ruusuja, neilikoita sekä tuoretta vihreää. Valmiina tiskiltä tai toiveidesi mukaan sidottuna.",
-        "vi": "Hoa hồng đỏ nhung và hồng phấn phối cùng cẩm chướng, hoa baby và lá xanh tươi. Có sẵn tại quầy hoặc bó riêng theo ý bạn ngay tại chỗ."
+        "en": "Red and pale pink roses with carnations, baby's breath and greenery. Take a ready bouquet from the counter, or we'll tie one for you while you wait.",
+        "fi": "Punaisia ja vaaleanpunaisia ruusuja, neilikoita, harsokukkaa ja vihreää. Ota valmis kimppu tiskiltä tai sidomme sinulle uuden odottaessasi.",
+        "vi": "Hoa hồng đỏ và hồng phấn, cắm cùng cẩm chướng, hoa baby và lá xanh. Bạn lấy bó có sẵn ở quầy, hoặc chờ vài phút để tiệm bó ngay một bó mới."
       },
       "note": {
-        "en": "Freshly wrapped in store",
-        "fi": "Kauniisti paketoituna myymälässä",
-        "vi": "Gói hoa tươi trực tiếp tại tiệm"
+        "en": "Wrapped in store",
+        "fi": "Paketoidaan myymälässä",
+        "vi": "Gói tại tiệm"
       }
     },
     {
@@ -366,29 +366,29 @@ window.AAVA_FALLBACK_CONTENT = {
       ],
       "image": "/assets/images/flowers/tulips-spring.jpg",
       "imageAlt": {
-        "en": "Crisp seasonal tulips and purple lisianthus arranged in a clear glass vase",
-        "fi": "Raikkaat tulppaanit ja violetit eustomat lasimaljakossa",
-        "vi": "Hoa tulip tươi theo mùa và cát tường tím cắm bình thủy tinh"
+        "en": "Seasonal tulips and purple lisianthus in a clear glass vase",
+        "fi": "Tulppaanit ja violetit eustomat lasimaljakossa",
+        "vi": "Tulip theo mùa và cát tường tím cắm bình thủy tinh"
       },
       "title": {
         "en": "Seasonal Tulips & Lisianthus",
-        "fi": "Raikkaat tulppaanit & eustomat",
-        "vi": "Hoa Tulip & Cát tường theo mùa"
+        "fi": "Tulppaanit & eustomat",
+        "vi": "Tulip & cát tường theo mùa"
       },
       "price": {
         "en": "Single stems & bundles",
         "fi": "Yksittäin & kimppuina",
-        "vi": "Từng cành & theo bó"
+        "vi": "Bán lẻ từng cành hoặc theo bó"
       },
       "description": {
-        "en": "Colorful tulips, violet lisianthus, and chrysanthemums conditioned every morning to brighten everyday Finnish tables.",
-        "fi": "Värikkäät tulppaanit, violetit eustomat ja krysanteemit tuovat raikkautta arkeen ja maljakkoon.",
-        "vi": "Hoa tulip rực rỡ, cát tường tím và hoa cúc được dưỡng tươi mỗi sáng để làm bừng sáng không gian nhà bạn."
+        "en": "Tulips in many colors, violet lisianthus and chrysanthemums, conditioned every morning. Good for an ordinary weekday table.",
+        "fi": "Värikkäitä tulppaaneja, violetteja eustomia ja krysanteemeja, huollettuina joka aamu. Sopivat arjen pöytään.",
+        "vi": "Tulip nhiều màu, cát tường tím và hoa cúc, sáng nào cũng được cắt gốc, thay nước. Cắm bàn ăn hay bàn làm việc đều hợp."
       },
       "note": {
-        "en": "Daily fresh buckets",
-        "fi": "Päivittäin huolletut leikkokukat",
-        "vi": "Hoa cắt cành tươi mới mỗi ngày"
+        "en": "Fresh buckets every day",
+        "fi": "Leikkokukat huolletaan päivittäin",
+        "vi": "Hoa cắt cành mới mỗi ngày"
       }
     },
     {
@@ -398,29 +398,29 @@ window.AAVA_FALLBACK_CONTENT = {
       ],
       "image": "/assets/images/flowers/ficus-plants.jpg",
       "imageAlt": {
-        "en": "Healthy Ficus tree, Monstera plant, and white Phalaenopsis orchid beside a window",
-        "fi": "Elinvoimainen Ficus, peikonlehti ja valkoinen orkidea ikkunan ääressä",
-        "vi": "Cây Ficus xanh tốt, Monstera và lan hồ điệp trắng bên khung cửa sổ"
+        "en": "Ficus tree, Monstera and white Phalaenopsis orchid by a window",
+        "fi": "Ficus, peikonlehti ja valkoinen orkidea ikkunan ääressä",
+        "vi": "Cây Ficus, Monstera và lan hồ điệp trắng bên cửa sổ"
       },
       "title": {
         "en": "Ficus, Monstera & Orchids",
         "fi": "Ficus, peikonlehti & orkideat",
-        "vi": "Cây Ficus, Monstera & Lan hồ điệp"
+        "vi": "Ficus, Monstera & lan hồ điệp"
       },
       "price": {
         "en": "In-store selection",
         "fi": "Myymälävalikoima",
-        "vi": "Chọn trực tiếp tại tiệm"
+        "vi": "Chọn tại tiệm"
       },
       "description": {
-        "en": "Healthy Ficus trees, lush Monsteras, Anthuriums, and blooming Phalaenopsis orchids selected for long life indoors.",
-        "fi": "Elinvoimaiset Ficus-kasvit, peikonlehdet, flamingokukat ja kukkivat orkideat pitkäaikaiseen vihreyteen.",
-        "vi": "Cây Ficus khỏe mạnh, Monstera xanh mướt, hồng môn và lan hồ điệp đang nở được tuyển chọn kỹ để sống bền trong nhà."
+        "en": "Ficus trees, Monsteras, Anthuriums and flowering Phalaenopsis orchids, picked to last indoors.",
+        "fi": "Ficuksia, peikonlehtiä, flamingokukkia ja kukkivia orkideoita, valittuina viihtymään sisällä pitkään.",
+        "vi": "Ficus, Monstera, hồng môn và lan hồ điệp đang nở, chọn loại dễ sống lâu trong nhà."
       },
       "note": {
-        "en": "Free care tips included",
+        "en": "Care tips included",
         "fi": "Hoito-ohjeet kaupan päälle",
-        "vi": "Tặng kèm hướng dẫn chăm sóc"
+        "vi": "Có hướng dẫn cách chăm"
       }
     },
     {
@@ -430,14 +430,14 @@ window.AAVA_FALLBACK_CONTENT = {
       ],
       "image": "/assets/images/flowers/gifts-ceramics.jpg",
       "imageAlt": {
-        "en": "Stoneware vase with ranunculus, plush teddy bear pick, and ribbon-tied greeting cards",
-        "fi": "Keraaminen maljakko, suloinen nalle sekä nauhalla sidottuja onnittelukortteja",
+        "en": "Stoneware vase with ranunculus, a small teddy bear pick and ribbon-tied greeting cards",
+        "fi": "Keraaminen maljakko, pieni nalle ja nauhalla sidottuja onnittelukortteja",
         "vi": "Bình gốm cắm hoa mao lương, gấu bông nhỏ và thiệp chúc mừng thắt nơ"
       },
       "title": {
         "en": "Teddy Bear Picks, Cards & Vases",
         "fi": "Nallet, kortit & maljakot",
-        "vi": "Gấu bông cài hoa, Thiệp & Bình gốm"
+        "vi": "Gấu bông cài hoa, thiệp & bình gốm"
       },
       "price": {
         "en": "Gift add-ons",
@@ -445,14 +445,14 @@ window.AAVA_FALLBACK_CONTENT = {
         "vi": "Phụ kiện quà tặng"
       },
       "description": {
-        "en": "Finish any bouquet with heart-holding teddy bear picks, greeting cards, decorative ribbons, and ceramic pots.",
-        "fi": "Viimeistele kukkakimppu suloisella sydän-nallella, onnittelukortilla, nauhoilla tai kauniilla suojaruukulla.",
-        "vi": "Hoàn thiện bó hoa với gấu bông ôm tim dễ thương, thiệp chúc mừng, ruy-băng lụa và bình/chậu gốm đẹp mắt."
+        "en": "Add a teddy bear pick holding a heart, a greeting card, ribbon or a ceramic pot to any bouquet.",
+        "fi": "Lisää kimppuun sydäntä halaava nalle, onnittelukortti, nauha tai keraaminen suojaruukku.",
+        "vi": "Thêm vào bó hoa một chú gấu bông ôm tim, thiệp chúc mừng, ruy băng hoặc chậu gốm."
       },
       "note": {
         "en": "Pair with a Nail or Spa Gift Card",
-        "fi": "Yhdistä Kynsi- tai Spa-lahjakorttiin",
-        "vi": "Dễ dàng ghép cùng Thẻ quà tặng Nail/Spa"
+        "fi": "Yhdistä kynsi- tai spa-lahjakorttiin",
+        "vi": "Có thể kèm thẻ quà tặng nail/spa"
       }
     },
     {
@@ -462,14 +462,14 @@ window.AAVA_FALLBACK_CONTENT = {
       ],
       "image": "/assets/images/flowers/celebrations-floral.jpg",
       "imageAlt": {
-        "en": "Airy white and dusty-rose celebration bouquet finished with silk ribbon",
-        "fi": "Juhlava valkoinen ja roosa kukkakimppu silkkirusetilla",
-        "vi": "Bó hoa tiệc tông trắng và hồng phấn nhẹ nhàng thắt ruy-băng lụa"
+        "en": "White and dusty-rose celebration bouquet with a silk ribbon",
+        "fi": "Valkoinen ja roosa juhlakimppu silkkirusetilla",
+        "vi": "Bó hoa tông trắng và hồng phấn thắt ruy băng lụa"
       },
       "title": {
         "en": "Celebrations, Graduations & Weddings",
         "fi": "Juhlakukat, valmistujaiset & häät",
-        "vi": "Hoa sự kiện, Tốt nghiệp & Hoa cưới"
+        "vi": "Hoa sự kiện, tốt nghiệp & hoa cưới"
       },
       "price": {
         "en": "Custom pre-order",
@@ -477,9 +477,9 @@ window.AAVA_FALLBACK_CONTENT = {
         "vi": "Đặt trước theo yêu cầu"
       },
       "description": {
-        "en": "From Mother's Day and graduation roses to wedding bouquets and sympathy arrangements, crafted with ten years of floristry.",
-        "fi": "Äitienpäivä, valmistujaisruusut, hääkimput ja surusidonta yli kymmenen vuoden kokemuksella.",
-        "vi": "Từ hoa Ngày của Mẹ, hoa hồng tốt nghiệp đến hoa cưới và vòng hoa chia buồn, được cắm tỉ mỉ với 10 năm kinh nghiệm."
+        "en": "Mother's Day and graduation roses, wedding bouquets and sympathy arrangements. We've been doing them for ten years.",
+        "fi": "Äitienpäivän ja valmistujaisten ruusut, hääkimput ja surusidonnat. Kokemusta on kymmenen vuotta.",
+        "vi": "Hoa Ngày của Mẹ, hoa hồng tốt nghiệp, hoa cưới và hoa chia buồn. Tiệm đã làm những loại này suốt 10 năm."
       },
       "note": {
         "en": "Pre-order via WhatsApp or in store",
@@ -491,21 +491,21 @@ window.AAVA_FALLBACK_CONTENT = {
   "spa": {
     "heroImage": "/assets/images/nails/nail-berry-kahvi.jpg",
     "heroImageAlt": {
-      "en": "Glossy berry-burgundy manicured hands cradling a stoneware cup of warm coffee by candlelight in the glasshouse",
+      "en": "Glossy burgundy gel nails around a stoneware cup of coffee by candlelight",
       "fi": "Marjanpunaiset geelikynnet lämpimän kahvikupin ympärillä kynttilänvalossa",
-      "vi": "Đôi tay sơn gel đỏ rượu bóng đẹp nâng tách cà phê nóng dưới ánh nến ấm cúng"
+      "vi": "Đôi tay sơn gel đỏ rượu cầm tách cà phê nóng dưới ánh nến"
     },
     "roomImage": "/assets/images/studio/spa-massage-room.jpg",
     "roomImageAlt": {
-      "en": "Serene Scandinavian spa corner with folded grey linen towels, botanical oil bottle, massage stones, and eucalyptus",
+      "en": "Spa corner with folded grey linen towels, a bottle of massage oil, massage stones and eucalyptus",
       "fi": "Rauhallinen skandinaavinen hoitohuone pellavapyyhkeineen, hierontaöljyineen ja eukalyptuksineen",
-      "vi": "Góc phòng spa Bắc Âu yên tĩnh với khăn vải lanh xám, tinh dầu thảo mộc, đá massage và cành bạch đàn"
+      "vi": "Góc phòng spa với khăn vải lanh xám, chai tinh dầu, đá massage và cành bạch đàn"
     },
     "studioImage": "/assets/images/nails/nail-studio-corner.jpg",
     "studioImageAlt": {
-      "en": "Candlelit Nordic manicure table at twilight with linen armrest, white ranunculus, and neutral gel polish bottles",
+      "en": "Manicure table by candlelight with a linen armrest, white ranunculus and neutral gel polish bottles",
       "fi": "Kynttilänvaloinen kynsistudiopöytä pellavatyynyllä, valkoisilla leinikeillä ja neutraaleilla geelilakoilla",
-      "vi": "Bàn làm móng Bắc Âu dưới ánh nến với gối lót tay vải lanh, hoa mao lương trắng và sơn gel tông tự nhiên"
+      "vi": "Bàn làm móng dưới ánh nến, có gối kê tay vải lanh, hoa mao lương trắng và mấy lọ sơn gel tông tự nhiên"
     },
     "treatments": [
       {
@@ -514,7 +514,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "title": {
           "en": "UV Gel Nails (New or Maintenance)",
           "fi": "Rakennekynnet uudet / huolto (UV-geeli)",
-          "vi": "Đắp móng gel UV (Mới / Dặm)"
+          "vi": "Đắp móng gel UV (mới / dặm)"
         },
         "shortTitle": {
           "en": "UV Gel Nails",
@@ -522,9 +522,9 @@ window.AAVA_FALLBACK_CONTENT = {
           "vi": "Móng gel UV"
         },
         "description": {
-          "en": "Sculpted UV gel over natural nails or maintenance fill (66€ · Builder Gel 61€ · Acrylic fill 61€).",
+          "en": "UV gel built over your natural nails, or a maintenance fill (66€ · Builder gel 61€ · Acrylic fill 61€).",
           "fi": "Rakennekynnet omien kynsien päälle UV-geelillä tai huolto (66€ · Builder gel 61€ · Akryylihuolto 61€).",
-          "vi": "Đắp móng gel UV bền đẹp trên móng thật hoặc dặm lại (66€ · Builder gel 61€ · Dặm bột 61€)."
+          "vi": "Đắp gel UV trên móng thật hoặc dặm lại (66€ · Builder gel 61€ · Dặm bột 61€)."
         },
         "duration": "60 min",
         "price": "66€"
@@ -535,7 +535,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "title": {
           "en": "Gel Polish (New / Maintenance)",
           "fi": "Geelilakkaus (uudet / huolto)",
-          "vi": "Sơn gel (Mới / Dặm)"
+          "vi": "Sơn gel (mới / dặm)"
         },
         "shortTitle": {
           "en": "Gel Polish",
@@ -543,9 +543,9 @@ window.AAVA_FALLBACK_CONTENT = {
           "vi": "Sơn gel"
         },
         "description": {
-          "en": "Lasting gel polish up to 3 weeks (New 35€ · Maintenance with old polish removal 44€).",
-          "fi": "Upea ja kestävä geelilakkaus jopa 3 viikoksi (Uudet 35€ · Huolto vanhan poistolla 44€).",
-          "vi": "Sơn gel bền đẹp đến 3 tuần (Làm mới 35€ · Dặm kèm tháo gel cũ 44€)."
+          "en": "Gel polish that lasts up to 3 weeks (New 35€ · Maintenance with removal of old polish 44€).",
+          "fi": "Kestävä geelilakkaus jopa 3 viikoksi (Uudet 35€ · Huolto vanhan poistolla 44€).",
+          "vi": "Sơn gel giữ được đến 3 tuần (làm mới 35€ · dặm kèm tháo gel cũ 44€)."
         },
         "duration": "45–60 min",
         "price": "35€ - 44€"
@@ -556,17 +556,17 @@ window.AAVA_FALLBACK_CONTENT = {
         "title": {
           "en": "Spa Pedicure & Footcare Packages",
           "fi": "Spa-jalkahoito & jalkahoidot",
-          "vi": "Chăm sóc chân Spa & Gói làm chân"
+          "vi": "Chăm sóc chân spa & các gói làm chân"
         },
         "shortTitle": {
           "en": "Spa Pedicure",
           "fi": "Spa-jalkahoito",
-          "vi": "Chăm sóc chân Spa"
+          "vi": "Chăm sóc chân spa"
         },
         "description": {
-          "en": "Foot bath, scrub, callus & cuticle care, massage, and cream (Basic 40€ · Spa 55€ · With Gel 65€).",
+          "en": "Foot bath, scrub, callus and cuticle care, massage and cream (Basic 40€ · Spa 55€ · With gel 65€).",
           "fi": "Kylpy, kuorinta, kovettumien poisto, kynsinauhojen hoito, hieronta ja voide (Perus 40€ · Spa 55€ · Geelilakalla 65€).",
-          "vi": "Ngâm chân, tẩy tế bào chết, chà gót, nhặt da, massage và dưỡng kem (Cơ bản 40€ · Spa 55€ · Kèm sơn gel 65€)."
+          "vi": "Ngâm chân, tẩy tế bào chết, chà gót, nhặt da, massage và thoa kem (cơ bản 40€ · spa 55€ · kèm sơn gel 65€)."
         },
         "duration": "45–60 min",
         "price": "alk. 55€"
@@ -577,7 +577,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "title": {
           "en": "Head Spa & Relaxation Massage",
           "fi": "Head Spa & Hieronta",
-          "vi": "Gội đầu dưỡng sinh Head Spa & Massage"
+          "vi": "Gội đầu dưỡng sinh (Head Spa) & massage"
         },
         "shortTitle": {
           "en": "Head Spa / Massage",
@@ -585,9 +585,9 @@ window.AAVA_FALLBACK_CONTENT = {
           "vi": "Head Spa / Massage"
         },
         "description": {
-          "en": "Head Spa Classic 48€–87€, Thai/Foot/Head massage from 45€, Sports & Vietnamese full-body massage.",
+          "en": "Head Spa Classic 48€–87€, Thai, foot or head massage from 45€, plus sports and Vietnamese full-body massage.",
           "fi": "Head Spa Classic 48€–87€, thai-, jalka- ja päähieronta alk. 45€ sekä urheilu- ja vietnamilainen hieronta.",
-          "vi": "Gội đầu Head Spa Classic 48€–87€, massage Thái/chân/đầu từ 45€, massage thể thao & massage Việt Nam toàn thân."
+          "vi": "Gội đầu dưỡng sinh Head Spa Classic 48€–87€, massage Thái, chân hoặc đầu từ 45€, thêm massage thể thao và massage toàn thân kiểu Việt."
         },
         "duration": "30–120 min",
         "price": "45€ - 149€"
@@ -625,12 +625,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Spa Pedicure",
               "fi": "Spa-jalkahoito",
-              "vi": "Chăm sóc chân Spa"
+              "vi": "Chăm sóc chân spa"
             },
             "description": {
-              "en": "Bath, exfoliating scrub, callus removal, nail clipping, cuticle & problem-area care, foot massage, and cream. Nail polish not included.",
+              "en": "Bath, scrub, callus removal, nail clipping, cuticle and problem-area care, foot massage and cream. Nail polish not included.",
               "fi": "Kylpy, kuorinta, kovettumien poisto, kynsien leikkaus, kynsinauhojen ja ongelmakohtien hoito, hieronta sekä voide. Ei sisällä kynsien lakkausta.",
-              "vi": "Ngâm chân, tẩy tế bào chết, chà gót, cắt giũa móng, nhặt da, massage chân thư giãn và dưỡng kem. Chưa bao gồm sơn móng."
+              "vi": "Ngâm chân, tẩy tế bào chết, chà gót, cắt giũa móng, nhặt da, massage chân và thoa kem. Chưa bao gồm sơn móng."
             },
             "price": "alk. 55€"
           },
@@ -639,13 +639,13 @@ window.AAVA_FALLBACK_CONTENT = {
             "duration": "60 min",
             "title": {
               "en": "Pedicure + Gel Polish Package",
-              "fi": "Jalkahoito + geelilakkaus paketti",
-              "vi": "Gói chăm sóc chân + Sơn gel"
+              "fi": "Jalkahoito + geelilakkaus -paketti",
+              "vi": "Gói chăm sóc chân + sơn gel"
             },
             "description": {
-              "en": "Includes basic pedicure plus durable gel polish on toenails.",
-              "fi": "Sisältää perusjalkahoidon sekä kestävän geelilakkauksen varpaankynsiin.",
-              "vi": "Bao gồm chăm sóc chân cơ bản kèm sơn gel bền màu cho móng chân."
+              "en": "Basic pedicure plus gel polish on the toenails.",
+              "fi": "Perusjalkahoito ja geelilakkaus varpaankynsiin.",
+              "vi": "Chăm sóc chân cơ bản, kèm sơn gel móng chân."
             },
             "price": "65€"
           },
@@ -658,9 +658,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Dặm sơn gel móng chân"
             },
             "description": {
-              "en": "Includes gentle removal and fresh gel polish maintenance for toenails.",
+              "en": "Removal of the old gel polish and a new gel polish on the toenails.",
               "fi": "Sisältää vanhan geelilakkauksen poiston ja huollon varpaisiin.",
-              "vi": "Bao gồm tháo lớp sơn gel cũ nhẹ nhàng và sơn gel mới cho móng chân."
+              "vi": "Tháo lớp sơn gel cũ và sơn gel mới cho móng chân."
             },
             "price": "alk. 35€"
           },
@@ -669,13 +669,13 @@ window.AAVA_FALLBACK_CONTENT = {
             "duration": "105 min",
             "title": {
               "en": "Hands & Toes Gel Polish Package",
-              "fi": "Geelilakka kynsille ja geelilakka varpaankynsille paketti",
+              "fi": "Geelilakkaus käsiin ja varpaisiin -paketti",
               "vi": "Combo sơn gel tay & chân"
             },
             "description": {
-              "en": "Hand and foot gel polish combo with nail & cuticle care and cream. Does not include removal of old polish.",
+              "en": "Gel polish on hands and toes, with nail and cuticle care and cream. Removal of old polish not included.",
               "fi": "Käsi- ja jalkalakkaus pakettina: kynsien ja kynsinauhojen hoito, rasvaus + kestävä geelilakkaus. Ei sisällä vanhan lakan poistoa/huoltoa.",
-              "vi": "Gói làm móng tay và chân: chăm sóc móng, nhặt da, dưỡng ẩm kèm sơn gel bền đẹp. Chưa bao gồm tháo sơn cũ."
+              "vi": "Sơn gel cả tay và chân, kèm chăm sóc móng, nhặt da và thoa kem. Chưa bao gồm tháo sơn cũ."
             },
             "price": "75€"
           },
@@ -684,8 +684,8 @@ window.AAVA_FALLBACK_CONTENT = {
             "duration": "60 min",
             "title": {
               "en": "Footcare & Nail Polish",
-              "fi": "Footcare & nail polish",
-              "vi": "Chăm sóc chân & Sơn thường"
+              "fi": "Jalkahoito & kynsilakkaus",
+              "vi": "Chăm sóc chân & sơn thường"
             },
             "description": {
               "en": "Bath, callus removal, nail clipping, cuticle and problem-area treatment, cream, plus normal nail polish for hands and feet.",
@@ -703,7 +703,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Hands/Nails",
           "fi": "Kädet/kynnet",
-          "vi": "Tay & Móng"
+          "vi": "Tay & móng"
         },
         "items": [
           {
@@ -715,9 +715,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Sơn gel mới"
             },
             "description": {
-              "en": "Glossy, lasting gel polish on natural nails for up to 3 weeks. Does not include removal of old gel polish.",
-              "fi": "Geelilakkaus antaa upean ja kestävän lakan. Ei sisällä vanhan geelilakkauksen poistoa tai huoltoa.",
-              "vi": "Sơn gel bóng đẹp, bền màu trên móng thật đến 3 tuần. Chưa bao gồm tháo sơn gel cũ."
+              "en": "Gel polish on natural nails that lasts up to 3 weeks. Removal of old gel polish not included.",
+              "fi": "Kestävä geelilakkaus omiin kynsiin jopa 3 viikoksi. Ei sisällä vanhan geelilakkauksen poistoa tai huoltoa.",
+              "vi": "Sơn gel trên móng thật, giữ được đến 3 tuần. Chưa bao gồm tháo sơn gel cũ."
             },
             "price": "35€"
           },
@@ -727,12 +727,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Gel Polish Maintenance (Huolto)",
               "fi": "Geelilakkaus huolto",
-              "vi": "Dặm sơn gel (Huolto)"
+              "vi": "Dặm sơn gel (huolto)"
             },
             "description": {
-              "en": "Lasts up to 3 weeks; includes safe removal of previous gel polish and fresh color.",
-              "fi": "Geelilakkaus antaa upean ja kestävän lakan jopa 3 viikoksi. Sisältää myös vanhan geelilakkauksen poiston.",
-              "vi": "Bền đẹp đến 3 tuần; bao gồm tháo lớp sơn gel cũ an toàn và sơn màu mới."
+              "en": "Lasts up to 3 weeks. Includes removal of the old gel polish and a new color.",
+              "fi": "Kestävä geelilakkaus jopa 3 viikoksi. Sisältää myös vanhan geelilakkauksen poiston.",
+              "vi": "Giữ được đến 3 tuần. Bao gồm tháo lớp sơn gel cũ và sơn màu mới."
             },
             "price": "44€"
           },
@@ -745,9 +745,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Đắp móng gel UV mới"
             },
             "description": {
-              "en": "Sculpted UV gel nail extensions crafted over your natural nails.",
+              "en": "UV gel extensions built over your natural nails.",
               "fi": "Rakennekynnet tehdään omien kynsien päälle kestävällä UV-geelillä.",
-              "vi": "Đắp móng nối gel UV bền chắc, thanh lịch trên nền móng thật của bạn."
+              "vi": "Đắp móng nối gel UV trên nền móng thật."
             },
             "price": "66€"
           },
@@ -757,12 +757,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "UV Gel Nails Maintenance (Huolto)",
               "fi": "Rakennekynnet huolto UV geelillä",
-              "vi": "Dặm móng gel UV (Huolto)"
+              "vi": "Dặm móng gel UV (huolto)"
             },
             "description": {
-              "en": "UV gel strengthening refill for short single-color nails (excludes full removal of old extensions).",
+              "en": "UV gel refill for short single-color nails. Full removal of old extensions not included.",
               "fi": "UV-geelillä kynnen vahvistus ja huolto. Ei sisällä vanhan kynnen poistoa. Koskee lyhyitä yksivärisiä kynsiä.",
-              "vi": "Gia cố và dặm mới móng gel UV áp dụng cho móng ngắn một màu (chưa bao gồm tháo toàn bộ móng cũ)."
+              "vi": "Dặm và gia cố móng gel UV, áp dụng cho móng ngắn một màu (chưa bao gồm tháo toàn bộ móng cũ)."
             },
             "price": "66€"
           },
@@ -771,13 +771,13 @@ window.AAVA_FALLBACK_CONTENT = {
             "duration": "60 min",
             "title": {
               "en": "Acrylic Nails Maintenance (Huolto)",
-              "fi": "Rakennekynnet huolto Akryylillä",
-              "vi": "Dặm móng bột Acrylic (Huolto)"
+              "fi": "Rakennekynnet huolto akryylillä",
+              "vi": "Dặm móng bột acrylic (huolto)"
             },
             "description": {
-              "en": "Acrylic nail refill for short single-color nails (excludes full removal of old extensions).",
+              "en": "Acrylic refill for short single-color nails. Full removal of old extensions not included.",
               "fi": "Akryylikynsien huolto. Ei sisällä vanhan kynnen poistoa. Koskee lyhyitä yksivärisiä kynsiä.",
-              "vi": "Dặm lại móng bột Acrylic cho móng ngắn một màu (chưa bao gồm tháo toàn bộ móng cũ)."
+              "vi": "Dặm lại móng bột acrylic cho móng ngắn một màu (chưa bao gồm tháo toàn bộ móng cũ)."
             },
             "price": "61€"
           },
@@ -790,9 +790,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Chăm sóc móng nhanh"
             },
             "description": {
-              "en": "Cuticle tidying, nail filing and buffing, finished with nourishing hand cream.",
+              "en": "Cuticle tidying, filing and buffing, then hand cream.",
               "fi": "Kynsinauhojen siistiminen, kynsien viilaus ja kiillottaminen, käsivoide.",
-              "vi": "Làm sạch da quanh móng, giũa tạo dáng, đánh bóng móng và thoa kem dưỡng tay."
+              "vi": "Làm sạch da quanh móng, giũa, đánh bóng và thoa kem dưỡng tay."
             },
             "price": "28€"
           },
@@ -807,7 +807,7 @@ window.AAVA_FALLBACK_CONTENT = {
             "description": {
               "en": "Nail filing, cuticle care, hand massage, and regular nail polish.",
               "fi": "Kynsien viilaus, kynsinauhojen siistiminen, hieronta ja lakkaus.",
-              "vi": "Giũa móng, làm sạch da quanh móng, massage tay nhẹ nhàng và sơn thường."
+              "vi": "Giũa móng, làm sạch da quanh móng, massage tay và sơn thường."
             },
             "price": "35€"
           },
@@ -817,12 +817,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Natural Nail Overlay (Builder Gel)",
               "fi": "Oman kynnen vahvistus (Builder gel)",
-              "vi": "Cứng móng tự nhiên (Builder Gel)"
+              "vi": "Làm cứng móng thật (Builder gel)"
             },
             "description": {
-              "en": "Builder gel applied over your natural nail for durable, natural-looking strength without added length.",
-              "fi": "Builder-geeli levitetään oman kynnen päälle vahvistamaan kynttä ilman pidennyksiä. Lopputulos on kestävä ja luonnollinen.",
-              "vi": "Phủ lớp Builder gel lên móng thật giúp móng chắc khỏe, tự nhiên mà không cần nối dài."
+              "en": "Builder gel over your natural nail to make it stronger, without adding length.",
+              "fi": "Builder-geeli oman kynnen päälle vahvistamaan kynttä ilman pidennystä.",
+              "vi": "Phủ một lớp Builder gel lên móng thật cho móng cứng hơn, không nối dài."
             },
             "price": "61€"
           },
@@ -832,12 +832,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Builder Gel Maintenance (Huolto)",
               "fi": "Oman kynnen vahvistus huolto (Builder gel)",
-              "vi": "Dặm Builder Gel (Huolto)"
+              "vi": "Dặm Builder gel (huolto)"
             },
             "description": {
-              "en": "Maintenance of existing builder gel overlay with manicure, optional shortening, and cuticle oil. No added length.",
+              "en": "Maintenance of an existing builder gel overlay, with manicure, shortening if you want it, and cuticle oil. No added length.",
               "fi": "Vanhan geelauksen huolto, sisältää manikyyrin, kynsien lyhentämisen halutessa sekä kynsinauhojen kosteutuksen. Ei lisäpituutta.",
-              "vi": "Dặm lại lớp Builder gel cũ kèm chăm sóc da, cắt ngắn theo ý muốn và dưỡng dầu viền móng. Không nối dài."
+              "vi": "Dặm lại lớp Builder gel cũ, kèm chăm sóc móng, cắt ngắn nếu bạn muốn và dưỡng dầu viền móng. Không nối dài."
             },
             "price": "40€"
           },
@@ -847,12 +847,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Builder Gel / Gel Polish Removal",
               "fi": "Oman kynnen vahvistus poisto (Builder gel)",
-              "vi": "Tháo sơn gel / Builder Gel"
+              "vi": "Tháo sơn gel / Builder gel"
             },
             "description": {
-              "en": "Gentle, safe removal of gel polish or builder gel overlay.",
+              "en": "Careful removal of gel polish or a builder gel overlay.",
               "fi": "Hellävarainen geelilakan tai oman kynnen vahvistuksen poisto.",
-              "vi": "Tháo lớp sơn gel hoặc Builder gel nhẹ nhàng, bảo vệ nền móng thật."
+              "vi": "Tháo sơn gel hoặc lớp Builder gel, làm kỹ để không hại móng thật."
             },
             "price": "25€"
           },
@@ -865,9 +865,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Chăm sóc tay cổ điển"
             },
             "description": {
-              "en": "Nail shaping, cuticle care, relaxing hand massage, and regular nail polish.",
+              "en": "Nail shaping, cuticle care, hand massage and regular nail polish.",
               "fi": "Kynsien viilaus, kynsinauhojen siistiminen, hieronta ja lakkaus.",
-              "vi": "Tạo dáng móng, chăm sóc da quanh móng, massage tay thư giãn và sơn thường."
+              "vi": "Tạo dáng móng, chăm sóc da quanh móng, massage tay và sơn thường."
             },
             "price": "35€"
           },
@@ -877,12 +877,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Spa Manicure",
               "fi": "Spa-käsihoito",
-              "vi": "Chăm sóc tay Spa"
+              "vi": "Chăm sóc tay spa"
             },
             "description": {
-              "en": "Exfoliating hand scrub, massage, rich hand cream, cuticle care, nail shaping, and polish.",
+              "en": "Hand scrub, massage, hand cream, cuticle care, nail shaping and polish.",
               "fi": "Käsien kuorinta, käsihieronta, rasvaus, kynsinauhojen hoito sekä kynsien muotoilu ja lakkaus.",
-              "vi": "Tẩy tế bào chết da tay, massage thư giãn, kem dưỡng ẩm sâu, nhặt da, tạo dáng móng và sơn móng."
+              "vi": "Tẩy tế bào chết da tay, massage, thoa kem dưỡng, nhặt da, tạo dáng móng và sơn móng."
             },
             "price": "49€"
           }
@@ -898,9 +898,9 @@ window.AAVA_FALLBACK_CONTENT = {
           },
           {
             "title": {
-              "en": "Hand-Painted Nail Art (1–2 nails)",
+              "en": "Hand-painted nail art (1–2 nails)",
               "fi": "Piirto 1–2 kynnelle",
-              "vi": "Vẽ móng thủ công (1–2 ngón)"
+              "vi": "Vẽ móng tay (1–2 ngón)"
             },
             "price": "+5€"
           },
@@ -908,7 +908,7 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Cat Eye Magnetic Effect",
               "fi": "Cat Eye",
-              "vi": "Hiệu ứng mắt mèo Cat Eye"
+              "vi": "Hiệu ứng mắt mèo (Cat Eye)"
             },
             "price": "+10€"
           },
@@ -924,7 +924,7 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "French Tips on Extensions",
               "fi": "Rakennekynsien ranskalaiset",
-              "vi": "Vẽ đầu móng French trên móng đắp"
+              "vi": "Đầu móng French trên móng đắp"
             },
             "price": "+15€"
           },
@@ -932,7 +932,7 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Chrome Glaze on Extensions",
               "fi": "Rakennekynsien Chrome",
-              "vi": "Tráng gương Chrome trên móng đắp"
+              "vi": "Tráng gương chrome trên móng đắp"
             },
             "price": "+15€"
           },
@@ -940,7 +940,7 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Extra-Long Extensions (12–17 mm)",
               "fi": "Rakennekynsien pitkät kynnet (12–17 mm)",
-              "vi": "Móng đắp siêu dài (12–17 mm)"
+              "vi": "Móng đắp dài (12–17 mm)"
             },
             "price": "+15€"
           }
@@ -965,9 +965,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage thể thao (60 phút)"
             },
             "description": {
-              "en": "Targeted muscle-stretching and deep-conditioning sports massage (Edenred & ePassi accepted).",
+              "en": "Sports massage that stretches and works the muscles (Edenred & ePassi accepted).",
               "fi": "Urheiluhieronta on erityisesti lihasta venyttävää ja muokkaavaa hierontaa (Edenred & ePassi käy).",
-              "vi": "Massage kéo giãn và phục hồi cơ chuyên sâu (chấp nhận Edenred & ePassi)."
+              "vi": "Massage kéo giãn và làm mềm cơ (nhận Edenred & ePassi)."
             },
             "price": "79€"
           },
@@ -980,9 +980,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage thể thao (90 phút)"
             },
             "description": {
-              "en": "Extended muscle-stretching and deep recovery massage (Edenred & ePassi accepted).",
+              "en": "A longer sports massage that stretches and works the muscles (Edenred & ePassi accepted).",
               "fi": "Urheiluhieronta on erityisesti lihasta venyttävää ja muokkaavaa hierontaa (Edenred & ePassi käy).",
-              "vi": "Liệu trình massage kéo giãn và phục hồi cơ chuyên sâu kéo dài (chấp nhận Edenred & ePassi)."
+              "vi": "Massage kéo giãn và làm mềm cơ, thời gian dài hơn (nhận Edenred & ePassi)."
             },
             "price": "120€"
           },
@@ -995,9 +995,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage thể thao (120 phút)"
             },
             "description": {
-              "en": "Full-body intensive sports massage and deep muscular release (Edenred & ePassi accepted).",
+              "en": "Full-body sports massage for tight muscles (Edenred & ePassi accepted).",
               "fi": "Urheiluhieronta on erityisesti lihasta venyttävää ja muokkaavaa hierontaa (Edenred & ePassi käy).",
-              "vi": "Massage thể thao toàn thân chuyên sâu giúp giải phóng căng cơ tối đa (chấp nhận Edenred & ePassi)."
+              "vi": "Massage thể thao toàn thân cho cơ bị căng (nhận Edenred & ePassi)."
             },
             "price": "149€"
           },
@@ -1010,9 +1010,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage mô sâu dầu cao hổ (60 phút)"
             },
             "description": {
-              "en": "Warming Tiger Balm deep-tissue massage for circulation, recovery, and relaxation.",
+              "en": "Deep-tissue massage with warming Tiger Balm oil, for recovery and relaxation.",
               "fi": "Tiikeribalsamiöljyllä tehtävä syväkudoshieronta palautumiseen ja rentoutumiseen.",
-              "vi": "Massage mô sâu làm ấm bằng tinh dầu cao hổ giúp lưu thông máu, phục hồi cơ và thư giãn."
+              "vi": "Massage mô sâu bằng dầu cao hổ, làm ấm cơ, giúp phục hồi và thư giãn."
             },
             "price": "79€"
           },
@@ -1025,9 +1025,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage mô sâu dầu cao hổ (90 phút)"
             },
             "description": {
-              "en": "Extended warming Tiger Balm deep-tissue session for stiff muscles and relaxation.",
+              "en": "A longer deep-tissue session with warming Tiger Balm oil, for stiff muscles.",
               "fi": "Pidempi tiikeribalsamiöljy-syväkudoshieronta kireiden lihasten avaamiseen ja rentoutukseen.",
-              "vi": "Liệu trình 90 phút làm ấm bằng dầu cao hổ giúp giảm căng cứng cơ và thư giãn sâu."
+              "vi": "Massage mô sâu bằng dầu cao hổ trong 90 phút, cho cơ bị cứng."
             },
             "price": "120€"
           },
@@ -1040,9 +1040,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage mô sâu dầu cao hổ (120 phút)"
             },
             "description": {
-              "en": "Complete two-hour warming Tiger Balm deep-tissue therapy and full-body calm.",
+              "en": "Two hours of deep-tissue massage with warming Tiger Balm oil.",
               "fi": "Kokonaisvaltainen kahden tunnin tiikeribalsamiöljy-syväkudoshieronta.",
-              "vi": "Trọn vẹn 2 giờ trị liệu mô sâu bằng dầu cao hổ ấm giúp cơ thể nhẹ nhõm toàn diện."
+              "vi": "Hai giờ massage mô sâu bằng dầu cao hổ."
             },
             "price": "149€"
           },
@@ -1055,9 +1055,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage đầu, cổ & vai (30 phút)"
             },
             "description": {
-              "en": "Gentle relief for head, face, neck, and shoulder tension to ease work stress and fatigue.",
+              "en": "Eases tension in the head, face, neck and shoulders. Good after a long work day.",
               "fi": "Lievittää pään, kasvojen, niskan ja hartioiden jännitystä sekä vähentää työstressiä ja väsymystä.",
-              "vi": "Thư giãn nhẹ nhàng vùng đầu, mặt, cổ và vai giúp giảm căng thẳng công việc và mệt mỏi."
+              "vi": "Giảm căng ở đầu, mặt, cổ và vai, hợp sau một ngày làm việc dài."
             },
             "price": "45€"
           },
@@ -1070,9 +1070,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage đầu, cổ & vai (45 phút)"
             },
             "description": {
-              "en": "Soothing 45-minute release for scalp, face, neck, and shoulder tightness.",
+              "en": "45 minutes for a tight scalp, face, neck and shoulders.",
               "fi": "Hellävarainen 45 minuutin hoito pään, kasvojen, niskan ja hartioiden jännitysten lievittämiseen.",
-              "vi": "45 phút xoa dịu căng cứng vùng da đầu, mặt, cổ và vai gáy."
+              "vi": "45 phút cho da đầu, mặt, cổ và vai đang căng."
             },
             "price": "59€"
           },
@@ -1085,9 +1085,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage đầu, cổ & vai (60 phút)"
             },
             "description": {
-              "en": "Full hour of restorative head, facial, neck, and shoulder tension release.",
+              "en": "A full hour for tension in the head, face, neck and shoulders.",
               "fi": "Tunnin rentouttava hoito pään, kasvojen, niskan ja hartioiden lihasjännitysten avaamiseen.",
-              "vi": "Trọn một giờ giải tỏa căng thẳng chuyên sâu cho đầu, mặt, cổ và vai."
+              "vi": "Một giờ cho vùng đầu, mặt, cổ và vai."
             },
             "price": "79€"
           },
@@ -1100,9 +1100,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage lưng, vai & cổ (30 phút)"
             },
             "description": {
-              "en": "Stress-releasing kneading and compression techniques across neck, shoulders, and shoulder blades.",
+              "en": "Kneading and pressure on the neck, shoulders and shoulder blades.",
               "fi": "Stressiä vapauttava hieronta syvävaivaavin ja puristavin ottein niskan, hartioiden ja lapaluiden alueelle.",
-              "vi": "Kỹ thuật ấn và day sâu giải tỏa căng thẳng vùng cổ, vai và bả vai."
+              "vi": "Day, ấn vùng cổ, vai và bả vai."
             },
             "price": "55€"
           },
@@ -1115,9 +1115,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage lưng, vai & cổ (45 phút)"
             },
             "description": {
-              "en": "Rhythmic slow and firm techniques targeting stubborn neck, shoulder, and upper-back knots.",
-              "fi": "Rauhoittava ja tehokas 45 minuutin hieronta niskan, hartioiden ja yläselän lihasjumeihin.",
-              "vi": "45 phút kỹ thuật nhịp nhàng và chắc tay giúp tan các nút căng cơ cổ, vai và lưng trên."
+              "en": "Slow, firm massage for knots in the neck, shoulders and upper back.",
+              "fi": "Rauhallinen ja tehokas 45 minuutin hieronta niskan, hartioiden ja yläselän lihasjumeihin.",
+              "vi": "Massage chậm, chắc tay cho các chỗ cơ bị co cứng ở cổ, vai và lưng trên."
             },
             "price": "75€"
           },
@@ -1130,9 +1130,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage lưng, vai & cổ (60 phút)"
             },
             "description": {
-              "en": "Thorough full-hour upper-body decompression across neck, shoulders, shoulder blades, and back.",
+              "en": "A full hour on the neck, shoulders, shoulder blades and back.",
               "fi": "Perusteellinen tunnin hieronta koko selän, lapaluiden, hartioiden ja niskan jännityksille.",
-              "vi": "Trọn một giờ giải phóng căng cơ chuyên sâu toàn vùng cổ, vai, bả vai và lưng."
+              "vi": "Một giờ cho toàn vùng cổ, vai, bả vai và lưng."
             },
             "price": "85€"
           }
@@ -1157,9 +1157,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage Thái 30 phút"
             },
             "description": {
-              "en": "Deep muscular relaxation and targeted pain relief customized to your focus areas.",
+              "en": "General massage for deep muscle relaxation and pain relief. Tell the therapist which areas to focus on.",
               "fi": "Yleinen hieronta, syvä lihasrentoutus ja tehokas kivunlievitys. Kerro hierojalle mitä alueita haluat korostaa.",
-              "vi": "Thư giãn cơ sâu và giảm đau nhức tập trung vào vùng bạn mong muốn."
+              "vi": "Massage thư giãn cơ, giảm đau mỏi. Bạn cho kỹ thuật viên biết muốn tập trung vùng nào."
             },
             "price": "45€"
           },
@@ -1172,9 +1172,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage Thái 45 phút"
             },
             "description": {
-              "en": "Traditional Thai pressure-point and stretching massage tailored to your tension zones.",
+              "en": "Traditional Thai pressure-point and stretching massage. Tell the therapist which areas to focus on.",
               "fi": "Yleinen hieronta, syvä lihasrentoutus ja tehokas kivunlievitys. Kerro hierojalle mitä alueita haluat korostaa.",
-              "vi": "Massage ấn huyệt và kéo giãn kiểu Thái truyền thống tùy chỉnh theo vùng căng mỏi."
+              "vi": "Massage ấn huyệt và kéo giãn kiểu Thái. Bạn cho kỹ thuật viên biết muốn tập trung vùng nào."
             },
             "price": "59€"
           },
@@ -1187,9 +1187,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage Thái 60 phút"
             },
             "description": {
-              "en": "Full-hour traditional Thai massage for deep release, flexibility, and lasting pain relief.",
+              "en": "A full hour of traditional Thai massage for deep relaxation and pain relief.",
               "fi": "Yleinen hieronta, syvä lihasrentoutus ja tehokas kivunlievitys. Kerro hierojalle mitä alueita haluat korostaa.",
-              "vi": "Một giờ massage Thái truyền thống giúp thả lỏng cơ, tăng độ dẻo dai và giảm đau nhức."
+              "vi": "Một giờ massage Thái truyền thống, thư giãn cơ và giảm đau mỏi."
             },
             "price": "79€"
           },
@@ -1202,9 +1202,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage Thái 90 phút"
             },
             "description": {
-              "en": "Unhurried 90-minute full-body Thai therapy focusing on your chosen tension areas.",
+              "en": "90 minutes of full-body Thai massage, focusing on the areas you choose.",
               "fi": "Yleinen hieronta, syvä lihasrentoutus ja tehokas kivunlievitys. Kerro hierojalle mitä alueita haluat korostaa.",
-              "vi": "90 phút trị liệu Thái toàn thân thong thả, tập trung sâu vào các vùng căng mỏi bạn chọn."
+              "vi": "90 phút massage Thái toàn thân, tập trung vào vùng bạn chọn."
             },
             "price": "120€"
           },
@@ -1217,9 +1217,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage chân & bắp chân kiểu Thái 30 phút"
             },
             "description": {
-              "en": "Traditional Thai reflexology massage for tired feet and lower calves.",
+              "en": "Traditional Thai foot massage for tired feet and calves.",
               "fi": "Perinteinen thaimaalainen jalkahieronta, jalkaterät ja pohkeet.",
-              "vi": "Massage bấm huyệt chân kiểu Thái truyền thống cho bàn chân và bắp chân mỏi."
+              "vi": "Massage bấm huyệt chân kiểu Thái cho bàn chân và bắp chân mỏi."
             },
             "price": "45€"
           },
@@ -1232,9 +1232,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage chân & bắp chân kiểu Thái 45 phút"
             },
             "description": {
-              "en": "Traditional Thai foot and calf massage easing soreness and improving circulation.",
+              "en": "Traditional Thai foot and calf massage for sore legs.",
               "fi": "Perinteinen thaimaalainen jalkahieronta, jalkaterät ja pohkeet.",
-              "vi": "Massage bàn chân và bắp chân kiểu Thái giúp dịu đau nhức và tăng tuần hoàn máu."
+              "vi": "Massage bàn chân và bắp chân kiểu Thái cho chân bị nhức mỏi."
             },
             "price": "59€"
           },
@@ -1247,9 +1247,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage chân & bắp chân kiểu Thái 60 phút"
             },
             "description": {
-              "en": "Full-hour restorative Thai foot and calf massage for deeply tired legs.",
+              "en": "A full hour of Thai foot and calf massage for very tired legs.",
               "fi": "Perinteinen thaimaalainen jalkahieronta, jalkaterät ja pohkeet.",
-              "vi": "Một giờ massage phục hồi bàn chân và bắp chân cho đôi chân đi lại nhiều."
+              "vi": "Một giờ massage bàn chân và bắp chân, cho người phải đi đứng nhiều."
             },
             "price": "79€"
           },
@@ -1262,9 +1262,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage chân & bắp chân kiểu Thái 90 phút"
             },
             "description": {
-              "en": "Indulgent 90-minute Thai reflexology and firm lower-leg relaxation treatment.",
+              "en": "90 minutes of Thai foot massage, with firm work on the lower legs.",
               "fi": "Perinteinen thaimaalainen jalkahieronta, jalkaterät ja pohkeet.",
-              "vi": "90 phút bấm huyệt chân kiểu Thái và thư giãn sâu toàn bộ cẳng chân."
+              "vi": "90 phút bấm huyệt chân kiểu Thái, làm kỹ cả cẳng chân."
             },
             "price": "120€"
           },
@@ -1277,9 +1277,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage tinh dầu cổ điển (45 phút)"
             },
             "description": {
-              "en": "Relaxing aromatic oil massage using natural botanical oils to ease fatigue.",
+              "en": "Relaxing massage with natural oils for tiredness.",
               "fi": "Rentouttava hieronta väsymyksen lievittämiseen luonnollisilla hierontaöljyillä.",
-              "vi": "Massage tinh dầu thiên nhiên dịu nhẹ giúp xua tan mệt mỏi."
+              "vi": "Massage bằng tinh dầu thiên nhiên, giúp bớt mệt mỏi."
             },
             "price": "59€"
           },
@@ -1292,9 +1292,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage tinh dầu cổ điển (60 phút)"
             },
             "description": {
-              "en": "Calming 60-minute natural oil massage melting away everyday fatigue and stiffness.",
+              "en": "60 minutes of natural oil massage for everyday tiredness and stiffness.",
               "fi": "Rentouttava tunnin öljyhieronta väsymyksen lievittämiseen luonnollisilla öljyillä.",
-              "vi": "60 phút massage tinh dầu thiên nhiên êm ái làm tan biến căng cứng hằng ngày."
+              "vi": "60 phút massage tinh dầu thiên nhiên cho cơ thể mỏi và cứng sau ngày dài."
             },
             "price": "69€"
           },
@@ -1307,9 +1307,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage tinh dầu cổ điển (90 phút)"
             },
             "description": {
-              "en": "Extended 90-minute natural oil massage for deep calm and total restoration.",
+              "en": "A long 90-minute relaxing massage with natural oils.",
               "fi": "Pitkä 90 minuutin rentouttava hieronta luonnollisilla öljyillä.",
-              "vi": "90 phút massage tinh dầu thiên nhiên giúp thư giãn sâu và tái tạo năng lượng."
+              "vi": "90 phút massage tinh dầu thiên nhiên, thư giãn lâu hơn."
             },
             "price": "89€"
           }
@@ -1331,12 +1331,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Vietnamese Full-Body Massage 60 min",
               "fi": "Vietnamilainen kokovartalohieronta 60 minuuttia",
-              "vi": "Massage toàn thân kiểu Việt Nam 60 phút"
+              "vi": "Massage toàn thân kiểu Việt 60 phút"
             },
             "description": {
-              "en": "Gentle, flowing full-body relaxation and stress reduction.",
+              "en": "Gentle full-body massage for relaxation and stress.",
               "fi": "Lempeä rentoutus ja stressin vähentäminen.",
-              "vi": "Thư giãn toàn thân êm dịu, nhẹ nhàng giúp giảm căng thẳng hiệu quả."
+              "vi": "Massage toàn thân nhẹ nhàng, giúp thư giãn và bớt căng thẳng."
             },
             "price": "79€"
           },
@@ -1346,12 +1346,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Vietnamese Full-Body Massage 75 min",
               "fi": "Vietnamilainen kokovartalohieronta 75 minuuttia",
-              "vi": "Massage toàn thân kiểu Việt Nam 75 phút"
+              "vi": "Massage toàn thân kiểu Việt 75 phút"
             },
             "description": {
-              "en": "Unhurried 75-minute Vietnamese full-body massage for calm and stress relief.",
+              "en": "75 minutes of gentle Vietnamese full-body massage.",
               "fi": "Lempeä rentoutus ja stressin vähentäminen.",
-              "vi": "75 phút massage toàn thân kiểu Việt Nam nhẹ nhàng, xua tan áp lực."
+              "vi": "75 phút massage toàn thân kiểu Việt, nhẹ nhàng."
             },
             "price": "90€"
           },
@@ -1361,12 +1361,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Vietnamese Full-Body Massage 90 min",
               "fi": "Vietnamilainen kokovartalohieronta 90 minuuttia",
-              "vi": "Massage toàn thân kiểu Việt Nam 90 phút"
+              "vi": "Massage toàn thân kiểu Việt 90 phút"
             },
             "description": {
-              "en": "Deeply restful 90-minute signature Vietnamese full-body ritual.",
+              "en": "90 minutes of Vietnamese full-body massage.",
               "fi": "Lempeä rentoutus ja stressin vähentäminen.",
-              "vi": "90 phút thư giãn toàn thân đặc trưng kiểu Việt Nam cho giấc ngủ ngon và tinh thần thoải mái."
+              "vi": "90 phút massage toàn thân kiểu Việt."
             },
             "price": "110€"
           },
@@ -1376,12 +1376,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Traditional Massage 1 Focus Area (30 min)",
               "fi": "Perinteinen hieronta 1 kohdealue (30 min)",
-              "vi": "Massage truyền thống 1 vùng tập trung (30 phút)"
+              "vi": "Massage truyền thống 1 vùng (30 phút)"
             },
             "description": {
-              "en": "Focused 30-minute traditional massage for one chosen area of tension.",
+              "en": "30 minutes of traditional massage on one area you choose.",
               "fi": "Kohdennettu 30 minuutin perinteinen hieronta yhdelle valitsemallesi alueelle.",
-              "vi": "30 phút massage truyền thống tập trung đúng một vùng cơ đang căng mỏi."
+              "vi": "30 phút massage truyền thống cho một vùng bạn chọn."
             },
             "price": "45€"
           },
@@ -1391,12 +1391,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Traditional Massage 2 Focus Areas (45 min)",
               "fi": "Perinteinen hieronta 2 kohdealue (45 min)",
-              "vi": "Massage truyền thống 2 vùng tập trung (45 phút)"
+              "vi": "Massage truyền thống 2 vùng (45 phút)"
             },
             "description": {
-              "en": "Focused 45-minute traditional massage covering two tension zones.",
+              "en": "45 minutes of traditional massage on two areas you choose.",
               "fi": "Kohdennettu 45 minuutin perinteinen hieronta kahdelle valitsemallesi alueelle.",
-              "vi": "45 phút massage truyền thống chăm sóc chuyên sâu cho hai vùng căng mỏi bạn chọn."
+              "vi": "45 phút massage truyền thống cho hai vùng bạn chọn."
             },
             "price": "55€"
           },
@@ -1409,9 +1409,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage cổ vai gáy 30 phút"
             },
             "description": {
-              "en": "Targeted shoulder and neck massage especially helpful for desk and computer work.",
+              "en": "Shoulder and neck massage, especially for people who sit at a computer all day.",
               "fi": "Olkapää-, niska- ja hartialueen hieronta etenkin päätetyötä tekeville.",
-              "vi": "Massage tập trung vùng cổ và vai gáy, đặc biệt phù hợp với người làm việc máy tính."
+              "vi": "Massage vùng cổ, vai gáy, hợp với người ngồi máy tính nhiều."
             },
             "price": "45€"
           },
@@ -1424,9 +1424,9 @@ window.AAVA_FALLBACK_CONTENT = {
               "vi": "Massage cổ vai gáy 45 phút"
             },
             "description": {
-              "en": "Extended 45-minute shoulder, neck, and upper-back relief for office tension.",
+              "en": "45 minutes on the shoulders, neck and upper back, for desk-work tension.",
               "fi": "Olkapää-, niska- ja hartialueen hieronta etenkin päätetyötä tekeville.",
-              "vi": "45 phút giải tỏa căng mỏi vùng vai, cổ và lưng trên cho dân văn phòng."
+              "vi": "45 phút cho vai, cổ và lưng trên, hợp với dân văn phòng."
             },
             "price": "59€"
           }
@@ -1439,7 +1439,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Relaxing Hair & Scalp Care",
           "fi": "Rentouttava hius- ja päänahan hoito",
-          "vi": "Gội đầu dưỡng sinh Head Spa"
+          "vi": "Gội đầu dưỡng sinh (Head Spa)"
         },
         "items": [
           {
@@ -1448,12 +1448,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Head Spa Classic (45 min)",
               "fi": "Head Spa Classic 45 min",
-              "vi": "Gội đầu dưỡng sinh Head Spa Classic (45 phút)"
+              "vi": "Gội đầu dưỡng sinh Classic (45 phút)"
             },
             "description": {
-              "en": "Relaxing foundational scalp care: soothing hair wash and gentle scalp massage.",
+              "en": "Basic relaxing scalp care: hair wash and a light scalp massage.",
               "fi": "Perus rentouttava päänahan hoito: hiustenpesu ja kevyt hieronta.",
-              "vi": "Chăm sóc da đầu thư giãn cơ bản: gội sạch dịu nhẹ kết hợp massage da đầu êm ái."
+              "vi": "Gói cơ bản: gội đầu và massage da đầu nhẹ."
             },
             "price": "48€"
           },
@@ -1463,12 +1463,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Head Spa Deluxe (60 min)",
               "fi": "Head Spa Deluxe 60 min",
-              "vi": "Gội đầu dưỡng sinh Head Spa Deluxe (60 phút)"
+              "vi": "Gội đầu dưỡng sinh Deluxe (60 phút)"
             },
             "description": {
-              "en": "Deeper ritual: hair wash, scalp, neck, shoulder & upper-body massage, nourishing hair mask, and facial mask.",
+              "en": "Hair wash, massage for the scalp, neck, shoulders and upper body, a hair mask and a face mask.",
               "fi": "Syvempi hoito: hiustenpesu, päänahan sekä niska-hartiaseudun ja ylävartalon hieronta, hiusnaamio ja kasvonaamio.",
-              "vi": "Liệu trình chuyên sâu: gội đầu, massage da đầu, cổ vai gáy & thân trên, ủ tóc dưỡng ẩm và đắp mặt nạ."
+              "vi": "Gội đầu, massage da đầu, cổ vai gáy và thân trên, ủ tóc và đắp mặt nạ."
             },
             "price": "64€"
           },
@@ -1478,12 +1478,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Head Spa Diamond (90 min)",
               "fi": "Head Spa Diamond 90 min",
-              "vi": "Gội đầu dưỡng sinh Head Spa Diamond (90 phút)"
+              "vi": "Gội đầu dưỡng sinh Diamond (90 phút)"
             },
             "description": {
-              "en": "Luxury ritual: aromatic oil scalp & upper-body massage, deep-cleansing wash, intensive hair & facial mask, plus blow-dry.",
-              "fi": "Ylellinen hoito: kokonaisvaltainen päänahan ja ylävartalon hieronta aromaattisilla öljyillä, syväpuhdistava pesu, tehohoito hiuksille, kasvonaamio sekä hiusten kuivaus.",
-              "vi": "Liệu trình cao cấp: massage tinh dầu thơm vùng đầu & thân trên, gội sạch sâu, ủ phục hồi tóc, đắp mặt nạ và sấy tạo kiểu."
+              "en": "Scalp and upper-body massage with aromatic oils, a deep-cleansing wash, an intensive hair mask and face mask, and a blow-dry.",
+              "fi": "Päänahan ja ylävartalon hieronta aromaattisilla öljyillä, syväpuhdistava pesu, hius- ja kasvonaamio sekä hiusten kuivaus.",
+              "vi": "Massage tinh dầu vùng đầu và thân trên, gội sạch sâu, ủ tóc, đắp mặt nạ và sấy tóc."
             },
             "price": "87€"
           }
@@ -1496,7 +1496,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Trainee Treatments",
           "fi": "Harjoittelijahoidot",
-          "vi": "Dịch vụ học viên"
+          "vi": "Dịch vụ do học viên làm"
         },
         "items": [
           {
@@ -1505,12 +1505,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "New Gel Nails (Trainee)",
               "fi": "Geelikynnet uudet (Harjoittelija)",
-              "vi": "Đắp móng gel mới (Học viên)"
+              "vi": "Đắp móng gel mới (học viên)"
             },
             "description": {
-              "en": "Full gel nail set performed by a supervised trainee at a reduced rate with extra time.",
+              "en": "A full set of gel nails done by a supervised trainee. Lower price, more time.",
               "fi": "Ohjatun harjoittelijan tekemät uudet geelikynnet alennettuun hintaan rauhallisella ajalla.",
-              "vi": "Bộ móng gel trọn gói do học viên thực hiện dưới sự giám sát trực tiếp, giá ưu đãi và thời gian thoải mái."
+              "vi": "Bộ móng gel do học viên làm, có người giám sát. Giá thấp hơn, làm lâu hơn một chút."
             },
             "price": "27€"
           },
@@ -1520,12 +1520,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Gel Nails Hands & Toes (Trainee)",
               "fi": "Geelikynnet kädet ja jalat (Harjoittelija)",
-              "vi": "Sơn gel tay & chân (Học viên)"
+              "vi": "Sơn gel tay & chân (học viên)"
             },
             "description": {
-              "en": "Complete gel polish combo for hands and feet performed by a supervised trainee.",
+              "en": "Gel polish on hands and toes, done by a supervised trainee.",
               "fi": "Käsien ja jalkojen geelikynsipaketti ohjatun harjoittelijan tekemänä.",
-              "vi": "Gói sơn gel tay và chân do học viên thực hiện dưới sự hướng dẫn tận tình."
+              "vi": "Sơn gel tay và chân do học viên làm, có người giám sát."
             },
             "price": "50€"
           },
@@ -1535,12 +1535,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Spa Pedicure 30 min (Trainee)",
               "fi": "Spa-jalkahoito 30 min (Harjoittelija)",
-              "vi": "Chăm sóc chân Spa 30 phút (Học viên)"
+              "vi": "Chăm sóc chân spa 30 phút (học viên)"
             },
             "description": {
-              "en": "Supervised trainee foot spa treatment to cleanse, exfoliate, hydrate, and relax tired feet.",
+              "en": "30-minute foot spa by a supervised trainee: cleansing, scrub, moisturizing and relaxation.",
               "fi": "Ohjatun harjoittelijan tekemä 30 minuutin puhdistava, kuoriva ja rentouttava jalkahoito.",
-              "vi": "Liệu trình chăm sóc chân 30 phút làm sạch, tẩy tế bào chết, dưỡng ẩm và thư giãn do học viên thực hiện."
+              "vi": "30 phút chăm sóc chân do học viên làm: làm sạch, tẩy tế bào chết, dưỡng ẩm."
             },
             "price": "30€"
           },
@@ -1550,12 +1550,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Spa Pedicure 60 min (Trainee)",
               "fi": "Spa-jalkahoito 60 min (Harjoittelija)",
-              "vi": "Chăm sóc chân Spa 60 phút (Học viên)"
+              "vi": "Chăm sóc chân spa 60 phút (học viên)"
             },
             "description": {
-              "en": "Full 60-minute supervised trainee foot spa with scrub, hydration, and soothing foot care.",
-              "fi": "Täysi 60 minuutin Spa-jalkahoito ohjatun harjoittelijan tekemänä.",
-              "vi": "Liệu trình chăm sóc chân Spa trọn vẹn 60 phút do học viên thực hiện dưới sự giám sát."
+              "en": "60-minute foot spa with scrub and moisturizing, by a supervised trainee.",
+              "fi": "60 minuutin spa-jalkahoito ohjatun harjoittelijan tekemänä.",
+              "vi": "60 phút chăm sóc chân spa, tẩy tế bào chết và dưỡng ẩm, do học viên làm có người giám sát."
             },
             "price": "49€"
           },
@@ -1565,12 +1565,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Thai Massage 45 min (Trainee)",
               "fi": "Thaihieronta 45 min (Harjoittelija)",
-              "vi": "Massage Thái 45 phút (Học viên)"
+              "vi": "Massage Thái 45 phút (học viên)"
             },
             "description": {
-              "en": "Gentle relaxation and stress-reducing Thai massage performed by a supervised trainee.",
+              "en": "Gentle, relaxing Thai massage by a supervised trainee.",
               "fi": "Lempeä rentouttava 45 minuutin thaihieronta harjoittelijahintaan.",
-              "vi": "45 phút massage Thái thư giãn nhẹ nhàng, giảm căng thẳng với mức giá học viên."
+              "vi": "45 phút massage Thái nhẹ nhàng, giá học viên."
             },
             "price": "29€"
           },
@@ -1580,12 +1580,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Thai Massage 60 min (Trainee)",
               "fi": "Thaihieronta 60 min (Harjoittelija)",
-              "vi": "Massage Thái 60 phút (Học viên)"
+              "vi": "Massage Thái 60 phút (học viên)"
             },
             "description": {
-              "en": "Full-hour gentle relaxation and stress-relief Thai massage at trainee pricing.",
+              "en": "A full hour of gentle Thai massage at the trainee price.",
               "fi": "Tunnin lempeä rentouttava thaihieronta harjoittelijahintaan.",
-              "vi": "Một giờ massage Thái thư giãn êm dịu với mức giá học viên ưu đãi."
+              "vi": "Một giờ massage Thái nhẹ nhàng, giá học viên."
             },
             "price": "35€"
           },
@@ -1595,12 +1595,12 @@ window.AAVA_FALLBACK_CONTENT = {
             "title": {
               "en": "Thai Massage 75 min (Trainee)",
               "fi": "Thaihieronta 75 min (Harjoittelija)",
-              "vi": "Massage Thái 75 phút (Học viên)"
+              "vi": "Massage Thái 75 phút (học viên)"
             },
             "description": {
-              "en": "Extended 75-minute relaxing Thai massage performed by a supervised trainee.",
+              "en": "75 minutes of relaxing Thai massage by a supervised trainee.",
               "fi": "Pidempi 75 minuutin rentouttava thaihieronta harjoittelijahintaan.",
-              "vi": "75 phút massage Thái thư giãn kéo dài do học viên thực hiện dưới sự giám sát."
+              "vi": "75 phút massage Thái do học viên làm, có người giám sát."
             },
             "price": "50€"
           }
@@ -1614,19 +1614,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "nails",
         "image": "/assets/images/nails/nail-sheer-rose.jpg",
         "imageAlt": {
-          "en": "Glossy sheer milky-rose almond gel nail extensions resting on warm linen beside a blush garden rose",
+          "en": "Sheer milky-rose almond gel extensions on linen next to a pink garden rose",
           "fi": "Kiiltävät maitoroosat mantelinmuotoiset geelikynnet pellavalla roosan ruusun vieressä",
-          "vi": "Bộ móng gel UV dáng hạnh nhân hồng sữa bóng mượt đặt trên vải lanh cạnh đóa hồng phấn"
+          "vi": "Bộ móng gel UV dáng hạnh nhân màu hồng sữa đặt trên vải lanh, cạnh một bông hồng phấn"
         },
         "title": {
           "en": "Sheer Milky-Rose UV Gel",
           "fi": "Maitoroosa UV-geelikynsi",
-          "vi": "Móng gel UV hồng sữa dáng hạnh nhân"
+          "vi": "Móng gel UV hồng sữa, dáng hạnh nhân"
         },
         "caption": {
-          "en": "UV gel sculpted cleanly over natural nails into a soft almond shape with tidy cuticle care.",
+          "en": "UV gel built over natural nails in a soft almond shape, with neat cuticles.",
           "fi": "Omien kynsien päälle tehty siisti maitoroosa UV-geelikynsi ja viimeistellyt kynsinauhat.",
-          "vi": "Đắp gel UV thanh mảnh trên móng thật theo dáng hạnh nhân mềm mại kèm chăm sóc da kỹ lưỡng."
+          "vi": "Đắp gel UV trên móng thật, dáng hạnh nhân, da quanh móng được làm gọn."
         },
         "price": "66€"
       },
@@ -1636,19 +1636,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "nails",
         "image": "/assets/images/nails/nail-micro-french.jpg",
         "imageAlt": {
-          "en": "Minimalist micro-French gel manicure holding a fresh sprig of silver-green eucalyptus",
+          "en": "Thin micro-French gel manicure holding a sprig of eucalyptus",
           "fi": "Minimalistinen ranskalainen kestolakkaus tuoreen eukalyptuksen oksan kanssa",
-          "vi": "Mẫu sơn gel đầu móng French siêu mảnh tối giản cầm cành bạch đàn xanh bạc"
+          "vi": "Móng sơn gel đầu French mảnh, tay cầm cành bạch đàn"
         },
         "title": {
-          "en": "Nordic Micro-French Gel Polish",
-          "fi": "Hienostunut ranskalainen geelilakkaus",
-          "vi": "Sơn gel French đầu móng siêu mảnh"
+          "en": "Micro-French Gel Polish",
+          "fi": "Ohut ranskalainen geelilakkaus",
+          "vi": "Sơn gel đầu French mảnh"
         },
         "caption": {
-          "en": "Clean sheer blush base with crisp ivory micro-tips lasting up to 3 weeks (Huolto 44€ · French add-on +15€).",
+          "en": "Sheer pink base with thin ivory tips, lasts up to 3 weeks (Maintenance 44€ · French add-on +15€).",
           "fi": "Luonnollinen pohja ja siro valkoinen kärki jopa kolmeksi viikoksi (Huolto 44€ · Ranskalaiset +15€).",
-          "vi": "Nền hồng phấn trong trẻo cùng đầu móng trắng ngà thanh lịch, bền màu đến 3 tuần (Dặm 44€ · French +15€)."
+          "vi": "Nền hồng nhạt, đầu móng trắng ngà mảnh, giữ được đến 3 tuần (dặm 44€ · thêm French +15€)."
         },
         "price": "35€ - 44€"
       },
@@ -1658,19 +1658,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "nails",
         "image": "/assets/images/nails/nail-berry-kahvi.jpg",
         "imageAlt": {
-          "en": "Glossy deep berry-rose burgundy gel manicure cradling a stoneware cup of dark coffee by candlelight",
+          "en": "Glossy dark berry gel manicure around a stoneware cup of coffee by candlelight",
           "fi": "Kiiltävä tumma marjanpunainen kestolakkaus keraamisen kahvikupin ympärillä kynttilänvalossa",
-          "vi": "Đôi tay sơn gel đỏ rượu bóng đẹp ôm tách cà phê nóng dưới ánh nến"
+          "vi": "Đôi tay sơn gel đỏ rượu cầm tách cà phê nóng dưới ánh nến"
         },
         "title": {
-          "en": "Winter Berry Gel Polish & Kahvi",
+          "en": "Winter Berry Gel Polish",
           "fi": "Talven marjanpunainen geelilakkaus",
-          "vi": "Sơn gel đỏ rượu mùa đông & Cà phê ấm"
+          "vi": "Sơn gel đỏ rượu mùa đông"
         },
         "caption": {
-          "en": "Rich berry-burgundy gel polish paired with warm freshly brewed kahvi (New 35€ · Refill 44€).",
-          "fi": "Täyteläinen marjanpunainen geelilakkaus lämpimän kahvikupposen äärellä (Uudet 35€ · Huolto 44€).",
-          "vi": "Sắc đỏ mận chín sang trọng thưởng thức cùng tách cà phê nóng mới pha (Làm mới 35€ · Dặm 44€)."
+          "en": "Dark berry gel polish (New 35€ · Maintenance 44€).",
+          "fi": "Tumma marjanpunainen geelilakkaus (Uudet 35€ · Huolto 44€).",
+          "vi": "Sơn gel màu đỏ mận (làm mới 35€ · dặm 44€)."
         },
         "price": "35€ - 44€"
       },
@@ -1680,19 +1680,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "nails",
         "image": "/assets/images/nails/nail-pearl-glaze.jpg",
         "imageAlt": {
-          "en": "Luminous glazed-pearl champagne gel extensions beside a linen towel and amber botanical cuticle oil",
+          "en": "Pearly champagne gel extensions next to a linen towel and a bottle of cuticle oil",
           "fi": "Helmiäishohtoiset samppanjan sävyiset geelikynnet pellavapyyhkeen ja kynsinauhaöljyn vieressä",
-          "vi": "Bộ móng gel nối ánh ngọc trai sâm-panh cạnh khăn lanh và dầu dưỡng viền móng"
+          "vi": "Bộ móng gel nối ánh ngọc trai màu sâm panh, cạnh khăn lanh và lọ dầu dưỡng viền móng"
         },
         "title": {
           "en": "Glazed Pearl UV Extensions",
           "fi": "Helmiäishohtoiset UV-rakennekynnet",
-          "vi": "Móng gel UV ánh ngọc trai Glazed Pearl"
+          "vi": "Móng gel UV ánh ngọc trai"
         },
         "caption": {
-          "en": "Satin-pearl UV gel extensions or Chrome / Cat Eye glaze finished with nourishing oil.",
+          "en": "Pearly UV gel extensions, or a chrome or cat-eye finish, with cuticle oil.",
           "fi": "Kuulas helmiäishohde UV-geelillä tai Chrome- / Cat Eye -viimeistelyllä sekä kynsinauhaöljyllä.",
-          "vi": "Móng nối gel UV phủ ánh ngọc trai, Chrome hoặc mắt mèo Cat Eye hoàn thiện cùng dầu dưỡng."
+          "vi": "Móng nối gel UV ánh ngọc trai, hoặc tráng chrome, mắt mèo, hoàn thiện bằng dầu dưỡng."
         },
         "price": "66€"
       },
@@ -1702,19 +1702,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "nails",
         "image": "/assets/images/nails/nail-spa-pedicure.jpg",
         "imageAlt": {
-          "en": "Steaming ceramic foot bath filled with eucalyptus leaves and blush rose petals beside folded waffle linen towels",
+          "en": "Ceramic foot bath with eucalyptus leaves and rose petals, next to folded linen towels",
           "fi": "Lämmin keraaminen jalkakylpy eukalyptuksen lehdillä ja ruusun terälehdillä pyyhkeiden vieressä",
-          "vi": "Bồn ngâm chân gốm ấm thả lá bạch đàn và cánh hoa hồng cạnh khăn vải lanh"
+          "vi": "Bồn ngâm chân bằng gốm thả lá bạch đàn và cánh hoa hồng, cạnh khăn vải lanh"
         },
         "title": {
           "en": "Spa Pedicure & Gel Package",
           "fi": "Spa-jalkahoito & geelilakkaus",
-          "vi": "Chăm sóc chân Spa & Gói sơn gel"
+          "vi": "Chăm sóc chân spa & gói sơn gel"
         },
         "caption": {
-          "en": "Soothing bath, scrub, callus care & foot massage (Spa 55€ · Pedicure + Gel 65€ · Basic 40€).",
+          "en": "Foot bath, scrub, callus care and foot massage (Spa 55€ · Pedicure + gel 65€ · Basic 40€).",
           "fi": "Kylpy, kuorinta, kovettumien poisto & jalkahieronta (Spa 55€ · Geelilakalla 65€ · Perus 40€).",
-          "vi": "Ngâm chân ấm, tẩy tế bào chết, chà gót & massage chân (Spa 55€ · Kèm sơn gel 65€ · Cơ bản 40€)."
+          "vi": "Ngâm chân, tẩy tế bào chết, chà gót và massage chân (spa 55€ · kèm sơn gel 65€ · cơ bản 40€)."
         },
         "price": "40€ - 65€"
       },
@@ -1724,19 +1724,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "spa",
         "image": "/assets/images/nails/nail-studio-corner.jpg",
         "imageAlt": {
-          "en": "Warm oak manicure table at twilight with linen armrest, white ranunculus, and soft table lamp",
+          "en": "Oak manicure table in the evening with a linen armrest, white ranunculus and a table lamp",
           "fi": "Tunnelmallinen puinen kynsistudiopöytä hämärän aikaan kukkien ja lämpimän valaisimen loisteessa",
-          "vi": "Bàn làm móng gỗ sồi ấm áp buổi tối với gối lanh, hoa mao lương trắng và ánh đèn dịu"
+          "vi": "Bàn làm móng gỗ sồi buổi tối, có gối kê tay vải lanh, hoa mao lương trắng và đèn bàn"
         },
         "title": {
           "en": "Hands & Toes Combo + Head Spa",
           "fi": "Käsi- & jalkalakkaus sekä Head Spa",
-          "vi": "Combo sơn gel Tay–Chân & Head Spa"
+          "vi": "Combo sơn gel tay & chân, gội đầu dưỡng sinh"
         },
         "caption": {
-          "en": "Hands & toes gel package (75€) or relaxing Head Spa scalp ritual (Classic 48€ · Deluxe 64€ · Diamond 87€).",
+          "en": "Gel polish on hands and toes (75€), or a Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€).",
           "fi": "Käsien & varpaiden geelilakkauspaketti (75€) tai rentouttava Head Spa (48€–87€).",
-          "vi": "Gói sơn gel tay & chân (75€) hoặc gội đầu dưỡng sinh Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€)."
+          "vi": "Gói sơn gel tay và chân (75€), hoặc gội đầu dưỡng sinh Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€)."
         },
         "price": "48€ - 87€"
       },
@@ -1746,19 +1746,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "nails",
         "image": "/assets/images/nails/nails-spa-kahvi.jpg",
         "imageAlt": {
-          "en": "Sheer natural pink manicured hands holding a warm ceramic cup of coffee beside eucalyptus",
+          "en": "Natural pink manicured hands holding a ceramic cup of coffee next to eucalyptus",
           "fi": "Luonnollisen vaaleanpunaiset geelikynnet lämpimän kahvikupin ja eukalyptuksen äärellä",
-          "vi": "Đôi tay sơn gel hồng tự nhiên cầm tách cà phê gốm ấm bên cành bạch đàn"
+          "vi": "Đôi tay sơn gel hồng tự nhiên cầm tách cà phê gốm, cạnh cành bạch đàn"
         },
         "title": {
           "en": "Quick, Builder Gel & Spa Manicure",
           "fi": "Pikamanikyyri, Builder gel & Spa-käsihoito",
-          "vi": "Chăm sóc nhanh, Builder Gel & Spa tay"
+          "vi": "Làm móng nhanh, Builder gel & spa tay"
         },
         "caption": {
-          "en": "Quick manicure (28€), classic hand care (35€), Spa Manicure (49€), or Builder Gel overlay (61€).",
+          "en": "Quick manicure (28€), classic hand care (35€), spa manicure (49€) or builder gel overlay (61€).",
           "fi": "Pikamanikyyri (28€), perusmanikyyri (35€), Spa-käsihoito (49€) tai Builder gel -vahvistus (61€).",
-          "vi": "Làm móng nhanh (28€), chăm sóc tay (35€), Spa tay (49€) hoặc phủ cứng móng Builder Gel (61€)."
+          "vi": "Làm móng nhanh (28€), chăm sóc tay (35€), spa tay (49€) hoặc làm cứng móng bằng Builder gel (61€)."
         },
         "price": "28€ - 61€"
       },
@@ -1768,19 +1768,19 @@ window.AAVA_FALLBACK_CONTENT = {
         "serviceOption": "spa",
         "image": "/assets/images/studio/spa-massage-room.jpg",
         "imageAlt": {
-          "en": "Calm Scandinavian spa room with folded grey linen towels, botanical aroma oil, massage stones, and eucalyptus",
+          "en": "Spa room with folded grey linen towels, aroma oil, massage stones and eucalyptus",
           "fi": "Rauhallinen skandinaavinen hierontahuone pellavapyyhkeineen, hierontaöljyineen ja lämpimine kivineen",
-          "vi": "Phòng spa Bắc Âu yên tĩnh với khăn xám, tinh dầu thảo mộc, đá nóng và bạch đàn"
+          "vi": "Phòng spa với khăn xám, tinh dầu thảo mộc, đá massage và bạch đàn"
         },
         "title": {
           "en": "Sports, Thai & Vietnamese Massage",
           "fi": "Urheilu-, thai- & vietnamilainen hieronta",
-          "vi": "Massage Thể thao, Thái & Việt Nam"
+          "vi": "Massage thể thao, Thái & kiểu Việt"
         },
         "caption": {
-          "en": "Sports & Tiger Balm (79€+), Thai & Foot (45€+), Vietnamese full-body (79€+) · Edenred & ePassi accepted.",
+          "en": "Sports & Tiger Balm (from 79€), Thai & foot (from 45€), Vietnamese full-body (from 79€) · Edenred & ePassi accepted.",
           "fi": "Urheilu- ja tiikeribalsamihieronta (79€+), thai- & jalkahieronta (45€+), vietnamilainen (79€+) · Edenred & ePassi.",
-          "vi": "Thể thao & dầu cao hổ (từ 79€), Thái & chân (từ 45€), Việt Nam toàn thân (từ 79€) · Nhận Edenred & ePassi."
+          "vi": "Thể thao & dầu cao hổ (từ 79€), Thái & chân (từ 45€), toàn thân kiểu Việt (từ 79€) · Nhận Edenred & ePassi."
         },
         "price": "45€ - 149€"
       }
@@ -1803,7 +1803,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Tulip Bundle (25€)",
           "fi": "Tulppaanit (25€)",
-          "vi": "Bó hoa Tulip (25€)"
+          "vi": "Bó tulip (25€)"
         }
       },
       {
@@ -1812,7 +1812,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Grand Bouquet (45€)",
           "fi": "Juhlakimppu (45€)",
-          "vi": "Bó hoa tiệc lớn (45€)"
+          "vi": "Bó hoa lớn (45€)"
         }
       }
     ],
@@ -1824,7 +1824,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Spa Pedicure (55€)",
           "fi": "Spa-jalkahoito (55€)",
-          "vi": "Chăm sóc chân Spa (55€)"
+          "vi": "Chăm sóc chân spa (55€)"
         }
       },
       {
@@ -1854,7 +1854,7 @@ window.AAVA_FALLBACK_CONTENT = {
         "label": {
           "en": "Head Spa (48€)",
           "fi": "Head Spa (48€)",
-          "vi": "Gội đầu dưỡng sinh Head Spa (48€)"
+          "vi": "Gội đầu dưỡng sinh (Head Spa) (48€)"
         }
       },
       {
@@ -1872,9 +1872,9 @@ window.AAVA_FALLBACK_CONTENT = {
   "story": {
     "image": "/assets/images/studio/boutique-story.jpg",
     "imageAlt": {
-      "en": "Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign",
+      "en": "Inside Aava Floristi & Spa: birch plant shelves, flower buckets, a white waving cat on the counter and a pink Floristi wall sign",
       "fi": "Aava Floristi & Span valoisa myymälä: viherkasvihyllyt, tuoreita kukkaämpäreitä, valkoinen onnenkissa tiskillä ja pinkki Floristi-valokyltti",
-      "vi": "Không gian ngập tràn ánh sáng của Aava Floristi & Spa với kệ cây xanh, xô hoa tươi, mèo thần tài trên quầy và biển đèn Floristi màu hồng"
+      "vi": "Bên trong Aava Floristi & Spa: kệ cây xanh, xô hoa tươi, mèo thần tài trắng trên quầy và biển đèn Floristi màu hồng"
     }
   }
 };

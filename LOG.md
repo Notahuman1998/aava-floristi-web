@@ -6,6 +6,12 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Vietnamese font fix and humanized copy in EN / FI / VI (`task/vi-font-and-copy`)
+- Vietnamese text no longer mixes fonts inside words. Added Brygada 1918's Vietnamese subset, and VI body text now uses Be Vietnam Pro (documented in `DESIGN.md`). EN and FI fonts are unchanged.
+- Rewrote 272 of 423 site texts with the humanizer checklist: removed em dashes, sales words and literal translations from English. Vietnamese uses the friendly "tiệm / bạn" voice. Fixed "bó tay" (10×), which means "I give up" in Vietnamese.
+- Coffee is no longer described as free or "included" (waiting for the client to confirm). Parking is still "free".
+- Prices, durations, service names, address, hours and offer rules are unchanged. Updated page titles and meta descriptions, and regenerated `content-fallback.js` from `data/*.json`.
+
 ### Remove Netlify leftovers and old branches (`task/remove-netlify`)
 - Hosting is Cloudflare Workers only. Removed the last Netlify mentions from `PRODUCT.md` and `.gitignore`. Older entries below stay as history.
 - Deleted old branches (`master`, `redesign`, `redesign-v2`, `redesign-v3`, `cloudflare-migration`). All of their work is already in `redesign-v5`. Kept `redesign-v4` (booking system, for later) and made `redesign-v5` the GitHub default branch.

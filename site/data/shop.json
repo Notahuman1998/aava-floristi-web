@@ -21,7 +21,7 @@
   "addressHint": {
     "en": "Puistola station square (Puistori) · Free parking · Buy flowers in-store or via WhatsApp · Book nails & spa on Timma.",
     "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Kukat myymälästä tai WhatsAppilla · Hoidot Timmasta.",
-    "vi": "Quảng trường ga Puistola (Puistori) · Đậu xe miễn phí · Mua hoa tại cửa hàng hoặc qua WhatsApp · Đặt nail & spa qua Timma."
+    "vi": "Quảng trường ga Puistola (Puistori) · Đậu xe miễn phí · Mua hoa tại tiệm hoặc qua WhatsApp · Đặt lịch nail & spa trên Timma."
   },
   "hours": [
     {
@@ -30,8 +30,8 @@
       "close": "19:00",
       "day": {
         "en": "Monday - Friday",
-        "fi": "Maanantai - Perjantai",
-        "vi": "Thứ Hai - Thứ Sáu"
+        "fi": "Maanantai–perjantai",
+        "vi": "Thứ Hai – Thứ Sáu"
       }
     },
     {
