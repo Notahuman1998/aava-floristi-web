@@ -64,6 +64,12 @@
   --z-modal: 80;
 }
 
+/* Vietnamese: Schibsted Grotesk has no Vietnamese letters, so VI body text uses Be Vietnam Pro.
+   Headings keep Brygada 1918 (its Vietnamese subset is loaded in folio-fonts.css). */
+html[lang="vi"] {
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
 /* Optional Daylight Conservatory Mode (manual Sun/Moon toggle) */
 [data-theme="light"] {
   --ground-deep: #F3EFE7;
