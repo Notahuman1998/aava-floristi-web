@@ -951,177 +951,6 @@
   }
 
   /* ------------------------------------------------------------------------
-   * 4B. Owner Bookings Manager Modal (/api/admin-bookings)
-   * ------------------------------------------------------------------------ */
-  function formatBookingWhen(iso) {
-    if (!iso) return '';
-    try {
-      return new Intl.DateTimeFormat('fi-FI', {
-        timeZone: 'Europe/Helsinki',
-        weekday: 'short',
-        day: '2-digit',
-        month: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit'
-      }).format(new Date(iso));
-    } catch (_) {
-      return iso;
-    }
-  }
-
-  function openBookingsManagerModal() {
-    var existing = document.getElementById('aava-bookings-backdrop');
-    if (existing) existing.remove();
-
-    var backdrop = document.createElement('div');
-    backdrop.id = 'aava-bookings-backdrop';
-    backdrop.className = 'aava-modal-backdrop';
-
-    var card = document.createElement('div');
-    card.className = 'aava-modal-card aava-modal-card-wide';
-
-    var inner = document.createElement('div');
-    inner.className = 'aava-modal-inner';
-
-    var h = document.createElement('h3');
-    h.className = 'aava-modal-title';
-    h.textContent = 'Upcoming Web Bookings (Next 30 Days)';
-
-    var desc = document.createElement('p');
-    desc.className = 'aava-modal-desc';
-    desc.textContent = 'Live appointments synced with your Google Calendar. Block personal time off directly in Google Calendar to hide those slots on the website.';
-
-    var bodyEl = document.createElement('div');
-    bodyEl.className = 'aava-bookings-list';
-    bodyEl.textContent = 'Loading upcoming bookings...';
-
-    var actions = document.createElement('div');
-    actions.className = 'aava-modal-actions';
-    var refreshBtn = document.createElement('button');
-    refreshBtn.type = 'button';
-    refreshBtn.className = 'btn btn-secondary btn-sm';
-    refreshBtn.textContent = 'Refresh';
-    var closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'btn btn-primary btn-sm';
-    closeBtn.textContent = 'Close';
-    closeBtn.addEventListener('click', function () { backdrop.remove(); });
-    actions.appendChild(refreshBtn);
-    actions.appendChild(closeBtn);
-
-    inner.appendChild(h);
-    inner.appendChild(desc);
-    inner.appendChild(bodyEl);
-    inner.appendChild(actions);
-    card.appendChild(inner);
-    backdrop.appendChild(card);
-    document.body.appendChild(backdrop);
-
-    function loadList() {
-      if (isLocalPreview) {
-        bodyEl.innerHTML = '<p class="aava-modal-desc">Local Preview Mode: Deploy on Cloudflare and set <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>, and <code>GOOGLE_CALENDAR_ID</code> to manage live appointments here.</p>';
-        return;
-      }
-      bodyEl.textContent = 'Loading upcoming bookings...';
-      window.fetch('/api/admin-bookings', { credentials: 'same-origin', cache: 'no-store' })
-        .then(function (res) {
-          return res.json().catch(function () { return {}; }).then(function (data) {
-            return { ok: res.ok, status: res.status, data: data };
-          });
-        })
-        .then(function (result) {
-          if (!result.ok) {
-            throw new Error((result.data && result.data.error) || 'Could not load bookings.');
-          }
-          if (!result.data.configured) {
-            bodyEl.innerHTML =
-              '<div class="aava-booking-setup-box">' +
-                '<strong>Google Calendar sync not connected yet</strong>' +
-                '<p>Add <code>GOOGLE_SERVICE_ACCOUNT_EMAIL</code>, <code>GOOGLE_PRIVATE_KEY</code>, and <code>GOOGLE_CALENDAR_ID</code> in Cloudflare secrets (see README.md). Until then, customer bookings are safely sent to the owner by email (inquiry form) &amp; WhatsApp.</p>' +
-              '</div>';
-            return;
-          }
-          var items = result.data.bookings || [];
-          if (!items.length) {
-            bodyEl.innerHTML = '<p class="aava-modal-desc">No upcoming appointments in the next 30 days.</p>';
-            return;
-          }
-          bodyEl.innerHTML = '';
-          items.forEach(function (ev) {
-            var row = document.createElement('div');
-            row.className = 'aava-booking-row';
-
-            var info = document.createElement('div');
-            info.className = 'aava-booking-info';
-
-            var top = document.createElement('div');
-            top.className = 'aava-booking-top';
-            var title = document.createElement('strong');
-            title.textContent = (ev.bookingRef ? '[' + ev.bookingRef + '] ' : '') + (ev.serviceTitle || ev.summary || 'Appointment');
-            var when = document.createElement('span');
-            when.className = 'tabular-nums aava-booking-when';
-            when.textContent = formatBookingWhen(ev.startIso);
-            top.appendChild(title);
-            top.appendChild(when);
-            info.appendChild(top);
-
-            var meta = document.createElement('div');
-            meta.className = 'aava-booking-meta';
-            var parts = [];
-            if (ev.staffName) parts.push('Specialist: ' + ev.staffName);
-            if (ev.price) parts.push(ev.price);
-            if (ev.customerName) parts.push(ev.customerName);
-            if (ev.customerPhone) parts.push(ev.customerPhone);
-            if (ev.addons) parts.push('Add-ons: ' + ev.addons);
-            meta.textContent = parts.join(' · ');
-            info.appendChild(meta);
-
-            if (ev.notes) {
-              var noteEl = document.createElement('div');
-              noteEl.className = 'aava-booking-note';
-              noteEl.textContent = 'Note: ' + ev.notes;
-              info.appendChild(noteEl);
-            }
-
-            var delBtn = document.createElement('button');
-            delBtn.type = 'button';
-            delBtn.className = 'aava-mini-btn aava-mini-btn-danger';
-            delBtn.textContent = 'Cancel';
-            delBtn.addEventListener('click', function () {
-              if (!window.confirm('Cancel "' + (ev.serviceTitle || ev.summary) + '" on ' + formatBookingWhen(ev.startIso) + '?')) return;
-              delBtn.disabled = true;
-              window.fetch('/api/admin-bookings', {
-                method: 'DELETE',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ calendarId: ev.calendarId, eventId: ev.eventId })
-              })
-                .then(function (r) {
-                  if (!r.ok) throw new Error('Cancel failed');
-                  showToast('Appointment cancelled and removed from Google Calendar.');
-                  loadList();
-                })
-                .catch(function () {
-                  delBtn.disabled = false;
-                  showToast('Could not cancel appointment right now.', true);
-                });
-            });
-
-            row.appendChild(info);
-            row.appendChild(delBtn);
-            bodyEl.appendChild(row);
-          });
-        })
-        .catch(function (err) {
-          bodyEl.innerHTML = '<p class="aava-modal-error">' + (err.message || 'Could not load bookings.') + '</p>';
-        });
-    }
-
-    refreshBtn.addEventListener('click', loadList);
-    loadList();
-  }
-
-  /* ------------------------------------------------------------------------
    * 5. Floating Owner Dock & Publish Flow
    * ------------------------------------------------------------------------ */
   function buildFilePayload() {
@@ -1253,7 +1082,6 @@
         '<span id="aava-dock-status" class="aava-dock-status"></span>' +
       '</div>' +
       '<div class="aava-dock-group">' +
-        '<button type="button" id="aava-dock-bookings" class="aava-dock-btn">Bookings</button>' +
         '<button type="button" id="aava-dock-lang" class="aava-dock-btn">Editing: EN</button>' +
         '<button type="button" id="aava-dock-discard" class="aava-dock-btn" disabled>Discard</button>' +
         '<button type="button" id="aava-dock-publish" class="aava-dock-btn aava-dock-btn-primary" disabled>Save &amp; Publish</button>' +
@@ -1261,8 +1089,6 @@
       '</div>';
 
     document.body.appendChild(dockEl);
-
-    dockEl.querySelector('#aava-dock-bookings').addEventListener('click', openBookingsManagerModal);
 
     dockEl.querySelector('#aava-dock-lang').addEventListener('click', function () {
       STUDIO.setLang(getLang() === 'en' ? 'fi' : 'en');

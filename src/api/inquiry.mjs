@@ -2,12 +2,12 @@ import {
   jsonResponse,
   isSameOrigin,
   getClientIp,
-  checkBookingRateLimit,
+  checkInquiryRateLimit,
 } from "./_lib/security.mjs";
 import { sendInquiryToOwner } from "./_lib/mailer.mjs";
 
-// POST /api/inquiry — replaces Netlify Forms for the "aava-inquiry" form
-// (contact form + booking fallback). Accepts application/x-www-form-urlencoded.
+// POST /api/inquiry — flower, bouquet, houseplant, and 2-in-1 gift card inquiries.
+// Accepts application/x-www-form-urlencoded.
 const MAX_LEN = { name: 120, phone: 40, service: 60, message: 2000 };
 
 export default async (req, context) => {
@@ -19,7 +19,7 @@ export default async (req, context) => {
   }
 
   const ip = getClientIp(req, context);
-  const limit = checkBookingRateLimit(ip);
+  const limit = checkInquiryRateLimit(ip);
   if (limit.blocked) {
     return jsonResponse(
       { error: "Too many requests. Please wait a few minutes and try again." },
@@ -51,9 +51,10 @@ export default async (req, context) => {
     return jsonResponse({ error: "Name and phone are required." }, 400);
   }
 
-  const result = await sendInquiryToOwner(data);
+  const env = context && context.env;
+  const result = await sendInquiryToOwner(data, env);
   if (!result.sent) {
-    console.error("Inquiry not delivered:", result.reason);
+    console.error(JSON.stringify({ message: "Inquiry not delivered", reason: result.reason }));
     return jsonResponse(
       { error: "Inquiry email is not configured yet (RESEND_API_KEY / OWNER_BOOKING_EMAIL)." },
       503

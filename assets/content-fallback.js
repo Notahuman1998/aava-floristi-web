@@ -6,6 +6,7 @@ window.AAVA_FALLBACK_CONTENT = {
     "legalName": "Tmi - Trian",
     "googleRating": "4.9 / 5 Google · 4.5 / 5 Timma",
     "phoneDisplay": "+358 41 319 1686",
+    "whatsappNumber": "358413191686",
     "timmaUrl": "https://timma.fi/yritys/aava-floristi-sincere-9-master",
     "timmaEmbedUrl": "",
     "paymentsNote": {
@@ -17,8 +18,8 @@ window.AAVA_FALLBACK_CONTENT = {
       "fi": "Puistolantori 1, 00760 Helsinki (Puistola)"
     },
     "addressHint": {
-      "en": "Puistola station square (Puistori) · Free parking · WhatsApp & phone bookings welcome.",
-      "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Ajanvaraus myös WhatsAppilla."
+      "en": "Puistola station square (Puistori) · Free parking · Buy flowers in-store or via WhatsApp · Book nails & spa on Timma.",
+      "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Kukat myymälästä tai WhatsAppilla · Hoidot Timmasta."
     },
     "hours": [
       {
@@ -1618,194 +1619,5 @@ window.AAVA_FALLBACK_CONTENT = {
       "en": "Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign",
       "fi": "Aava Floristi & Span valoisa myymälä: viherkasvihyllyt, tuoreita kukkaämpäreitä, valkoinen onnenkissa tiskillä ja pinkki Floristi-valokyltti"
     }
-  },
-  "booking": {
-    "enabled": true,
-    "timezone": "Europe/Helsinki",
-    "slotIntervalMin": 30,
-    "bufferMin": 15,
-    "minLeadTimeMin": 60,
-    "maxAdvanceDays": 60,
-    "cancellationNoticeHours": 12,
-    "showTimmaFallback": false,
-    "whatsappNumber": "358413191686",
-    "staff": [
-      {
-        "id": "anna",
-        "name": "Anna",
-        "role": {
-          "en": "Pedicures, Head Spa & Massage",
-          "fi": "Jalkahoidot, Head Spa & hieronta"
-        },
-        "calendarEnvKey": "GCAL_ID_ANNA",
-        "categories": [
-          "jalkahoidot",
-          "urheiluhieronta",
-          "thaihieronta",
-          "vietnamilainen-hieronta",
-          "hius-paanahan-hoito"
-        ],
-        "hours": {
-          "Mon": [
-            "09:00",
-            "19:00"
-          ],
-          "Tue": [
-            "09:00",
-            "19:00"
-          ],
-          "Wed": [
-            "09:00",
-            "19:00"
-          ],
-          "Thu": [
-            "09:00",
-            "19:00"
-          ],
-          "Fri": [
-            "09:00",
-            "19:00"
-          ],
-          "Sat": [
-            "09:00",
-            "16:00"
-          ],
-          "Sun": [
-            "09:00",
-            "16:00"
-          ]
-        }
-      },
-      {
-        "id": "hedi",
-        "name": "Hedi",
-        "role": {
-          "en": "Nails, Pedicures & Massage",
-          "fi": "Kynnet, jalkahoidot & hieronta"
-        },
-        "calendarEnvKey": "GCAL_ID_HEDI",
-        "categories": [
-          "kadet-kynnet",
-          "jalkahoidot",
-          "urheiluhieronta",
-          "thaihieronta"
-        ],
-        "hours": {
-          "Mon": [
-            "09:00",
-            "19:00"
-          ],
-          "Tue": [
-            "09:00",
-            "19:00"
-          ],
-          "Wed": [
-            "09:00",
-            "19:00"
-          ],
-          "Thu": [
-            "09:00",
-            "19:00"
-          ],
-          "Fri": [
-            "09:00",
-            "19:00"
-          ],
-          "Sat": [
-            "09:00",
-            "16:00"
-          ],
-          "Sun": [
-            "09:00",
-            "16:00"
-          ]
-        }
-      },
-      {
-        "id": "sona",
-        "name": "Sona",
-        "role": {
-          "en": "Nails, Pedicures & Head Spa",
-          "fi": "Kynnet, jalkahoidot & Head Spa"
-        },
-        "calendarEnvKey": "GCAL_ID_SONA",
-        "categories": [
-          "kadet-kynnet",
-          "jalkahoidot",
-          "urheiluhieronta",
-          "thaihieronta",
-          "hius-paanahan-hoito"
-        ],
-        "hours": {
-          "Mon": [
-            "09:00",
-            "19:00"
-          ],
-          "Tue": [
-            "09:00",
-            "19:00"
-          ],
-          "Wed": [
-            "09:00",
-            "19:00"
-          ],
-          "Thu": [
-            "09:00",
-            "19:00"
-          ],
-          "Fri": [
-            "09:00",
-            "19:00"
-          ],
-          "Sat": [
-            "09:00",
-            "16:00"
-          ],
-          "Sun": [
-            "09:00",
-            "16:00"
-          ]
-        }
-      },
-      {
-        "id": "intern",
-        "name": "Harjoittelija",
-        "role": {
-          "en": "Supervised Trainee",
-          "fi": "Ohjattu harjoittelija"
-        },
-        "calendarEnvKey": "GCAL_ID_INTERN",
-        "categories": [
-          "harjoittelijahoidot"
-        ],
-        "hours": {
-          "Mon": [
-            "09:00",
-            "18:00"
-          ],
-          "Tue": [
-            "09:00",
-            "18:00"
-          ],
-          "Wed": [
-            "09:00",
-            "18:00"
-          ],
-          "Thu": [
-            "09:00",
-            "18:00"
-          ],
-          "Fri": [
-            "09:00",
-            "18:00"
-          ],
-          "Sat": [
-            "09:00",
-            "16:00"
-          ],
-          "Sun": null
-        }
-      }
-    ]
   }
 };

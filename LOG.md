@@ -4,6 +4,23 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ---
 
+## 2026-12-09
+
+### Streamlined Timma Booking & In-Store/WhatsApp Flower Flow (`redesign-v5`)
+- Created `redesign-v5` branch (preserving the custom Google Calendar booking prototype on `redesign-v4`) while keeping the exact Nordic Evening Conservatory color palette unchanged.
+- Removed the custom booking engine completely so online appointments run cleanly on Timma until a dedicated booking system is designed later:
+  - Deleted `data/booking.json`, `src/api/availability.mjs`, `src/api/book.mjs`, `src/api/cancel-booking.mjs`, `src/api/admin-bookings.mjs`, `src/api/_lib/booking-engine.mjs`, and `src/api/_lib/gcal.mjs`.
+  - Simplified `src/worker.mjs` to route only `/api/auth`, `/api/publish`, and `/api/inquiry`, passing Cloudflare `env` bindings directly into handlers alongside `process.env` fallback in `src/api/_lib/security.mjs` and structured JSON error logs.
+  - Pruned booking email templates from `src/api/_lib/mailer.mjs`, removed `data/booking.json` from `ALLOWED_JSON_FILES` and booking cancel-token helpers from `src/api/_lib/security.mjs`, and removed the Bookings Manager modal/button from `assets/editor.js` and `assets/editor.css`.
+- Switched all nail, pedicure, head spa, and massage CTAs on `index.html`, `nails.html`, and `assets/app.js` to open **Timma** (`timmaUrl` in `data/shop.json`, with optional inline `varaa.timma.fi` iframe support via `timmaEmbedUrl`).
+- Updated the **Flowers & Plants** showcase, custom bouquet strip, 2-in-1 Gift Card builder, and `#visit` **Flowers & Gift Cards** tab so customers can clearly **buy in-store at Puistolantori 1** or **order via pre-filled WhatsApp** (`whatsappNumber` in `data/shop.json`), while keeping the optional `/api/inquiry` message form focused solely on flowers, houseplants, events, and 2-in-1 Gift Cards.
+- Updated `wrangler.jsonc` (`GITHUB_BRANCH: "redesign-v5"`, `compatibility_date: "2026-12-09"`, enabled Workers Logs + Traces), `.env.example`, `.pages.yml`, `assets/content-fallback.js`, and `README.md`.
+
+### Agent Tooling & Cloudflare Plugin Sync (`redesign-v4`)
+- Installed the **Cloudflare** Antigravity plugin (`antigravity-plugins-partners/plugin/cloudflare`) to bring Cloudflare Workers/Wrangler skills (`cloudflare`, `wrangler`, `workers-best-practices`, `workers-development`, etc.) and the Cloudflare MCP server into Antigravity, matching `.claude/settings.json`.
+
+---
+
 ## 2026-12-08
 
 ### Move hosting from Netlify to Cloudflare Workers (`cloudflare-migration`)

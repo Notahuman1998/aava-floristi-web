@@ -12,29 +12,30 @@ export const ALLOWED_JSON_FILES = new Set([
   "data/flowers.json",
   "data/spa.json",
   "data/gift-story.json",
-  "data/booking.json",
 ]);
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILED_ATTEMPTS = 6;
 const failedLoginMap = new Map();
 
-const BOOKING_WINDOW_MS = 15 * 60 * 1000;
-const MAX_BOOKINGS_PER_WINDOW = 8;
-const bookingRateMap = new Map();
+const INQUIRY_WINDOW_MS = 15 * 60 * 1000;
+const MAX_INQUIRIES_PER_WINDOW = 8;
+const inquiryRateMap = new Map();
 
-// On Cloudflare Workers, vars and secrets are exposed on process.env
-// (nodejs_compat + compatibility_date >= 2025-04-01).
-export function getEnv(name) {
+// Read Worker vars/secrets from explicit env bindings first, falling back to process.env.
+export function getEnv(name, env) {
+  if (env && env[name] !== undefined && env[name] !== null) {
+    return String(env[name]);
+  }
   const val = typeof process !== "undefined" && process.env ? process.env[name] : undefined;
   return val === undefined || val === null ? "" : String(val);
 }
 
-export function getSigningSecret() {
-  const explicit = getEnv("SESSION_SECRET");
+export function getSigningSecret(env) {
+  const explicit = getEnv("SESSION_SECRET", env);
   if (explicit && explicit.length >= 16) return explicit;
-  const pwd = getEnv("OWNER_PASSWORD");
-  const gh = getEnv("GITHUB_TOKEN");
+  const pwd = getEnv("OWNER_PASSWORD", env);
+  const gh = getEnv("GITHUB_TOKEN", env);
   if (!pwd) return "";
   return crypto.createHash("sha256").update(`aava-session-v1:${pwd}:${gh}`).digest("hex");
 }
@@ -198,46 +199,18 @@ export function clearFailedLogins(ip) {
   failedLoginMap.delete(ip);
 }
 
-export function checkBookingRateLimit(ip) {
+export function checkInquiryRateLimit(ip) {
   const now = Date.now();
-  const recent = (bookingRateMap.get(ip) || []).filter((ts) => now - ts < BOOKING_WINDOW_MS);
-  if (recent.length >= MAX_BOOKINGS_PER_WINDOW) {
+  const recent = (inquiryRateMap.get(ip) || []).filter((ts) => now - ts < INQUIRY_WINDOW_MS);
+  if (recent.length >= MAX_INQUIRIES_PER_WINDOW) {
     const oldest = recent[0];
-    const retryAfterSec = Math.max(1, Math.ceil((BOOKING_WINDOW_MS - (now - oldest)) / 1000));
-    bookingRateMap.set(ip, recent);
+    const retryAfterSec = Math.max(1, Math.ceil((INQUIRY_WINDOW_MS - (now - oldest)) / 1000));
+    inquiryRateMap.set(ip, recent);
     return { blocked: true, retryAfterSec };
   }
   recent.push(now);
-  bookingRateMap.set(ip, recent);
+  inquiryRateMap.set(ip, recent);
   return { blocked: false, retryAfterSec: 0 };
-}
-
-export function signCancelToken(data, secret) {
-  const payload = Buffer.from(JSON.stringify(data)).toString("base64url");
-  const sig = crypto.createHmac("sha256", secret).update(`cancel:${payload}`).digest("base64url");
-  return `${payload}.${sig}`;
-}
-
-export function verifyCancelToken(token, secret) {
-  if (!token || !secret || typeof token !== "string") return null;
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const [payload, sig] = parts;
-  const expected = crypto.createHmac("sha256", secret).update(`cancel:${payload}`).digest();
-  let actual;
-  try {
-    actual = Buffer.from(sig, "base64url");
-  } catch {
-    return null;
-  }
-  if (actual.length !== expected.length || !crypto.timingSafeEqual(actual, expected)) {
-    return null;
-  }
-  try {
-    return JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-  } catch {
-    return null;
-  }
 }
 
 export function sanitizeImageName(rawName) {

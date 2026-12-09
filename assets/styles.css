@@ -1195,6 +1195,9 @@ button, input, select, textarea {
 }
 
 .catalog-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   border: 1px solid var(--hairline-strong);
   background: transparent;
   color: var(--ink-primary);
@@ -1211,6 +1214,14 @@ button, input, select, textarea {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+}
+
+.custom-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
 }
 
 /* Stitched Custom Bouquet / Gift Bridge Strip */
@@ -2222,7 +2233,8 @@ textarea.field-input {
 .timma-booking-pane[hidden],
 .timma-inquiry-pane[hidden],
 .timma-embed-slot[hidden],
-.timma-custom-picker[hidden] {
+.timma-direct-card[hidden],
+.flower-whatsapp-preview[hidden] {
   display: none;
 }
 
@@ -2238,60 +2250,6 @@ textarea.field-input {
   background: #FFFFFF;
 }
 
-.timma-custom-picker {
-  margin-top: 1.35rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.05rem;
-}
-
-.booking-step-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--voucher-ink);
-}
-
-.booking-cat-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.booking-cat-btn {
-  padding: 0.55rem 0.85rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--voucher-hairline-strong);
-  background: var(--voucher-field);
-  color: var(--voucher-ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.booking-cat-btn:hover {
-  border-color: var(--voucher-ink);
-}
-
-.booking-cat-btn[aria-pressed="true"] {
-  background: var(--voucher-ink);
-  border-color: var(--voucher-ink);
-  color: var(--voucher-paper);
-}
-
-.timma-picker-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.05rem;
-}
-
-@media (min-width: 600px) {
-  .timma-picker-grid {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    align-items: start;
-  }
-}
-
 .booking-header-row {
   display: flex;
   align-items: flex-start;
@@ -2300,162 +2258,83 @@ textarea.field-input {
   flex-wrap: wrap;
 }
 
-.booking-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.34rem 0.7rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--voucher-hairline-strong);
-  background: var(--voucher-field);
-  color: var(--voucher-secondary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.booking-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.booking-live-pill.is-live .booking-live-dot {
-  background: #1F6E49;
-}
-
-.booking-addons-wrap {
+.timma-direct-card,
+.flower-order-options {
+  margin-top: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 1.15rem;
 }
 
-.booking-addons-wrap[hidden] {
-  display: none;
+.timma-facts-list {
+  margin: 0;
+  border-top: 1px solid var(--voucher-hairline);
 }
 
-.booking-addons-grid {
+.timma-fact-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.booking-addon-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.44rem 0.72rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--voucher-hairline-strong);
-  background: var(--voucher-field);
-  color: var(--voucher-ink);
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.booking-addon-chip strong {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.booking-addon-chip:hover {
-  border-color: var(--voucher-ink);
-}
-
-.booking-addon-chip[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
-}
-
-.booking-addon-chip[aria-pressed="true"] strong {
-  color: #FFFFFF;
-}
-
-.booking-staff-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.booking-contact-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding-top: 0.95rem;
-  border-top: 1px dashed var(--voucher-hairline);
-}
-
-.time-slot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-  gap: 0.45rem;
-  max-height: 210px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-
-.time-slot-empty {
-  grid-column: 1 / -1;
-  padding: 0.85rem;
-  border-radius: var(--radius-control);
-  border: 1px dashed var(--voucher-hairline-strong);
-  background: var(--voucher-field);
-  color: var(--voucher-secondary);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-.time-slot-btn {
-  padding: 0.62rem 0.45rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--voucher-hairline-strong);
-  background: var(--voucher-field);
-  color: var(--voucher-ink);
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.time-slot-btn:hover:not(:disabled) {
-  border-color: var(--voucher-ink);
-}
-
-.time-slot-btn[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
-}
-
-.time-slot-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  text-decoration: line-through;
-}
-
-.booking-summary-bar {
-  padding: 0.85rem 1rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--voucher-hairline-strong);
-  background: var(--voucher-field);
-  color: var(--voucher-ink);
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+  padding: 0.68rem 0;
+  border-bottom: 1px solid var(--voucher-hairline);
   font-size: 0.9rem;
   line-height: 1.45;
 }
 
-.booking-summary-bar strong {
+.timma-fact-row dt {
+  color: var(--voucher-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.timma-fact-row dd {
+  margin: 0;
+  color: var(--voucher-ink);
+  font-weight: 500;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .timma-fact-row {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .timma-fact-row dd {
+    text-align: left;
+  }
+}
+
+.flower-whatsapp-preview {
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-control);
+  border: 1px dashed var(--voucher-hairline-strong);
+  background: var(--voucher-field);
+  color: var(--voucher-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.flower-whatsapp-preview strong {
+  color: var(--voucher-ink);
+}
+
+.inquiry-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1.5rem 0 1.2rem;
+  color: var(--voucher-muted);
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.booking-summary-meta {
-  color: var(--voucher-secondary);
-  font-size: 0.84rem;
+.inquiry-divider::before,
+.inquiry-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  border-top: 1px dashed var(--voucher-hairline-strong);
 }
 
 .timma-picker-actions {
@@ -2482,98 +2361,15 @@ textarea.field-input {
   display: none;
 }
 
-.timma-picker-actions .btn-secondary,
-.booking-confirm-actions .btn-secondary {
+.timma-picker-actions .btn-secondary {
   background: var(--voucher-field);
   color: var(--voucher-ink);
   border-color: var(--voucher-hairline-strong);
 }
 
-.timma-picker-actions .btn-secondary:hover,
-.booking-confirm-actions .btn-secondary:hover {
+.timma-picker-actions .btn-secondary:hover {
   background: #ECE6DA;
   border-color: var(--voucher-ink);
-}
-
-/* Instant Booking Confirmation Voucher Card */
-.booking-confirmation-card {
-  margin-top: 1.35rem;
-  padding: 1.35rem 1.25rem;
-  border-radius: var(--radius-frame);
-  border: 1px solid rgba(31, 110, 73, 0.34);
-  background: var(--voucher-field);
-  color: var(--voucher-ink);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.booking-confirmation-card[hidden] {
-  display: none;
-}
-
-.booking-confirm-badge {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #19593B;
-}
-
-.booking-confirm-badge strong {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  padding: 0.18rem 0.55rem;
-  border-radius: var(--radius-control);
-  background: rgba(31, 110, 73, 0.12);
-  color: #19593B;
-}
-
-.booking-confirm-subcopy {
-  font-size: 0.92rem;
-  color: var(--voucher-secondary);
-  line-height: 1.55;
-}
-
-.booking-confirm-details {
-  margin: 0;
-  border-top: 1px solid var(--voucher-hairline);
-}
-
-.confirm-detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--voucher-hairline);
-  font-size: 0.9rem;
-}
-
-.confirm-detail-row dt {
-  color: var(--voucher-muted);
-  font-weight: 500;
-  flex-shrink: 0;
-}
-
-.confirm-detail-row dd {
-  margin: 0;
-  color: var(--voucher-ink);
-  font-weight: 600;
-  text-align: right;
-}
-
-.booking-confirm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.booking-confirm-actions .btn {
-  flex: 1 1 170px;
 }
 
 /* ==========================================================================

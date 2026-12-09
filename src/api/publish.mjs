@@ -30,7 +30,7 @@ async function ghRequest(token, repo, endpoint, options = {}) {
   return res.json();
 }
 
-export default async (req) => {
+export default async (req, context) => {
   if (req.method !== "POST") {
     return jsonResponse({ error: "Method not allowed" }, 405);
   }
@@ -39,15 +39,16 @@ export default async (req) => {
     return jsonResponse({ error: "Cross-origin requests are not allowed." }, 403);
   }
 
-  const signingSecret = getSigningSecret();
+  const env = context && context.env;
+  const signingSecret = getSigningSecret(env);
   const token = getSessionCookie(req);
   if (!signingSecret || !verifySession(token, signingSecret)) {
     return jsonResponse({ error: "Session expired. Please sign in again." }, 401);
   }
 
-  const ghToken = getEnv("GITHUB_TOKEN").trim();
-  const ghRepo = getEnv("GITHUB_REPO").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "");
-  const ghBranch = (getEnv("GITHUB_BRANCH") || "main").trim();
+  const ghToken = getEnv("GITHUB_TOKEN", env).trim();
+  const ghRepo = getEnv("GITHUB_REPO", env).trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "");
+  const ghBranch = (getEnv("GITHUB_BRANCH", env) || "main").trim();
 
   if (!ghToken || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ghRepo)) {
     return jsonResponse(
@@ -179,8 +180,4 @@ export default async (req) => {
     }
     return jsonResponse({ error: hint }, 502);
   }
-};
-
-export const config = {
-  path: "/api/publish",
 };

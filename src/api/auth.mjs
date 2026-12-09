@@ -17,8 +17,9 @@ import {
 } from "./_lib/security.mjs";
 
 export default async (req, context) => {
-  const ownerPassword = getEnv("OWNER_PASSWORD");
-  const signingSecret = getSigningSecret();
+  const env = context && context.env;
+  const ownerPassword = getEnv("OWNER_PASSWORD", env);
+  const signingSecret = getSigningSecret(env);
   const isHttps = isRequestHttps(req);
 
   if (req.method === "GET") {
@@ -84,8 +85,4 @@ export default async (req, context) => {
     200,
     { "Set-Cookie": buildSessionCookie(token, isHttps) }
   );
-};
-
-export const config = {
-  path: "/api/auth",
 };

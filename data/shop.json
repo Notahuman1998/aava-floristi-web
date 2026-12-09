@@ -4,6 +4,7 @@
   "legalName": "Tmi - Trian",
   "googleRating": "4.9 / 5 Google · 4.5 / 5 Timma",
   "phoneDisplay": "+358 41 319 1686",
+  "whatsappNumber": "358413191686",
   "timmaUrl": "https://timma.fi/yritys/aava-floristi-sincere-9-master",
   "timmaEmbedUrl": "",
   "paymentsNote": {
@@ -15,8 +16,8 @@
     "fi": "Puistolantori 1, 00760 Helsinki (Puistola)"
   },
   "addressHint": {
-    "en": "Puistola station square (Puistori) · Free parking · WhatsApp & phone bookings welcome.",
-    "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Ajanvaraus myös WhatsAppilla."
+    "en": "Puistola station square (Puistori) · Free parking · Buy flowers in-store or via WhatsApp · Book nails & spa on Timma.",
+    "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Kukat myymälästä tai WhatsAppilla · Hoidot Timmasta."
   },
   "hours": [
     {
