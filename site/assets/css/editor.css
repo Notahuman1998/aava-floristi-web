@@ -307,6 +307,32 @@ body.aava-edit-active {
   border-color: #9B284C;
 }
 
+/* Page switch: the current page is shown as selected */
+.aava-dock-pages {
+  gap: 0;
+}
+
+.aava-dock-page {
+  border-radius: 0;
+}
+
+.aava-dock-page:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.aava-dock-page:last-child {
+  border-radius: 0 6px 6px 0;
+  margin-left: -1px;
+}
+
+.aava-dock-page[aria-current="page"]:disabled {
+  opacity: 1;
+  cursor: default;
+  background: #F4F0E8;
+  border-color: #F4F0E8;
+  color: #191B18;
+}
+
 /* Modal Backdrop for Login & Gift Card Options */
 .aava-modal-backdrop {
   position: fixed;

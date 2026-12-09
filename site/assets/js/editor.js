@@ -48,6 +48,53 @@
     return Object.keys(dirtyFiles).length > 0 || Object.keys(pendingImages).length > 0;
   }
 
+  // Unsaved edits travel between Home and Nails & Spa as a draft in this browser tab,
+  // so the owner can edit both pages and publish once. Cleared on publish, discard and exit.
+  var DRAFT_KEY = 'aava-edit-draft';
+  var skipUnloadWarning = false;
+
+  function saveDraft() {
+    try {
+      if (!hasUnsavedChanges()) {
+        sessionStorage.removeItem(DRAFT_KEY);
+        return true;
+      }
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+        data: STUDIO.getData(),
+        original: originalSnapshot,
+        dirtyFiles: dirtyFiles,
+        pendingImages: pendingImages
+      }));
+      return true;
+    } catch (_) {
+      return false; // storage full (many new photos) or blocked
+    }
+  }
+
+  function clearDraft() {
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (_) {}
+  }
+
+  function restoreDraft() {
+    var draft = null;
+    try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (_) {}
+    if (!draft || !draft.data || !draft.original) return false;
+    originalSnapshot = draft.original;
+    dirtyFiles = draft.dirtyFiles || {};
+    pendingImages = draft.pendingImages || {};
+    STUDIO.setData(draft.data);
+    return hasUnsavedChanges();
+  }
+
+  function goToPage(url) {
+    if (!saveDraft()) {
+      showToast('Too many new photos to carry over. Press Save & Publish first, then switch page.', true);
+      return;
+    }
+    skipUnloadWarning = true;
+    window.location.href = url + '?lang=' + encodeURIComponent(getLang());
+  }
+
   function getLang() {
     return STUDIO.getLang();
   }
@@ -1240,6 +1287,7 @@
         originalSnapshot = clone(STUDIO.getData());
         dirtyFiles = {};
         pendingImages = {};
+        clearDraft();
         updateDockUI();
         showToast('Published! Your live website updates automatically in ~20 seconds.');
       })
@@ -1257,6 +1305,7 @@
       return;
     }
     try { sessionStorage.removeItem('aava-edit-mode'); } catch (_) {}
+    clearDraft();
     var done = function () {
       var cleanUrl = window.location.href.split('?')[0].split('#')[0];
       window.location.href = cleanUrl;
@@ -1307,6 +1356,10 @@
         '<span class="aava-dock-badge"><span id="aava-dock-dot" class="aava-dock-dot"></span><span>Owner Edit Mode</span></span>' +
         '<span id="aava-dock-status" class="aava-dock-status"></span>' +
       '</div>' +
+      '<div class="aava-dock-group aava-dock-pages" role="group" aria-label="Switch page">' +
+        '<button type="button" class="aava-dock-btn aava-dock-page" data-page-target="home">Home</button>' +
+        '<button type="button" class="aava-dock-btn aava-dock-page" data-page-target="nails">Nails &amp; Spa</button>' +
+      '</div>' +
       '<div class="aava-dock-group">' +
         '<button type="button" id="aava-dock-lang" class="aava-dock-btn">Editing: EN</button>' +
         '<button type="button" id="aava-dock-texts" class="aava-dock-btn">All texts</button>' +
@@ -1324,6 +1377,19 @@
       updateDockUI();
     });
 
+    var base = document.body.getAttribute('data-base') || '.';
+    var currentPage = document.body.getAttribute('data-page') === 'nails' ? 'nails' : 'home';
+    var pageUrls = { home: base + '/', nails: base + '/nails/' };
+    dockEl.querySelectorAll('.aava-dock-page').forEach(function (btn) {
+      var target = btn.getAttribute('data-page-target');
+      if (target === currentPage) {
+        btn.setAttribute('aria-current', 'page');
+        btn.disabled = true;
+        return;
+      }
+      btn.addEventListener('click', function () { goToPage(pageUrls[target]); });
+    });
+
     dockEl.querySelector('#aava-dock-texts').addEventListener('click', openAllTextsPanel);
 
     dockEl.querySelector('#aava-dock-discard').addEventListener('click', function () {
@@ -1331,6 +1397,7 @@
       if (!window.confirm('Discard all unsaved edits?')) return;
       dirtyFiles = {};
       pendingImages = {};
+      clearDraft();
       STUDIO.setData(clone(originalSnapshot));
       updateDockUI();
       showToast('Unsaved changes discarded.');
@@ -1352,12 +1419,15 @@
     isAuthenticated = true;
     try { sessionStorage.setItem('aava-edit-mode', '1'); } catch (_) {}
     document.body.classList.add('aava-edit-active');
+    var restored = !originalSnapshot && restoreDraft();
     if (!originalSnapshot) {
       originalSnapshot = clone(STUDIO.getData());
     }
     mountOwnerDock();
     bindEditablePage();
     updateDockUI();
+    if (restored) showToast('Your unsaved changes came with you. Publish when ready.');
+    return restored;
   }
 
   function showLoginModal(customMessage) {
@@ -1397,6 +1467,7 @@
 
     inner.querySelector('#aava-login-cancel').addEventListener('click', function () {
       try { sessionStorage.removeItem('aava-edit-mode'); } catch (_) {}
+      clearDraft();
       backdrop.remove();
       var cleanUrl = window.location.href.split('?')[0].split('#')[0];
       window.location.href = cleanUrl;
@@ -1424,8 +1495,7 @@
             throw new Error((result.body && result.body.error) || 'Incorrect password.');
           }
           backdrop.remove();
-          startEditingSession();
-          showToast('Signed in! Click any text, price, or photo to edit.');
+          if (!startEditingSession()) showToast('Signed in! Click any text, price, or photo to edit.');
         })
         .catch(function (err) {
           errEl.textContent = err.message || 'Sign in failed.';
@@ -1444,7 +1514,7 @@
   });
 
   window.addEventListener('beforeunload', function (e) {
-    if (isAuthenticated && hasUnsavedChanges()) {
+    if (isAuthenticated && hasUnsavedChanges() && !skipUnloadWarning) {
       e.preventDefault();
       e.returnValue = '';
     }
@@ -1453,15 +1523,13 @@
   // Boot: Check live /api/auth session (or unlock Local Preview on file://)
   if (window.location.protocol === 'file:') {
     isLocalPreview = true;
-    startEditingSession();
-    showToast('Local Preview Mode: Click any text, price, or photo to try editing.');
+    if (!startEditingSession()) showToast('Local Preview Mode: Click any text, price, or photo to try editing.');
   } else {
     window.fetch('/api/auth', { credentials: 'same-origin' })
       .then(function (res) {
         if (res.status === 404) {
           isLocalPreview = true;
-          startEditingSession();
-          showToast('Preview Mode: Deploy to Cloudflare to enable 1-click live publishing.');
+          if (!startEditingSession()) showToast('Preview Mode: Deploy to Cloudflare to enable 1-click live publishing.');
           return null;
         }
         return res.json();

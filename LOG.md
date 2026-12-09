@@ -6,6 +6,12 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Edit mode: switch pages without losing edits (`task/editor-page-switch`)
+- The owner bar has a "Home | Nails & Spa" switch. In edit mode the menu links are editable text, so the owner had no way to reach the other page.
+- Unsaved edits (texts, prices, new photos) go with you to the other page as a draft in the browser tab. Edit both pages, then press Save & Publish once.
+- The draft is cleared on Publish, Discard and Exit. The editing language (EN / FI / VI) stays the same after switching.
+- If many new photos fill the browser's storage, the bar asks you to publish first instead of losing them.
+
 ### Owner can edit every text (`redesign-v5`)
 - New `site/data/texts.json` holds every fixed text in EN / FI / VI: 116 page texts, form placeholders, page titles, Google descriptions and 42 button labels and message templates (moved out of `app.js`). Templates use `{n}`, `{pct}`, `{title}` slots.
 - HTML elements carry a key (`data-text`, `data-text-ph`) instead of `data-en/fi/vi`. Finnish text stays in the HTML as a no-JS backup. A script check confirmed all 138 texts read the same as before in all three languages.
