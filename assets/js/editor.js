@@ -56,7 +56,7 @@
     var lang = getLang();
     if (!parentObj[key] || typeof parentObj[key] !== 'object') {
       var prev = typeof parentObj[key] === 'string' ? parentObj[key] : '';
-      parentObj[key] = { en: prev, fi: prev };
+      parentObj[key] = { en: prev, fi: prev, vi: prev };
     }
     parentObj[key][lang] = text;
   }
@@ -107,7 +107,7 @@
           var filename = 'upload-' + slug + '-' + stamp + '.jpg';
           resolve({
             filename: filename,
-            publicPath: '/assets/images/' + filename,
+            publicPath: '/assets/images/uploads/' + filename,
             dataUrl: dataUrl
           });
         };
@@ -484,15 +484,16 @@
         data.flowers.push({
           id: 'item-' + Date.now().toString(36).slice(-4),
           categories: ['bouquets'],
-          image: '/assets/images/roses-bouquet.jpg',
-          imageAlt: { en: 'Seasonal bouquet', fi: 'Kausikimppu' },
-          title: { en: 'New Seasonal Bouquet', fi: 'Uusi kausikimppu' },
-          price: { en: '35€', fi: '35€' },
+          image: '/assets/images/flowers/roses-bouquet.jpg',
+          imageAlt: { en: 'Seasonal bouquet', fi: 'Kausikimppu', vi: 'Bó hoa theo mùa' },
+          title: { en: 'New Seasonal Bouquet', fi: 'Uusi kausikimppu', vi: 'Bó hoa mới theo mùa' },
+          price: { en: '35€', fi: '35€', vi: '35€' },
           description: {
             en: 'Click here to describe this bouquet or plant.',
-            fi: 'Klikkaa tähän muokataksesi kimpun kuvausta.'
+            fi: 'Klikkaa tähän muokataksesi kimpun kuvausta.',
+            vi: 'Nhấp vào đây để nhập mô tả cho bó hoa hoặc cây xanh.'
           },
-          note: { en: 'Available in store', fi: 'Saatavilla myymälässä' }
+          note: { en: 'Available in store', fi: 'Saatavilla myymälässä', vi: 'Có sẵn tại cửa hàng' }
         });
         markDirty('data/flowers.json');
         STUDIO.rerender();
@@ -719,12 +720,13 @@
           id: 'look-' + Date.now().toString(36).slice(-4),
           category: 'manicure',
           serviceOption: 'nails',
-          image: '/assets/images/nail-sheer-rose.jpg',
-          imageAlt: { en: 'Studio manicure look', fi: 'Studion kynsityyli' },
-          title: { en: 'New Nail Style', fi: 'Uusi kynsityyli' },
+          image: '/assets/images/nails/nail-sheer-rose.jpg',
+          imageAlt: { en: 'Studio manicure look', fi: 'Studion kynsityyli', vi: 'Mẫu nail tại studio' },
+          title: { en: 'New Nail Style', fi: 'Uusi kynsityyli', vi: 'Mẫu nail mới' },
           caption: {
             en: 'Click here to describe this manicure or spa look.',
-            fi: 'Klikkaa tähän muokataksesi tyylin kuvausta.'
+            fi: 'Klikkaa tähän muokataksesi tyylin kuvausta.',
+            vi: 'Nhấp vào đây để mô tả mẫu nail hoặc dịch vụ spa này.'
           },
           price: '45€ - 55€'
         });
@@ -1091,7 +1093,9 @@
     document.body.appendChild(dockEl);
 
     dockEl.querySelector('#aava-dock-lang').addEventListener('click', function () {
-      STUDIO.setLang(getLang() === 'en' ? 'fi' : 'en');
+      var cur = getLang();
+      var next = cur === 'en' ? 'fi' : (cur === 'fi' ? 'vi' : 'en');
+      STUDIO.setLang(next);
       updateDockUI();
     });
 

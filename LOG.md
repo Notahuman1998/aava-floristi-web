@@ -6,6 +6,17 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Trilingual Support (EN / FI / VI), 10% Puistola 1-Year & Christmas Offer, Google Maps, Clean Folder Structure & Code Map (`redesign-v5`)
+- Reorganized repository into clean, self-explanatory folders without breaking existing URLs:
+  - Moved `nails.html` → `nails/index.html` (clean `/nails/` route + permanent 301 redirect from `/nails.html` via `_redirects` and `src/worker.mjs`).
+  - Grouped assets into `assets/css/` (`styles.css`, `editor.css`), `assets/js/` (`app.js`, `motion.js`, `editor.js`, `content-fallback.js`), and `assets/images/{flowers,nails,studio}/` (owner uploads saved to `assets/images/uploads/`).
+  - Moved `scratch/client-overview.html` → `docs/client-overview.html`, removed temporary `scratch/verify_ui.py`, and blocked `docs` from public static serving in `.assetsignore`.
+- Added full **Vietnamese (`VI`)** language support alongside `EN` and `FI` across `index.html`, `nails/index.html`, `assets/js/app.js` (`EN / FI / VI` switcher + `?lang=vi`), `assets/js/editor.js` (`EN → FI → VI` cycle in Owner Edit Mode), and all 5 `data/*.json` files (all 58 services, 7 nail add-ons, 8 lookbook looks, floral showcase, Gift Card options, hours, and campaign presets).
+- Added the **1 Year in Puistola & Christmas — 10% Off** campaign (`discountPercent: 10` in `data/campaign.json`): updated the seasonal hero banner & pop-up, added automatic `-10%` calculation + crossed-out original price in the 2-in-1 Gift Card builder (`#gift-pocket`) and pre-filled WhatsApp text, and added subtle holiday offer notes above the Spa menu and inside the Timma panel (all auto-hide when `discountPercent` is `0`).
+- Added an embedded **Google Map** + **Open in Google Maps** directions button inside `#visit` driven by `mapQuery` in `data/shop.json`.
+- Updated `.env.example` with Resend sandbox testing instructions for `huyhoang.notahuman@gmail.com`.
+- Authored `CODE_MAP.md` documenting the full directory tree, request/data flows, "Where do I change X?" lookup table, API routes, and Cloudflare secrets; refreshed `README.md`, `.pages.yml`, and `assets/js/content-fallback.js`.
+
 ### Streamlined Timma Booking & In-Store/WhatsApp Flower Flow (`redesign-v5`)
 - Created `redesign-v5` branch (preserving the custom Google Calendar booking prototype on `redesign-v4`) while keeping the exact Nordic Evening Conservatory color palette unchanged.
 - Removed the custom booking engine completely so online appointments run cleanly on Timma until a dedicated booking system is designed later:

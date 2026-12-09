@@ -129,6 +129,10 @@ content:
         label: Live Timma Embed URL (varaa.timma.fi, optional)
         description: Paste the varaa.timma.fi URL from Timma Pro -> Yritys -> Tiedot -> Upota to render the live Timma calendar directly inside #visit.
         type: string
+      - name: mapQuery
+        label: Google Maps Search Query
+        description: Address used for the embedded Google Map and directions link (e.g. Puistolantori 1, 00760 Helsinki, Finland).
+        type: string
       - name: paymentsNote
         label: Payment Methods Line
         type: object

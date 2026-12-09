@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aava Floristi & Spa Nail & Spa Lookbook in Finland: gel nails, micro-French manicures, botanical spa pedicures, massage, and warm kahvi behind our flower boutique.">
+  <meta name="description" content="Aava Floristi & Spa Nail & Spa Lookbook in Puistola, Helsinki: gel nails, micro-French manicures, botanical spa pedicures, massage, and warm kahvi behind our flower boutique.">
   <title>Nails, Pedicure &amp; Spa Lookbook | Aava Floristi &amp; Spa</title>
 
-  <link rel="preload" as="image" href="./assets/images/nail-studio-corner.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="./assets/fonts/folio-fonts.css">
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="preload" as="image" href="../assets/images/nails/nail-studio-corner.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="../assets/fonts/folio-fonts.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
 
   <script>
     (function () {
@@ -23,8 +23,8 @@
     })();
   </script>
 </head>
-<body data-page="nails">
-  <a href="#main-content" class="skip-link" data-en="Skip to main content" data-fi="Siirry sisältöön">Skip to main content</a>
+<body data-page="nails" data-base="..">
+  <a href="#main-content" class="skip-link" data-en="Skip to main content" data-fi="Siirry sisältöön" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="ph-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
@@ -42,29 +42,31 @@
 
   <header class="folio-header">
     <div class="container folio-header-inner">
-      <a href="index.html" class="brand-lockup" aria-label="Aava Floristi & Spa home">
+      <a href="../index.html" class="brand-lockup" aria-label="Aava Floristi & Spa home">
         <span class="brand-rose-dot" aria-hidden="true"></span>
         <span class="brand-wordmark">Aava Floristi &amp; Spa</span>
         <span class="brand-est">· Est. 2016</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="index.html#flowers" data-en="Flowers" data-fi="Kukat">Flowers</a>
-        <a href="nails.html" aria-current="page" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
-        <a href="index.html#about" data-en="Story" data-fi="Tarina">Story</a>
-        <a href="index.html#visit" data-en="Visit" data-fi="Käy & Varaa">Visit</a>
+        <a href="../index.html#flowers" data-en="Flowers" data-fi="Kukat" data-vi="Hoa tươi">Flowers</a>
+        <a href="./" aria-current="page" data-en="Nails & Spa" data-fi="Kynnet & Spa" data-vi="Nail & Spa">Nails &amp; Spa</a>
+        <a href="../index.html#about" data-en="Story" data-fi="Tarina" data-vi="Câu chuyện">Story</a>
+        <a href="../index.html#visit" data-en="Visit" data-fi="Käy & Varaa" data-vi="Ghé tiệm">Visit</a>
       </nav>
 
       <div class="header-utility">
         <span id="header-hours-status" class="inline-hours-status tabular-nums">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="header-hours-text">Open today 09:30 - 18:00</span>
+          <span id="header-hours-text">Open today 09:00 - 19:00</span>
         </span>
 
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" id="btn-en" class="lang-btn" aria-pressed="true">EN</button>
           <span class="lang-divider" aria-hidden="true">/</span>
           <button type="button" id="btn-fi" class="lang-btn" aria-pressed="false">FI</button>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <button type="button" id="btn-vi" class="lang-btn" aria-pressed="false">VI</button>
         </div>
 
         <button type="button" id="theme-toggle" class="btn-icon" aria-label="Switch to daylight mode" aria-pressed="false">
@@ -82,13 +84,13 @@
 
   <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
     <nav class="mobile-nav-list" aria-label="Mobile menu links">
-      <a href="index.html" data-en="Home & Flowers" data-fi="Etusivu & Kukat">Home &amp; Flowers</a>
-      <a href="#lookbook" data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria">Nail &amp; Spa Lookbook</a>
-      <a href="#nail-menu" data-en="Treatments & Prices" data-fi="Palveluhinnasto">Treatments &amp; Prices</a>
-      <a href="index.html#visit" data-en="Book or Gift Card" data-fi="Varaa tai Lahjakortti">Book or Gift Card</a>
+      <a href="../index.html" data-en="Home & Flowers" data-fi="Etusivu & Kukat" data-vi="Trang chủ & Hoa tươi">Home &amp; Flowers</a>
+      <a href="#lookbook" data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria" data-vi="Bộ sưu tập Nail & Spa">Nail &amp; Spa Lookbook</a>
+      <a href="#nail-menu" data-en="Treatments & Prices" data-fi="Palveluhinnasto" data-vi="Bảng giá dịch vụ">Treatments &amp; Prices</a>
+      <a href="../index.html#visit" data-en="Visit & Gift Cards" data-fi="Käy & Lahjakortit" data-vi="Địa chỉ & Thẻ quà tặng">Visit &amp; Gift Cards</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <a id="mobile-timma-cta" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-en="Book on Timma" data-fi="Varaa aika Timmassa">Book on Timma</a>
+      <a id="mobile-timma-cta" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-en="Book on Timma" data-fi="Varaa aika Timmassa" data-vi="Đặt lịch trên Timma">Book on Timma</a>
       <a id="mobile-phone-link" href="tel:+358413191686" class="contact-item">
         <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
         <span id="mobile-phone-text" class="tabular-nums">+358 41 319 1686</span>
@@ -101,28 +103,28 @@
     <section class="lookbook-hero" aria-label="Nails & Spa Lookbook Overview">
       <div class="container lookbook-hero-grid">
         <div class="lookbook-hero-copy folio-enter" style="--delay: 0ms;">
-          <a href="index.html" class="lookbook-back-link">
+          <a href="../index.html" class="lookbook-back-link">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-left"/></svg>
-            <span data-en="Back to Flower Boutique" data-fi="Takaisin kukkakauppaan">Back to Flower Boutique</span>
+            <span data-en="Back to Flower Boutique" data-fi="Takaisin kukkakauppaan" data-vi="Quay lại Tiệm hoa">Back to Flower Boutique</span>
           </a>
 
-          <h1 class="hero-display-title" data-en="Nails, Pedicure & Quiet Spa." data-fi="Kynnet, jalkahoito & rauhallinen spa.">
+          <h1 class="hero-display-title" data-en="Nails, Pedicure & Quiet Spa." data-fi="Kynnet, jalkahoito & rauhallinen spa." data-vi="Nail, Chăm sóc chân & Spa êm dịu.">
             Nails, Pedicure &amp; Quiet Spa.
           </h1>
 
-          <p class="hero-lead" data-en="Just behind our fresh flower buckets sits a calm, unhurried studio for gel nail extensions, lasting gel polish, herbal spa pedicures, relaxing massage, and warm kahvi." data-fi="Heti tuoreiden kukkaämpäreidemme takana odottaa rauhallinen hoitostudio rakennekynsille, kestolakkaukselle, kasvijalkahoidoille, hieronnalle ja lämpimälle kahville.">
+          <p class="hero-lead" data-en="Just behind our fresh flower buckets sits a calm, unhurried studio for gel nail extensions, lasting gel polish, herbal spa pedicures, relaxing massage, and warm kahvi." data-fi="Heti tuoreiden kukkaämpäreidemme takana odottaa rauhallinen hoitostudio rakennekynsille, kestolakkaukselle, kasvijalkahoidoille, hieronnalle ja lämpimälle kahville." data-vi="Ngay phía sau những xô hoa tươi là không gian chăm sóc êm dịu cho móng gel nối, sơn gel bền đẹp, chăm sóc chân thảo mộc, massage thư giãn và cà phê nóng.">
             Just behind our fresh flower buckets sits a calm, unhurried studio for gel nail extensions, lasting gel polish, herbal spa pedicures, relaxing massage, and warm kahvi.
           </p>
 
           <div class="lookbook-hero-actions">
             <a id="lookbook-timma-link" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-calendar"/></svg>
-              <span data-en="Book on Timma" data-fi="Varaa aika Timmassa">Book on Timma</span>
+              <span data-en="Book on Timma" data-fi="Varaa aika Timmassa" data-vi="Đặt lịch trên Timma">Book on Timma</span>
               <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
             </a>
-            <a href="index.html#gift-pocket" class="btn btn-secondary">
+            <a href="../index.html#gift-pocket" class="btn btn-secondary">
               <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
-              <span data-en="Pair with a Bouquet Gift Card" data-fi="Yhdistä 2-in-1 lahjakorttiin">Pair with a Bouquet Gift Card</span>
+              <span data-en="Pair with a Bouquet Gift Card" data-fi="Yhdistä 2-in-1 lahjakorttiin" data-vi="Ghép vào Thẻ quà tặng 2 trong 1">Pair with a Bouquet Gift Card</span>
             </a>
           </div>
         </div>
@@ -130,7 +132,7 @@
         <div class="lookbook-hero-frame folio-enter" style="--delay: 70ms;">
           <img
             id="lookbook-studio-photo"
-            src="./assets/images/nail-studio-corner.jpg"
+            src="../assets/images/nails/nail-studio-corner.jpg"
             alt="Candlelit Nordic manicure table at twilight with linen armrest, white ranunculus, and neutral gel polish bottles"
             width="960"
             height="1280"
@@ -146,25 +148,25 @@
       <div class="container">
         <div class="section-heading-row section-heading-split">
           <div>
-            <h2 class="section-title" data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria">Nail &amp; Spa Lookbook</h2>
-            <p class="section-lead" data-en="Browse natural sheer rose sets, crisp micro-French finishes, seasonal burgundy shades, and our botanical pedicure and massage sanctuary." data-fi="Tutustu luonnollisiin maitoroosiin geelikynsiin, siroihin ranskalaisiin lakkauksiin, kauden marjansävyihin sekä rauhalliseen jalkahoito- ja hierontatilaamme.">
+            <h2 class="section-title" data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria" data-vi="Bộ sưu tập Nail & Spa">Nail &amp; Spa Lookbook</h2>
+            <p class="section-lead" data-en="Browse natural sheer rose sets, crisp micro-French finishes, seasonal burgundy shades, and our botanical pedicure and massage sanctuary." data-fi="Tutustu luonnollisiin maitoroosiin geelikynsiin, siroihin ranskalaisiin lakkauksiin, kauden marjansävyihin sekä rauhalliseen jalkahoito- ja hierontatilaamme." data-vi="Khám phá các mẫu móng gel hồng sữa tự nhiên, đầu móng French thanh mảnh, sắc đỏ rượu mùa đông cùng góc chăm sóc chân và massage yên tĩnh.">
               Browse natural sheer rose sets, crisp micro-French finishes, seasonal burgundy shades, and our botanical pedicure and massage sanctuary.
             </p>
           </div>
 
           <div class="catalog-filters" role="group" aria-label="Filter nail and spa gallery">
-            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="all" aria-pressed="true" data-en="All Looks" data-fi="Kaikki tyylit">All Looks</button>
-            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="gel-nails" aria-pressed="false" data-en="Gel Nails" data-fi="Geelikynnet">Gel Nails</button>
-            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="manicure" aria-pressed="false" data-en="Gel Manicure" data-fi="Kestolakkaus">Gel Manicure</button>
-            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="pedicure-spa" aria-pressed="false" data-en="Pedicure & Spa" data-fi="Jalkahoito & Spa">Pedicure &amp; Spa</button>
+            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="all" aria-pressed="true" data-en="All Looks" data-fi="Kaikki tyylit" data-vi="Tất cả mẫu">All Looks</button>
+            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="gel-nails" aria-pressed="false" data-en="Gel Nails" data-fi="Geelikynnet" data-vi="Móng gel nối">Gel Nails</button>
+            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="manicure" aria-pressed="false" data-en="Gel Manicure" data-fi="Kestolakkaus" data-vi="Sơn gel">Gel Manicure</button>
+            <button type="button" class="filter-pill nail-filter-pill" data-nail-target="pedicure-spa" aria-pressed="false" data-en="Pedicure & Spa" data-fi="Jalkahoito & Spa" data-vi="Chăm sóc chân & Spa">Pedicure &amp; Spa</button>
           </div>
         </div>
 
         <div id="nail-gallery-grid" class="nail-gallery-grid"></div>
 
         <div id="nail-gallery-empty" class="catalog-empty" role="status">
-          <p data-en="No looks match this filter yet." data-fi="Tällä rajauksella ei ole vielä kuvia.">No looks match this filter yet.</p>
-          <button type="button" id="reset-nail-filter-btn" class="btn btn-secondary btn-sm" data-en="Show all looks" data-fi="Näytä kaikki">Show all looks</button>
+          <p data-en="No looks match this filter yet." data-fi="Tällä rajauksella ei ole vielä kuvia." data-vi="Chưa có hình ảnh nào trong mục này.">No looks match this filter yet.</p>
+          <button type="button" id="reset-nail-filter-btn" class="btn btn-secondary btn-sm" data-en="Show all looks" data-fi="Näytä kaikki" data-vi="Xem tất cả">Show all looks</button>
         </div>
       </div>
     </section>
@@ -173,21 +175,12 @@
     <section id="nail-menu" class="folio-section folio-section-deep">
       <div class="container">
         <div class="spa-detail-ledger-head">
-          <h2 class="section-title" data-en="Treatment Menu &amp; Direct Prices" data-fi="Palveluhinnasto">Treatment Menu &amp; Direct Prices</h2>
-          <span id="spa-payments-note" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (länsimainen urheilu- ja klassinen hieronta)">MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)</span>
+          <h2 class="section-title" data-en="Treatment Menu &amp; Direct Prices" data-fi="Palveluhinnasto" data-vi="Bảng giá dịch vụ">Treatment Menu &amp; Direct Prices</h2>
+          <span id="spa-payments-note" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (länsimainen urheilu- ja klassinen hieronta)" data-vi="MobilePay, S-Pankki, Edenred &amp; ePassi (massage thể thao/cổ điển phương Tây)">MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)</span>
         </div>
 
-        <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs">
-          <button type="button" class="spa-menu-tab" data-spa-cat="kadet-kynnet" aria-pressed="true" data-en="Hands/Nails (12)" data-fi="Kädet/kynnet (12)">Hands/Nails (12)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="jalkahoidot" aria-pressed="false" data-en="Pedicures (6)" data-fi="Jalkahoidot (6)">Pedicures (6)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="urheiluhieronta" aria-pressed="false" data-en="Sports Massage (12)" data-fi="Urheiluhieronta (12)">Sports Massage (12)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="thaihieronta" aria-pressed="false" data-en="Thai Massage (11)" data-fi="Thaihieronta (11)">Thai Massage (11)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="vietnamilainen-hieronta" aria-pressed="false" data-en="Vietnamese Massage (7)" data-fi="Vietnamilainen hieronta (7)">Vietnamese Massage (7)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="hius-paanahan-hoito" aria-pressed="false" data-en="Relaxing Hair &amp; Scalp Care (3)" data-fi="Rentouttava hius- ja päänahan hoito (3)">Relaxing Hair &amp; Scalp Care (3)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="harjoittelijahoidot" aria-pressed="false" data-en="Trainee Treatments (7)" data-fi="Harjoittelijahoidot (7)">Trainee Treatments (7)</button>
-          <button type="button" class="spa-menu-tab" data-spa-cat="overview" aria-pressed="false" data-en="Featured (4)" data-fi="Suosituimmat (4)">Featured (4)</button>
-        </div>
-
+        <div id="spa-discount-banner" class="spa-discount-banner" hidden></div>
+        <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs"></div>
         <div id="spa-active-cat-meta" class="spa-active-cat-meta" hidden></div>
         <ul id="spa-detail-list" class="spa-detail-list"></ul>
         <div id="spa-addons-box" class="spa-addons-box" hidden></div>
@@ -196,9 +189,9 @@
           <div class="ritual-card">
             <div class="ritual-card-head">
               <svg class="icon" aria-hidden="true"><use href="#ph-coffee"/></svg>
-              <span data-en="Warm Kahvi Included" data-fi="Lämmin kahvi sisältyy">Warm Kahvi Included</span>
+              <span data-en="Warm Kahvi Included" data-fi="Lämmin kahvi sisältyy" data-vi="Mời sẵn cà phê nóng">Warm Kahvi Included</span>
             </div>
-            <p data-en="Every manicure, pedicure, or massage visit includes freshly brewed warm coffee in a calm, unhurried room." data-fi="Jokainen kynsi-, jalkahoito- ja hierontakäynti sisältää tuoreen lämpimän kahvin rauhallisessa tunnelmassa.">
+            <p data-en="Every manicure, pedicure, or massage visit includes freshly brewed warm coffee in a calm, unhurried room." data-fi="Jokainen kynsi-, jalkahoito- ja hierontakäynti sisältää tuoreen lämpimän kahvin rauhallisessa tunnelmassa." data-vi="Mỗi buổi làm móng, chăm sóc chân hay massage đều tặng kèm tách cà phê nóng trong không gian thư thái.">
               Every manicure, pedicure, or massage visit includes freshly brewed warm coffee in a calm, unhurried room.
             </p>
           </div>
@@ -206,10 +199,10 @@
           <div class="ritual-card">
             <div class="ritual-card-head">
               <svg class="icon" aria-hidden="true"><use href="#ph-sparkle"/></svg>
-              <span data-en="Careful Huolto & Gentle Removal" data-fi="Huolellinen huolto & poisto">Careful Huolto &amp; Gentle Removal</span>
+              <span data-en="Careful Huolto & Gentle Removal" data-fi="Huolellinen huolto & poisto" data-vi="Dặm móng & Tháo gel nhẹ nhàng">Careful Huolto &amp; Gentle Removal</span>
             </div>
-            <p data-en="Need maintenance (Huolto) or a custom shape? Mention your current nails when booking so we reserve enough time." data-fi="Tarvitsetko geelikynsien huollon tai toiveidesi mukaisen muodon? Mainitse asiasta varatessa, niin varaamme riittävästi aikaa.">
-              Need maintenance (Huolto) or a custom shape? Mention your current nails when booking so we reserve enough time.
+            <p data-en="Need maintenance (Huolto) or a custom shape? Mention your current nails in your Timma booking note so we reserve enough time." data-fi="Tarvitsetko geelikynsien huollon tai toiveidesi mukaisen muodon? Mainitse asiasta Timma-varauksen lisätiedoissa, niin varaamme riittävästi aikaa." data-vi="Cần dặm lại móng (Huolto) hoặc tạo dáng riêng? Hãy ghi chú tình trạng móng hiện tại khi đặt trên Timma để tiệm dành đủ thời gian cho bạn.">
+              Need maintenance (Huolto) or a custom shape? Mention your current nails in your Timma booking note so we reserve enough time.
             </p>
           </div>
         </div>
@@ -217,13 +210,13 @@
         <div class="custom-order-strip">
           <div class="custom-order-strip-inner">
             <div class="custom-order-copy">
-              <h3 data-en="Make it a 2-in-1 Bouquet + Nail/Spa Gift Card" data-fi="Yhdistä kukkakimppu + Kynsi-/Spa-lahjakortti">Make it a 2-in-1 Bouquet + Nail/Spa Gift Card</h3>
-              <p data-en="Pick a hand-tied seasonal bouquet and pair it with any nail, pedicure, or massage voucher on our main page calculator." data-fi="Valitse käsin sidottu kukkakimppu ja liitä siihen kynsi-, jalkahoito- tai hierontalahjakortti etusivumme laskurilla.">
+              <h3 data-en="Make it a 2-in-1 Bouquet + Nail/Spa Gift Card" data-fi="Yhdistä kukkakimppu + Kynsi-/Spa-lahjakortti" data-vi="Ghép thành Thẻ quà tặng 2 trong 1: Hoa + Nail/Spa">Make it a 2-in-1 Bouquet + Nail/Spa Gift Card</h3>
+              <p data-en="Pick a hand-tied seasonal bouquet and pair it with any nail, pedicure, or massage voucher on our main page calculator." data-fi="Valitse käsin sidottu kukkakimppu ja liitä siihen kynsi-, jalkahoito- tai hierontalahjakortti etusivumme laskurilla." data-vi="Chọn bó hoa tươi bó tay và ghép cùng phiếu làm móng, chăm sóc chân hoặc massage ngay trên bảng tính ở trang chủ.">
                 Pick a hand-tied seasonal bouquet and pair it with any nail, pedicure, or massage voucher on our main page calculator.
               </p>
             </div>
-            <a href="index.html#gift-pocket" class="btn btn-primary">
-              <span data-en="Build 2-in-1 Gift Card" data-fi="Kokoa 2-in-1 lahjakortti">Build 2-in-1 Gift Card</span>
+            <a href="../index.html#gift-pocket" class="btn btn-primary">
+              <span data-en="Build 2-in-1 Gift Card" data-fi="Kokoa 2-in-1 lahjakortti" data-vi="Chọn Thẻ quà tặng 2 trong 1">Build 2-in-1 Gift Card</span>
               <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
             </a>
           </div>
@@ -235,31 +228,31 @@
   <footer class="folio-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <a href="index.html" class="brand-lockup">
+        <a href="../index.html" class="brand-lockup">
           <span class="brand-rose-dot" aria-hidden="true"></span>
           <span class="brand-wordmark">Aava Floristi &amp; Spa</span>
         </a>
-        <span class="footer-copy" data-en="© 2026 Aava Floristi & Spa (Tmi - Trian). Handcrafted in Finland." data-fi="© 2026 Aava Floristi & Spa (Tmi - Trian). Kukkien iloa, kauniita kynsiä ja hyvinvointia.">
+        <span class="footer-copy" data-en="© 2026 Aava Floristi & Spa (Tmi - Trian). Handcrafted in Finland." data-fi="© 2026 Aava Floristi & Spa (Tmi - Trian). Kukkien iloa, kauniita kynsiä ja hyvinvointia." data-vi="© 2026 Aava Floristi & Spa (Tmi - Trian). Gửi trọn niềm vui hoa tươi và phút giây thư giãn tại Phần Lan.">
           © 2026 Aava Floristi &amp; Spa (Tmi - Trian). Handcrafted in Finland.
         </span>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="index.html#flowers" data-en="Flowers" data-fi="Kukat">Flowers</a>
-        <a href="nails.html" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
-        <a href="index.html#about" data-en="Story" data-fi="Tarina">Story</a>
-        <a href="index.html#visit" data-en="Visit" data-fi="Käy & Varaa">Visit</a>
-        <a href="nails.html?edit=1" id="owner-edit-link" class="footer-owner-link" data-en="Owner" data-fi="Omistaja">Owner</a>
+        <a href="../index.html#flowers" data-en="Flowers" data-fi="Kukat" data-vi="Hoa tươi">Flowers</a>
+        <a href="./" data-en="Nails & Spa" data-fi="Kynnet & Spa" data-vi="Nail & Spa">Nails &amp; Spa</a>
+        <a href="../index.html#about" data-en="Story" data-fi="Tarina" data-vi="Câu chuyện">Story</a>
+        <a href="../index.html#visit" data-en="Visit" data-fi="Käy & Varaa" data-vi="Ghé tiệm">Visit</a>
+        <a href="?edit=1" id="owner-edit-link" class="footer-owner-link" data-en="Owner" data-fi="Omistaja" data-vi="Quản trị">Owner</a>
       </nav>
     </div>
   </footer>
 
-  <script src="./assets/vendor/gsap/gsap.min.js" defer></script>
-  <script src="./assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
-  <script src="./assets/vendor/gsap/Flip.min.js" defer></script>
-  <script src="./assets/vendor/gsap/ScrollToPlugin.min.js" defer></script>
-  <script src="./assets/content-fallback.js" defer></script>
-  <script src="./assets/motion.js" defer></script>
-  <script src="./assets/app.js" defer></script>
+  <script src="../assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="../assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/vendor/gsap/Flip.min.js" defer></script>
+  <script src="../assets/vendor/gsap/ScrollToPlugin.min.js" defer></script>
+  <script src="../assets/js/content-fallback.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <script src="../assets/js/app.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
         "price": 35,
         "label": {
           "en": "Roses (35€)",
-          "fi": "Ruusut (35€)"
+          "fi": "Ruusut (35€)",
+          "vi": "Hoa hồng (35€)"
         }
       },
       {
@@ -14,7 +15,8 @@
         "price": 25,
         "label": {
           "en": "Tulip Bundle (25€)",
-          "fi": "Tulppaanit (25€)"
+          "fi": "Tulppaanit (25€)",
+          "vi": "Bó hoa Tulip (25€)"
         }
       },
       {
@@ -22,7 +24,8 @@
         "price": 45,
         "label": {
           "en": "Grand Bouquet (45€)",
-          "fi": "Juhlakimppu (45€)"
+          "fi": "Juhlakimppu (45€)",
+          "vi": "Bó hoa tiệc lớn (45€)"
         }
       }
     ],
@@ -33,7 +36,8 @@
         "serviceOption": "nails",
         "label": {
           "en": "Spa Pedicure (55€)",
-          "fi": "Spa-jalkahoito (55€)"
+          "fi": "Spa-jalkahoito (55€)",
+          "vi": "Chăm sóc chân Spa (55€)"
         }
       },
       {
@@ -42,7 +46,8 @@
         "serviceOption": "nails",
         "label": {
           "en": "Gel Polish (35€)",
-          "fi": "Geelilakkaus (35€)"
+          "fi": "Geelilakkaus (35€)",
+          "vi": "Sơn gel (35€)"
         }
       },
       {
@@ -51,7 +56,8 @@
         "serviceOption": "nails",
         "label": {
           "en": "UV Gel Nails (66€)",
-          "fi": "UV-geelikynnet (66€)"
+          "fi": "UV-geelikynnet (66€)",
+          "vi": "Đắp móng gel UV (66€)"
         }
       },
       {
@@ -60,7 +66,8 @@
         "serviceOption": "spa",
         "label": {
           "en": "Head Spa (48€)",
-          "fi": "Head Spa (48€)"
+          "fi": "Head Spa (48€)",
+          "vi": "Gội đầu dưỡng sinh Head Spa (48€)"
         }
       },
       {
@@ -69,16 +76,18 @@
         "serviceOption": "spa",
         "label": {
           "en": "Massage 30m (45€)",
-          "fi": "Hieronta 30m (45€)"
+          "fi": "Hieronta 30m (45€)",
+          "vi": "Massage 30 phút (45€)"
         }
       }
     ]
   },
   "story": {
-    "image": "/assets/images/boutique-story.jpg",
+    "image": "/assets/images/studio/boutique-story.jpg",
     "imageAlt": {
       "en": "Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign",
-      "fi": "Aava Floristi & Span valoisa myymälä: viherkasvihyllyt, tuoreita kukkaämpäreitä, valkoinen onnenkissa tiskillä ja pinkki Floristi-valokyltti"
+      "fi": "Aava Floristi & Span valoisa myymälä: viherkasvihyllyt, tuoreita kukkaämpäreitä, valkoinen onnenkissa tiskillä ja pinkki Floristi-valokyltti",
+      "vi": "Không gian ngập tràn ánh sáng của Aava Floristi & Spa với kệ cây xanh, xô hoa tươi, mèo thần tài trên quầy và biển đèn Floristi màu hồng"
     }
   }
 }

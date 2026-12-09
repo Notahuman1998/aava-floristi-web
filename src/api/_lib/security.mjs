@@ -274,8 +274,8 @@ export function validateImageUpload(filename, dataUrl) {
   }
   return {
     safeName,
-    repoPath: `assets/images/${safeName}`,
-    publicPath: `/assets/images/${safeName}`,
+    repoPath: `assets/images/uploads/${safeName}`,
+    publicPath: `/assets/images/uploads/${safeName}`,
     base64,
   };
 }

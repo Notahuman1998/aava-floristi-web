@@ -4,141 +4,176 @@
     "christmas": {
       "enabled": true,
       "showDelayMs": 1400,
+      "discountPercent": 10,
+      "discountBadge": {
+        "en": "-10% · 1 Year in Puistola & Christmas",
+        "fi": "-10 % · 1 vuosi Puistolassa & joulu",
+        "vi": "-10% · 1 năm tại Puistola & Giáng sinh"
+      },
       "heroBanner": {
         "enabled": true,
         "label": {
-          "en": "Christmas Campaign",
-          "fi": "Joulukampanja"
+          "en": "1 Year in Puistola & Christmas · -10%",
+          "fi": "1 vuosi Puistolassa & joulu · -10 %",
+          "vi": "1 năm tại Puistola & Giáng sinh · -10%"
         },
         "text": {
-          "en": "Holiday Amaryllis & Rose Bouquets paired with a Nail or Spa Gift Card, wrapped with silk ribbon in store.",
-          "fi": "Joulun amaryllis- & ruusukimput yhdessä Kynsi- tai Spa-lahjakortin kanssa, valmiina paketoituna myymälästä."
+          "en": "10 years of Aava Floristi & Spa — celebrating our 1st year in Puistola & Christmas with 10% off bouquets, houseplants, 2-in-1 Gift Cards, and nail & spa treatments.",
+          "fi": "10 vuotta Aava Floristi & Spata — juhlimme 1. vuottamme Puistolassa & joulua 10 % alennuksella kukkakimpuista, kasveista, 2-in-1 lahjakorteista ja hoidoista.",
+          "vi": "10 năm Aava Floristi & Spa — mừng kỷ niệm 1 năm tại Puistola và Giáng sinh, giảm 10% cho hoa bó, cây xanh, Thẻ quà tặng 2 trong 1 và dịch vụ nail & spa."
         },
         "ctaLabel": {
-          "en": "View Christmas Offer",
-          "fi": "Katso joulutarjous"
+          "en": "Claim 10% Offer",
+          "fi": "Katso -10 % tarjous",
+          "vi": "Xem ưu đãi -10%"
         }
       },
       "popup": {
-        "image": "/assets/images/christmas-campaign.jpg",
+        "image": "/assets/images/flowers/christmas-campaign.jpg",
         "imageAlt": {
           "en": "Nordic Christmas bouquet of crimson roses, red amaryllis, and spruce tied with burgundy silk ribbon beside a gift card envelope",
-          "fi": "Joulukimppu punaisista ruusuista, amarylliksestä ja havuista silkkirusetilla lahjakorttikuoren vieressä"
+          "fi": "Joulukimppu punaisista ruusuista, amarylliksestä ja havuista silkkirusetilla lahjakorttikuoren vieressä",
+          "vi": "Bó hoa Giáng sinh Bắc Âu gồm hoa hồng đỏ, hoa loa kèn đỏ và cành thông thắt ruy-băng lụa cạnh phong bì thẻ quà tặng"
         },
         "title": {
-          "en": "Christmas Bouquet & Spa Gift Card",
-          "fi": "Joulun kukka- & Spa-lahjakortti"
+          "en": "1 Year in Puistola & Christmas — 10% Off",
+          "fi": "1 vuosi Puistolassa & joulu — -10 %",
+          "vi": "Kỷ niệm 1 năm tại Puistola & Giáng sinh — Giảm 10%"
         },
         "body": {
-          "en": "Pre-order a festive amaryllis & crimson rose bouquet paired with a Gel Manicure, Spa Pedicure, or Relaxing Massage voucher. Beautifully gift-wrapped with warm kahvi while you wait.",
-          "fi": "Tilaa ennakkoon juhlava amaryllis- ja ruusukimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti. Kauniisti lahjapaketoituna lämpimän kahvin kera."
+          "en": "Aava Floristi & Spa has been part of local life for 10 years, and we are celebrating our 1st year in our Puistola store together with Christmas! Enjoy 10% off fresh bouquets, houseplants, 2-in-1 Gift Cards, and nail & spa treatments.",
+          "fi": "Aava Floristi & Spa on palvellut jo 10 vuoden ajan — nyt juhlimme 1. vuottamme Puistolan myymälässä yhdessä joulun kanssa! Saat 10 % alennuksen tuoreista kimpuista, viherkasveista, 2-in-1 lahjakorteista sekä kynsi- ja spahoidoista.",
+          "vi": "Aava Floristi & Spa đã đồng hành suốt 10 năm — và nay chúng tôi mừng kỷ niệm 1 năm chuyển cửa hàng về Puistola cùng mùa Giáng sinh! Giảm ngay 10% cho hoa tươi bó tay, cây xanh, Thẻ quà tặng 2 trong 1 cùng các dịch vụ nail & spa."
         },
         "note": {
-          "en": "Holiday pre-orders open now. Reserve early for Christmas week pickup.",
-          "fi": "Joulun ennakkotilaukset ovat auki. Varaa noutoaika joulun pyhille hyvissä ajoin."
+          "en": "How to claim: mention \"1 Year in Puistola -10%\" at our counter, on WhatsApp, or in your Timma booking note.",
+          "fi": "Näin lunastat: mainitse \"Puistola 1 v -10 %\" myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.",
+          "vi": "Cách nhận ưu đãi: chỉ cần nhắc \"1 năm Puistola -10%\" tại cửa hàng, trên WhatsApp hoặc trong ghi chú đặt lịch Timma."
         },
         "ctaLabel": {
-          "en": "Reserve Christmas Gift Card",
-          "fi": "Varaa joululahjakortti"
+          "en": "Order Flowers / Gift Card (-10%)",
+          "fi": "Tilaa kukat / lahjakortti (-10 %)",
+          "vi": "Đặt hoa / Thẻ quà tặng (-10%)"
         },
         "prefillService": "giftcard",
         "prefillNote": {
-          "en": "Christmas Campaign request: Holiday Bouquet + Nail/Spa Gift Card. Preferred pickup date before Christmas: ",
-          "fi": "Joulukampanjapyyntö: Joulukimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä ennen joulua: "
+          "en": "1 Year in Puistola & Christmas (-10% offer): Holiday Bouquet / 2-in-1 Gift Card. Preferred pickup day: ",
+          "fi": "1 vuosi Puistolassa & joulu (-10 % tarjous): Joulukimppu / 2-in-1 lahjakortti. Toivottu noutopäivä: ",
+          "vi": "Ưu đãi 1 năm tại Puistola & Giáng sinh (-10%): Bó hoa Giáng sinh / Thẻ quà tặng 2 trong 1. Ngày dự kiến ghé lấy: "
         }
       }
     },
     "mothers-day": {
       "enabled": true,
       "showDelayMs": 1400,
+      "discountPercent": 0,
       "heroBanner": {
         "enabled": true,
         "label": {
           "en": "Mother's Day Offer",
-          "fi": "Äitienpäivätarjous"
+          "fi": "Äitienpäivätarjous",
+          "vi": "Ưu đãi Ngày của Mẹ"
         },
         "text": {
           "en": "Reserve hand-tied Mother's Day roses paired with a relaxing Spa Pedicure or Gel Manicure voucher.",
-          "fi": "Varaa äitienpäivän ruusukimppu yhdessä rentouttavan jalkahoidon tai kestolakkauksen lahjakortin kanssa."
+          "fi": "Varaa äitienpäivän ruusukimppu yhdessä rentouttavan jalkahoidon tai kestolakkauksen lahjakortin kanssa.",
+          "vi": "Đặt trước bó hoa hồng bó tay tặng Mẹ kèm phiếu chăm sóc chân Spa hoặc sơn gel thư giãn."
         },
         "ctaLabel": {
           "en": "View Offer",
-          "fi": "Katso tarjous"
+          "fi": "Katso tarjous",
+          "vi": "Xem ưu đãi"
         }
       },
       "popup": {
-        "image": "/assets/images/celebrations-floral.jpg",
+        "image": "/assets/images/flowers/celebrations-floral.jpg",
         "imageAlt": {
           "en": "Mother's Day garden rose bouquet tied with silk ribbon",
-          "fi": "Äitienpäivän ruusukimppu silkkirusetilla"
+          "fi": "Äitienpäivän ruusukimppu silkkirusetilla",
+          "vi": "Bó hoa hồng Ngày của Mẹ thắt ruy-băng lụa"
         },
         "title": {
           "en": "Mother's Day 2-in-1 Gift Set",
-          "fi": "Äitienpäivän 2-in-1 lahjasetti"
+          "fi": "Äitienpäivän 2-in-1 lahjasetti",
+          "vi": "Quà tặng 2 trong 1 Ngày của Mẹ"
         },
         "body": {
-          "en": "Surprise Mom with fresh hand-tied roses and a quiet Nail or Spa Gift Card from our studio. Ready for walk-in pickup or pre-order.",
-          "fi": "Yllätä äiti tuoreella ruusukimpulla sekä rauhallisella Kynsi- tai Spa-lahjakortilla. Saatavilla ennakkotilauksella ja noudolla."
+          "en": "Surprise Mom with fresh hand-tied roses and a quiet Nail or Spa Gift Card from our studio. Ready for walk-in pickup or WhatsApp pre-order.",
+          "fi": "Yllätä äiti tuoreella ruusukimpulla sekä rauhallisella Kynsi- tai Spa-lahjakortilla. Saatavilla myymälästä tai WhatsApp-ennakkotilauksella.",
+          "vi": "Mang bất ngờ tặng Mẹ với bó hoa hồng tươi bó tay và Thẻ quà tặng Nail hoặc Spa êm dịu. Có sẵn tại cửa hàng hoặc đặt trước qua WhatsApp."
         },
         "note": {
           "en": "Pre-order early for Mother's Day weekend pickup.",
-          "fi": "Tee ennakkotilaus ajoissa äitienpäiväviikonlopun noutoa varten."
+          "fi": "Tee ennakkotilaus ajoissa äitienpäiväviikonlopun noutoa varten.",
+          "vi": "Đặt trước sớm để nhận hoa vào cuối tuần Ngày của Mẹ."
         },
         "ctaLabel": {
           "en": "Reserve Mother's Day Set",
-          "fi": "Varaa äitienpäivälahja"
+          "fi": "Varaa äitienpäivälahja",
+          "vi": "Đặt quà Ngày của Mẹ"
         },
         "prefillService": "giftcard",
         "prefillNote": {
-          "en": "Mother's Day 2-in-1 Gift Set inquiry: Bouquet + Nail/Spa Gift Card. Preferred pickup date: ",
-          "fi": "Äitienpäivän 2-in-1 lahjasettipyyntö: Kukkakimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä: "
+          "en": "Mother's Day 2-in-1 Gift Set inquiry: Bouquet + Nail/Spa Gift Card. Preferred pickup day: ",
+          "fi": "Äitienpäivän 2-in-1 lahjasettipyyntö: Kukkakimppu + Kynsi-/Spa-lahjakortti. Toivottu noutopäivä: ",
+          "vi": "Đặt bộ quà 2 trong 1 Ngày của Mẹ: Bó hoa + Thẻ quà tặng Nail/Spa. Ngày ghé lấy: "
         }
       }
     },
     "seasonal-default": {
       "enabled": true,
       "showDelayMs": 1400,
+      "discountPercent": 0,
       "heroBanner": {
         "enabled": false,
         "label": {
           "en": "Seasonal Offer",
-          "fi": "Kausikampanja"
+          "fi": "Kausikampanja",
+          "vi": "Ưu đãi theo mùa"
         },
         "text": {
           "en": "Pair any freshly wrapped seasonal bouquet with a Nail or Spa Gift Card in one visit.",
-          "fi": "Yhdistä tuore kukkakimppu ja Kynsi- tai Spa-lahjakortti yhdellä käynnillä."
+          "fi": "Yhdistä tuore kukkakimppu ja Kynsi- tai Spa-lahjakortti yhdellä käynnillä.",
+          "vi": "Kết hợp bó hoa tươi theo mùa với Thẻ quà tặng Nail hoặc Spa chỉ trong một lần ghé thăm."
         },
         "ctaLabel": {
           "en": "See Offer",
-          "fi": "Katso tarjous"
+          "fi": "Katso tarjous",
+          "vi": "Xem ưu đãi"
         }
       },
       "popup": {
-        "image": "/assets/images/celebrations-floral.jpg",
+        "image": "/assets/images/flowers/celebrations-floral.jpg",
         "imageAlt": {
           "en": "Seasonal bouquet with white and dusty-rose garden roses tied with silk ribbon",
-          "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla"
+          "fi": "Kausikimppu valkoisista ja roosan sävyisistä puutarharuusuista silkkirusetilla",
+          "vi": "Bó hoa hồng trắng và hồng phấn theo mùa thắt ruy-băng lụa"
         },
         "title": {
           "en": "Seasonal Bouquet & Spa Gift Offer",
-          "fi": "Kauden kukka- & Spa-lahjaidea"
+          "fi": "Kauden kukka- & Spa-lahjaidea",
+          "vi": "Gợi ý Quà tặng Hoa & Spa theo mùa"
         },
         "body": {
           "en": "Pair any freshly wrapped seasonal bouquet with a Gel Manicure, Spa Pedicure, or Massage voucher in one visit. Ready to pick up at our counter.",
-          "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme."
+          "fi": "Yhdistä tuore sidottu kukkakimppu sekä kestolakkaus-, jalkahoito- tai hierontalahjakortti yhdellä käynnillä. Valmiina noudettavaksi tiskiltämme.",
+          "vi": "Kết hợp bó hoa tươi theo mùa với phiếu sơn gel, chăm sóc chân Spa hoặc massage thư giãn. Luôn sẵn sàng tại quầy cửa hàng."
         },
         "note": {
-          "en": "Available for walk-in pickup or advance reservation at our counter.",
-          "fi": "Saatavilla noudettavaksi tiskiltämme tai ennakkovarauksella."
+          "en": "Available for walk-in pickup or WhatsApp pre-order.",
+          "fi": "Saatavilla myymälästä tai ennakkovarauksella WhatsAppilla.",
+          "vi": "Có sẵn mua trực tiếp tại cửa hàng hoặc đặt trước qua WhatsApp."
         },
         "ctaLabel": {
           "en": "Build 2-in-1 Gift Card",
-          "fi": "Kokoa 2-in-1 lahjakortti"
+          "fi": "Kokoa 2-in-1 lahjakortti",
+          "vi": "Chọn Thẻ quà tặng 2 trong 1"
         },
         "prefillService": "giftcard",
         "prefillNote": {
-          "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup date: ",
-          "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: "
+          "en": "Interested in the Seasonal 2-in-1 Bouquet + Spa Gift Card offer. Preferred pickup day: ",
+          "fi": "Kiinnostunut kauden 2-in-1 Kukkakimppu + Spa-lahjakortista. Toivottu noutopäivä: ",
+          "vi": "Tôi quan tâm đến Thẻ quà tặng 2 trong 1 Hoa + Spa theo mùa. Ngày dự kiến ghé lấy: "
         }
       }
     }

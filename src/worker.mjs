@@ -27,6 +27,9 @@ export default {
     const handler = ROUTES[pathname];
 
     if (!handler) {
+      if (pathname === "/nails.html") {
+        return Response.redirect(new URL("/nails/" + url.search, url.origin), 301);
+      }
       if (pathname.startsWith("/api/")) {
         return withHeaders(Response.json({ error: "Not found" }, { status: 404 }));
       }

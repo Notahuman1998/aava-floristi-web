@@ -7,17 +7,21 @@
   "whatsappNumber": "358413191686",
   "timmaUrl": "https://timma.fi/yritys/aava-floristi-sincere-9-master",
   "timmaEmbedUrl": "",
+  "mapQuery": "Puistolantori 1, 00760 Helsinki, Finland",
   "paymentsNote": {
     "en": "MobilePay, S-Pankki, Edenred & ePassi (Western Sports/Classic Massage)",
-    "fi": "MobilePay, S-Pankki, Edenred & ePassi (länsimainen urheilu- ja klassinen hieronta)"
+    "fi": "MobilePay, S-Pankki, Edenred & ePassi (länsimainen urheilu- ja klassinen hieronta)",
+    "vi": "MobilePay, S-Pankki, Edenred & ePassi (massage thể thao/cổ điển phương Tây)"
   },
   "addressLine": {
     "en": "Puistolantori 1, 00760 Helsinki (Puistola)",
-    "fi": "Puistolantori 1, 00760 Helsinki (Puistola)"
+    "fi": "Puistolantori 1, 00760 Helsinki (Puistola)",
+    "vi": "Puistolantori 1, 00760 Helsinki (Puistola)"
   },
   "addressHint": {
     "en": "Puistola station square (Puistori) · Free parking · Buy flowers in-store or via WhatsApp · Book nails & spa on Timma.",
-    "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Kukat myymälästä tai WhatsAppilla · Hoidot Timmasta."
+    "fi": "Puistolan ostoskeskus (Puistori) · Ilmainen pysäköinti · Kukat myymälästä tai WhatsAppilla · Hoidot Timmasta.",
+    "vi": "Quảng trường ga Puistola (Puistori) · Đậu xe miễn phí · Mua hoa tại cửa hàng hoặc qua WhatsApp · Đặt nail & spa qua Timma."
   },
   "hours": [
     {
@@ -26,7 +30,8 @@
       "close": "19:00",
       "day": {
         "en": "Monday - Friday",
-        "fi": "Maanantai - Perjantai"
+        "fi": "Maanantai - Perjantai",
+        "vi": "Thứ Hai - Thứ Sáu"
       }
     },
     {
@@ -35,7 +40,8 @@
       "close": "16:00",
       "day": {
         "en": "Saturday",
-        "fi": "Lauantai"
+        "fi": "Lauantai",
+        "vi": "Thứ Bảy"
       }
     },
     {
@@ -44,7 +50,8 @@
       "close": "16:00",
       "day": {
         "en": "Sunday",
-        "fi": "Sunnuntai"
+        "fi": "Sunnuntai",
+        "vi": "Chủ Nhật"
       }
     }
   ]

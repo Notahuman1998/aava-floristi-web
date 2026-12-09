@@ -6,10 +6,10 @@
   <meta name="description" content="Aava Floristi & Spa in Finland: fresh seasonal bouquets, lush houseplants, gel nails, spa pedicures, massage, warm coffee, and 2-in-1 Bouquet + Spa Gift Cards since 2016.">
   <title>Aava Floristi &amp; Spa | Flowers, Nails &amp; Quiet Spa in Finland</title>
 
-  <link rel="preload" as="image" href="./assets/images/roses-bouquet.jpg" fetchpriority="high">
-  <link rel="preload" as="image" href="./assets/images/nail-berry-kahvi.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/images/flowers/roses-bouquet.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/images/nails/nail-berry-kahvi.jpg" fetchpriority="high">
   <link rel="stylesheet" href="./assets/fonts/folio-fonts.css">
-  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
 
   <script>
     (function () {
@@ -24,8 +24,8 @@
     })();
   </script>
 </head>
-<body data-page="home">
-  <a href="#main-content" class="skip-link" data-en="Skip to main content" data-fi="Siirry sisältöön">Skip to main content</a>
+<body data-page="home" data-base=".">
+  <a href="#main-content" class="skip-link" data-en="Skip to main content" data-fi="Siirry sisältöön" data-vi="Chuyển đến nội dung chính">Skip to main content</a>
 
   <svg class="sr-only" aria-hidden="true" focusable="false">
     <symbol id="ph-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
@@ -56,22 +56,24 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#flowers" data-en="Flowers" data-fi="Kukat">Flowers</a>
-        <a href="nails.html" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
-        <a href="#about" data-en="Story" data-fi="Tarina">Story</a>
-        <a href="#visit" data-en="Visit" data-fi="Käy & Varaa">Visit</a>
+        <a href="#flowers" data-en="Flowers" data-fi="Kukat" data-vi="Hoa tươi">Flowers</a>
+        <a href="./nails/" data-en="Nails & Spa" data-fi="Kynnet & Spa" data-vi="Nail & Spa">Nails &amp; Spa</a>
+        <a href="#about" data-en="Story" data-fi="Tarina" data-vi="Câu chuyện">Story</a>
+        <a href="#visit" data-en="Visit" data-fi="Käy & Varaa" data-vi="Ghé tiệm">Visit</a>
       </nav>
 
       <div class="header-utility">
         <span id="header-hours-status" class="inline-hours-status tabular-nums">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="header-hours-text">Open today 09:30 - 18:00</span>
+          <span id="header-hours-text">Open today 09:00 - 19:00</span>
         </span>
 
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" id="btn-en" class="lang-btn" aria-pressed="true">EN</button>
           <span class="lang-divider" aria-hidden="true">/</span>
           <button type="button" id="btn-fi" class="lang-btn" aria-pressed="false">FI</button>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <button type="button" id="btn-vi" class="lang-btn" aria-pressed="false">VI</button>
         </div>
 
         <button type="button" id="theme-toggle" class="btn-icon" aria-label="Switch to daylight mode" aria-pressed="false">
@@ -89,14 +91,14 @@
 
   <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
     <nav class="mobile-nav-list" aria-label="Mobile menu links">
-      <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Viherkasvit">Flowers &amp; Plants</a>
-      <a href="nails.html" data-en="Nails & Spa Lookbook" data-fi="Kynsi- & Spa-galleria">Nails &amp; Spa Lookbook</a>
-      <a href="#spa" data-en="Service Menu & Prices" data-fi="Palveluhinnasto">Service Menu &amp; Prices</a>
-      <a href="#about" data-en="Our Story" data-fi="Tarinamme">Our Story</a>
-      <a href="#visit" data-en="Visit & Booking" data-fi="Käy & Varaa">Visit &amp; Booking</a>
+      <a href="#flowers" data-en="Flowers & Plants" data-fi="Kukat & Viherkasvit" data-vi="Hoa tươi & Cây xanh">Flowers &amp; Plants</a>
+      <a href="./nails/" data-en="Nails & Spa Lookbook" data-fi="Kynsi- & Spa-galleria" data-vi="Bộ sưu tập Nail & Spa">Nails &amp; Spa Lookbook</a>
+      <a href="#spa" data-en="Service Menu & Prices" data-fi="Palveluhinnasto" data-vi="Bảng giá dịch vụ">Service Menu &amp; Prices</a>
+      <a href="#about" data-en="Our Story" data-fi="Tarinamme" data-vi="Câu chuyện của tiệm">Our Story</a>
+      <a href="#visit" data-en="Visit & Booking" data-fi="Käy & Varaa" data-vi="Địa chỉ & Đặt lịch">Visit &amp; Booking</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <a id="mobile-gift-cta" href="#visit" class="btn btn-primary" style="width: 100%;" data-en="Reserve 2-in-1 Gift Card" data-fi="Varaa 2-in-1 lahjakortti">Reserve 2-in-1 Gift Card</a>
+      <a id="mobile-gift-cta" href="#visit" class="btn btn-primary" style="width: 100%;" data-en="Reserve 2-in-1 Gift Card" data-fi="Varaa 2-in-1 lahjakortti" data-vi="Đặt Thẻ quà tặng 2 trong 1">Reserve 2-in-1 Gift Card</a>
       <a id="mobile-phone-link" href="tel:+358413191686" class="contact-item">
         <svg class="icon" aria-hidden="true"><use href="#ph-phone"/></svg>
         <span id="mobile-phone-text" class="tabular-nums">+358 41 319 1686</span>
@@ -132,23 +134,23 @@
       <div class="container conservatory-hero-grid">
         <!-- Left Editorial Column: Headline + Warm Linen-Ivory 2-in-1 Voucher -->
         <div class="hero-editorial-col folio-enter" style="--delay: 0ms;">
-          <h1 class="hero-display-title" data-en="Flowers at the Door. Quiet Spa Within." data-fi="Kukat ovella. Rauhallinen spa sisällä.">
+          <h1 class="hero-display-title" data-en="Flowers at the Door. Quiet Spa Within." data-fi="Kukat ovella. Rauhallinen spa sisällä." data-vi="Hoa tươi trước cửa. Spa êm dịu bên trong.">
             Flowers at the Door. Quiet Spa Within.
           </h1>
 
-          <p class="hero-lead" data-en="Ten years of hand-tied Finnish bouquets, lush houseplants, gel nails, spa pedicures, and warm kahvi." data-fi="Kymmenen vuotta käsin sidottuja kukkakimppuja, viherkasveja, geelikynsiä, jalkahoitoja ja lämmintä kahvia.">
-            Ten years of hand-tied Finnish bouquets, lush houseplants, gel nails, spa pedicures, and warm kahvi.
+          <p class="hero-lead" data-en="Ten years of hand-tied Finnish bouquets, lush houseplants, gel nails, spa pedicures, and warm kahvi — now celebrating 1 year in Puistola." data-fi="Kymmenen vuotta käsin sidottuja kukkakimppuja, viherkasveja, geelikynsiä, jalkahoitoja ja lämmintä kahvia — nyt 1 vuosi Puistolassa." data-vi="Mười năm hoa tươi bó tay, cây xanh trang trí, móng gel, chăm sóc chân spa và cà phê nóng — mừng kỷ niệm 1 năm tại Puistola.">
+            Ten years of hand-tied Finnish bouquets, lush houseplants, gel nails, spa pedicures, and warm kahvi — now celebrating 1 year in Puistola.
           </p>
 
           <div id="gift-pocket" class="gift-pocket">
             <div class="gift-pocket-inner">
-              <h2 class="gift-pocket-title" data-en="2-in-1 Bouquet + Spa Gift Card" data-fi="2-in-1 Kimppu + Spa-lahjakortti">
+              <h2 class="gift-pocket-title" data-en="2-in-1 Bouquet + Spa Gift Card" data-fi="2-in-1 Kimppu + Spa-lahjakortti" data-vi="Thẻ quà tặng 2 trong 1: Hoa + Spa">
                 2-in-1 Bouquet + Spa Gift Card
               </h2>
 
               <div class="gift-pocket-selectors">
                 <div class="pocket-field">
-                  <label for="gift-bouquet" class="pocket-label" data-en="Bouquet" data-fi="Kukkakimppu">Bouquet</label>
+                  <label for="gift-bouquet" class="pocket-label" data-en="Bouquet" data-fi="Kukkakimppu" data-vi="Bó hoa">Bouquet</label>
                   <div class="select-wrap">
                     <select id="gift-bouquet" class="folio-select"></select>
                     <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
@@ -156,7 +158,7 @@
                 </div>
 
                 <div class="pocket-field">
-                  <label for="gift-treatment" class="pocket-label" data-en="Spa Treatment" data-fi="Hoito">Spa Treatment</label>
+                  <label for="gift-treatment" class="pocket-label" data-en="Spa Treatment" data-fi="Hoito" data-vi="Dịch vụ Spa">Spa Treatment</label>
                   <div class="select-wrap">
                     <select id="gift-treatment" class="folio-select"></select>
                     <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
@@ -165,12 +167,14 @@
               </div>
 
               <div class="gift-pocket-total">
-                <span id="gift-total-label" data-en="Total" data-fi="Yhteensä">Total</span>
+                <span id="gift-total-label" data-en="Total" data-fi="Yhteensä" data-vi="Tổng cộng">Total</span>
+                <s id="gift-original-amount" class="gift-original-amount tabular-nums" hidden>90€</s>
                 <strong id="gift-total-amount" class="tabular-nums">90€</strong>
               </div>
+              <div id="gift-discount-pill" class="gift-discount-pill" hidden></div>
 
               <button type="button" id="build-gift-card-btn" class="btn btn-primary gift-pocket-cta">
-                <span data-en="Reserve Gift Card" data-fi="Varaa lahjakortti">Reserve Gift Card</span>
+                <span data-en="Order Gift Card" data-fi="Tilaa lahjakortti" data-vi="Đặt Thẻ quà tặng">Order Gift Card</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </button>
             </div>
@@ -181,9 +185,9 @@
         <div class="hero-conservatory-stage folio-enter" style="--delay: 70ms;">
           <div class="hero-stage-head">
             <div id="folio-tabs" class="folio-tabs" role="group" aria-label="Preview floral category">
-              <button type="button" class="folio-tab-btn" data-folio-tab="bouquets" aria-pressed="true" data-en="Bouquets" data-fi="Kimput">Bouquets</button>
-              <button type="button" class="folio-tab-btn" data-folio-tab="tulips" aria-pressed="false" data-en="Tulips" data-fi="Tulppaanit">Tulips</button>
-              <button type="button" class="folio-tab-btn" data-folio-tab="plants" aria-pressed="false" data-en="Plants & Orchids" data-fi="Kasvit & orkideat">Plants &amp; Orchids</button>
+              <button type="button" class="folio-tab-btn" data-folio-tab="bouquets" aria-pressed="true" data-en="Bouquets" data-fi="Kimput" data-vi="Hoa bó">Bouquets</button>
+              <button type="button" class="folio-tab-btn" data-folio-tab="tulips" aria-pressed="false" data-en="Tulips" data-fi="Tulppaanit" data-vi="Hoa Tulip">Tulips</button>
+              <button type="button" class="folio-tab-btn" data-folio-tab="plants" aria-pressed="false" data-en="Plants & Orchids" data-fi="Kasvit & orkideat" data-vi="Cây xanh & Hoa lan">Plants &amp; Orchids</button>
             </div>
           </div>
 
@@ -191,7 +195,7 @@
             <div class="hero-plate-main">
               <img
                 id="folio-flower-photo"
-                src="./assets/images/roses-bouquet.jpg"
+                src="./assets/images/flowers/roses-bouquet.jpg"
                 alt="Hand-tied crimson and berry-rose bouquet wrapped in matte craft paper"
                 width="1200"
                 height="896"
@@ -204,7 +208,7 @@
               <div class="hero-plate-inset-media">
                 <img
                   id="spa-hero-photo"
-                  src="./assets/images/nail-berry-kahvi.jpg"
+                  src="./assets/images/nails/nail-berry-kahvi.jpg"
                   alt="Glossy berry-burgundy manicured hands cradling a stoneware cup of warm coffee by candlelight"
                   width="960"
                   height="1280"
@@ -212,8 +216,8 @@
                   decoding="async"
                 >
               </div>
-              <a href="nails.html" class="hero-inset-link">
-                <span data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria">Nail &amp; Spa Lookbook</span>
+              <a href="./nails/" class="hero-inset-link">
+                <span data-en="Nail & Spa Lookbook" data-fi="Kynsi- & Spa-galleria" data-vi="Bộ sưu tập Nail & Spa">Nail &amp; Spa Lookbook</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </a>
             </div>
@@ -234,42 +238,42 @@
       <div class="container">
         <div class="section-heading-row section-heading-split">
           <div>
-            <h2 class="section-title" data-en="Seasonal Floral & Plant Showcase" data-fi="Kauden kukat & viherkasvit">Seasonal Floral &amp; Plant Showcase</h2>
-            <p class="section-lead" data-en="Every stem is conditioned fresh each morning. Buy ready bouquets and houseplants in-store at Puistolantori 1 or order ahead via WhatsApp." data-fi="Huollamme leikkokukat joka aamu. Osta valmiit kimput ja viherkasvit myymälästämme Puistolantorilta tai tilaa ennakkoon WhatsAppilla.">
+            <h2 class="section-title" data-en="Seasonal Floral & Plant Showcase" data-fi="Kauden kukat & viherkasvit" data-vi="Hoa tươi theo mùa & Cây xanh">Seasonal Floral &amp; Plant Showcase</h2>
+            <p class="section-lead" data-en="Every stem is conditioned fresh each morning. Buy ready bouquets and houseplants in-store at Puistolantori 1 or order ahead via WhatsApp." data-fi="Huollamme leikkokukat joka aamu. Osta valmiit kimput ja viherkasvit myymälästämme Puistolantorilta tai tilaa ennakkoon WhatsAppilla." data-vi="Mỗi cành hoa đều được chăm dưỡng tươi mới mỗi sáng. Ghé mua trực tiếp tại cửa hàng Puistolantori 1 hoặc đặt trước qua WhatsApp.">
               Every stem is conditioned fresh each morning. Buy ready bouquets and houseplants in-store at Puistolantori 1 or order ahead via WhatsApp.
             </p>
           </div>
 
           <div class="catalog-filters" role="group" aria-label="Filter flower and plant showcase">
-            <button type="button" class="filter-pill" data-target="all" aria-pressed="true" data-en="All Favorites" data-fi="Kaikki suosikit">All Favorites</button>
-            <button type="button" class="filter-pill" data-target="bouquets" aria-pressed="false" data-en="Roses & Tulips" data-fi="Ruusut & tulppaanit">Roses &amp; Tulips</button>
-            <button type="button" class="filter-pill" data-target="plants" aria-pressed="false" data-en="Ficus & Houseplants" data-fi="Ficus & viherkasvit">Ficus &amp; Houseplants</button>
-            <button type="button" class="filter-pill" data-target="gifts" aria-pressed="false" data-en="Gifts & Vases" data-fi="Lahjat & maljakot">Gifts &amp; Vases</button>
+            <button type="button" class="filter-pill" data-target="all" aria-pressed="true" data-en="All Favorites" data-fi="Kaikki suosikit" data-vi="Tất cả">All Favorites</button>
+            <button type="button" class="filter-pill" data-target="bouquets" aria-pressed="false" data-en="Roses & Tulips" data-fi="Ruusut & tulppaanit" data-vi="Hoa hồng & Tulip">Roses &amp; Tulips</button>
+            <button type="button" class="filter-pill" data-target="plants" aria-pressed="false" data-en="Ficus & Houseplants" data-fi="Ficus & viherkasvit" data-vi="Ficus & Cây xanh">Ficus &amp; Houseplants</button>
+            <button type="button" class="filter-pill" data-target="gifts" aria-pressed="false" data-en="Gifts & Vases" data-fi="Lahjat & maljakot" data-vi="Quà tặng & Bình gốm">Gifts &amp; Vases</button>
           </div>
         </div>
 
         <div id="flower-grid" class="folio-catalog-grid"></div>
 
         <div id="flower-empty" class="catalog-empty" role="status">
-          <p data-en="No items match this filter right now." data-fi="Tällä rajauksella ei löytynyt tuotteita.">No items match this filter right now.</p>
-          <button type="button" id="reset-filter-btn" class="btn btn-secondary btn-sm" data-en="Show all items" data-fi="Näytä kaikki">Show all items</button>
+          <p data-en="No items match this filter right now." data-fi="Tällä rajauksella ei löytynyt tuotteita." data-vi="Hiện chưa có sản phẩm phù hợp với mục này.">No items match this filter right now.</p>
+          <button type="button" id="reset-filter-btn" class="btn btn-secondary btn-sm" data-en="Show all items" data-fi="Näytä kaikki" data-vi="Xem tất cả">Show all items</button>
         </div>
 
         <div class="custom-order-strip">
           <div class="custom-order-strip-inner">
             <div class="custom-order-copy">
-              <h3 data-en="Buy in-store or order custom bouquets on WhatsApp" data-fi="Osta myymälästä tai tilaa toivekimppu WhatsAppilla">Buy in-store or order custom bouquets on WhatsApp</h3>
-              <p data-en="Walk into our Puistolantori 1 boutique or send us the occasion, favorite colors, and budget on WhatsApp. We hand-tie your bouquet fresh while you enjoy warm kahvi." data-fi="Poikkea myymäläämme Puistolantori 1 tai laita WhatsAppilla tilaisuus, lempivärit ja hintaluokka. Sidomme kimpun tuoreena odottaessasi lämpimän kahvin äärellä.">
+              <h3 data-en="Buy in-store or order custom bouquets on WhatsApp" data-fi="Osta myymälästä tai tilaa toivekimppu WhatsAppilla" data-vi="Mua trực tiếp tại tiệm hoặc đặt bó hoa riêng qua WhatsApp">Buy in-store or order custom bouquets on WhatsApp</h3>
+              <p data-en="Walk into our Puistolantori 1 boutique or send us the occasion, favorite colors, and budget on WhatsApp. We hand-tie your bouquet fresh while you enjoy warm kahvi." data-fi="Poikkea myymäläämme Puistolantori 1 tai laita WhatsAppilla tilaisuus, lempivärit ja hintaluokka. Sidomme kimpun tuoreena odottaessasi lämpimän kahvin äärellä." data-vi="Ghé thẳng cửa hàng tại Puistolantori 1 hoặc nhắn WhatsApp dịp tặng, tông màu và ngân sách bạn muốn. Tiệm sẽ bó hoa tươi ngay tại chỗ trong lúc bạn nhâm nhi tách cà phê ấm.">
                 Walk into our Puistolantori 1 boutique or send us the occasion, favorite colors, and budget on WhatsApp. We hand-tie your bouquet fresh while you enjoy warm kahvi.
               </p>
             </div>
             <div class="custom-order-actions">
               <a id="custom-bouquet-whatsapp" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
-                <span data-en="Order on WhatsApp" data-fi="Tilaa WhatsAppilla">Order on WhatsApp</span>
+                <span data-en="Order on WhatsApp" data-fi="Tilaa WhatsAppilla" data-vi="Đặt qua WhatsApp">Order on WhatsApp</span>
               </a>
               <a href="#visit" class="btn btn-secondary">
-                <span data-en="Store & Hours" data-fi="Myymälä & aukiolo">Store &amp; Hours</span>
+                <span data-en="Store & Hours" data-fi="Myymälä & aukiolo" data-vi="Địa chỉ & Giờ mở cửa">Store &amp; Hours</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </a>
             </div>
@@ -278,18 +282,18 @@
       </div>
     </section>
 
-    <!-- SECTION 3: BEHIND THE FLORAL DOOR (Calm Teaser + Link to Dedicated nails.html) -->
+    <!-- SECTION 3: BEHIND THE FLORAL DOOR (Calm Teaser + Link to /nails/) -->
     <section id="spa" class="folio-section folio-section-deep">
       <div class="container">
         <div class="section-heading-row section-heading-split">
           <div>
-            <h2 class="section-title" data-en="Behind the floral door: Nails, Spa & Kahvi" data-fi="Kukkaoven takana: Kynnet, Spa & Kahvi">Behind the floral door: Nails, Spa &amp; Kahvi</h2>
-            <p class="section-lead" data-en="Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee." data-fi="Astu kukkaämpäreiden ohi rauhalliseen hoitohuoneeseemme nauttimaan geelikynsistä, jalkahoidosta, hieronnasta ja lämpimästä kahvista.">
+            <h2 class="section-title" data-en="Behind the floral door: Nails, Spa & Kahvi" data-fi="Kukkaoven takana: Kynnet, Spa & Kahvi" data-vi="Phía sau cửa hoa: Nail, Spa & Cà phê ấm">Behind the floral door: Nails, Spa &amp; Kahvi</h2>
+            <p class="section-lead" data-en="Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee." data-fi="Astu kukkaämpäreiden ohi rauhalliseen hoitohuoneeseemme nauttimaan geelikynsistä, jalkahoidosta, hieronnasta ja lämpimästä kahvista." data-vi="Bước qua những xô hoa tươi là không gian chăm sóc yên tĩnh dành cho móng gel tỉ mỉ, chăm sóc chân spa, massage thư giãn và tách cà phê nóng.">
               Step past the flower buckets into our calm studio room for careful gel nails, restorative pedicures, relaxing massage, and warm coffee.
             </p>
           </div>
-          <a href="nails.html" class="btn btn-secondary">
-            <span data-en="Open Nail & Spa Lookbook" data-fi="Avaa Kynsi- & Spa-galleria">Open Nail &amp; Spa Lookbook</span>
+          <a href="./nails/" class="btn btn-secondary">
+            <span data-en="Open Nail & Spa Lookbook" data-fi="Avaa Kynsi- & Spa-galleria" data-vi="Xem bộ sưu tập Nail & Spa">Open Nail &amp; Spa Lookbook</span>
             <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
           </a>
         </div>
@@ -299,21 +303,21 @@
             <figure class="spa-room-figure">
               <img
                 id="spa-room-photo"
-                src="./assets/images/spa-massage-room.jpg"
+                src="./assets/images/studio/spa-massage-room.jpg"
                 alt="Serene Scandinavian spa corner with folded grey linen towels, botanical oil bottle, massage stones, and eucalyptus"
                 width="1200"
                 height="896"
                 decoding="async"
               >
-              <figcaption data-en="Our quiet spa treatment room behind the flower boutique" data-fi="Rauhallinen hoitohuoneemme kukkakaupan yhteydessä">Our quiet spa treatment room behind the flower boutique</figcaption>
+              <figcaption data-en="Our quiet spa treatment room behind the flower boutique" data-fi="Rauhallinen hoitohuoneemme kukkakaupan yhteydessä" data-vi="Phòng chăm sóc spa yên tĩnh ngay phía sau tiệm hoa">Our quiet spa treatment room behind the flower boutique</figcaption>
             </figure>
 
-            <!-- Calm 3-Photo Nail Lookbook Teaser linking cleanly to nails.html -->
+            <!-- Calm 3-Photo Nail Lookbook Teaser linking cleanly to /nails/ -->
             <div class="lookbook-teaser-card">
               <div class="lookbook-teaser-head">
-                <h3 data-en="Recent Nail & Spa Looks" data-fi="Poimintoja kynsigalleriasta">Recent Nail &amp; Spa Looks</h3>
-                <a href="nails.html" class="lookbook-teaser-link">
-                  <span data-en="See all 8 looks" data-fi="Katso kaikki 8 tyyliä">See all 8 looks</span>
+                <h3 data-en="Recent Nail & Spa Looks" data-fi="Poimintoja kynsigalleriasta" data-vi="Mẫu Nail & Spa nổi bật">Recent Nail &amp; Spa Looks</h3>
+                <a href="./nails/" class="lookbook-teaser-link">
+                  <span data-en="See all 8 looks" data-fi="Katso kaikki 8 tyyliä" data-vi="Xem cả 8 mẫu">See all 8 looks</span>
                   <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
                 </a>
               </div>
@@ -324,9 +328,9 @@
               <div class="ritual-card">
                 <div class="ritual-card-head">
                   <svg class="icon" aria-hidden="true"><use href="#ph-coffee"/></svg>
-                  <span data-en="Warm Kahvi" data-fi="Lämmin kahvi">Warm Kahvi</span>
+                  <span data-en="Warm Kahvi" data-fi="Lämmin kahvi" data-vi="Cà phê nóng">Warm Kahvi</span>
                 </div>
-                <p data-en="Complimentary freshly brewed coffee served during your nail treatment or bouquet wrap." data-fi="Kupponen tuoretta kahvia sisältyy käyntiisi kynsihuollon tai kimpun sidonnan aikana.">
+                <p data-en="Complimentary freshly brewed coffee served during your nail treatment or bouquet wrap." data-fi="Kupponen tuoretta kahvia sisältyy käyntiisi kynsihuollon tai kimpun sidonnan aikana." data-vi="Mời bạn miễn phí tách cà phê nóng mới pha trong khi làm móng hoặc chờ bó hoa.">
                   Complimentary freshly brewed coffee served during your nail treatment or bouquet wrap.
                 </p>
               </div>
@@ -334,9 +338,9 @@
               <div class="ritual-card">
                 <div class="ritual-card-head">
                   <svg class="icon" aria-hidden="true"><use href="#ph-gift"/></svg>
-                  <span data-en="2-in-1 Gift Cards" data-fi="2-in-1 Lahjakortit">2-in-1 Gift Cards</span>
+                  <span data-en="2-in-1 Gift Cards" data-fi="2-in-1 Lahjakortit" data-vi="Thẻ quà tặng 2 trong 1">2-in-1 Gift Cards</span>
                 </div>
-                <p data-en="Pair any treatment voucher with a hand-tied seasonal bouquet for birthdays or Mother's Day." data-fi="Yhdistä mikä tahansa hoitolahjakortti tuoreeseen kukkakimppuun syntymäpäiväksi tai äitienpäiväksi.">
+                <p data-en="Pair any treatment voucher with a hand-tied seasonal bouquet for birthdays or Mother's Day." data-fi="Yhdistä mikä tahansa hoitolahjakortti tuoreeseen kukkakimppuun syntymäpäiväksi tai äitienpäiväksi." data-vi="Kết hợp bất kỳ phiếu dịch vụ nào với bó hoa tươi bó tay cho dịp sinh nhật, Giáng sinh hay Ngày của Mẹ.">
                   Pair any treatment voucher with a hand-tied seasonal bouquet for birthdays or Mother's Day.
                 </p>
               </div>
@@ -345,19 +349,11 @@
 
           <div>
             <div class="spa-detail-ledger-head">
-              <h3 data-en="Service Menu &amp; Direct Prices" data-fi="Palveluhinnasto">Service Menu &amp; Direct Prices</h3>
-              <span id="spa-payments-note" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (länsimainen urheilu- ja klassinen hieronta)">MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)</span>
+              <h3 data-en="Service Menu &amp; Direct Prices" data-fi="Palveluhinnasto" data-vi="Bảng giá dịch vụ">Service Menu &amp; Direct Prices</h3>
+              <span id="spa-payments-note" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (länsimainen urheilu- ja klassinen hieronta)" data-vi="MobilePay, S-Pankki, Edenred &amp; ePassi (massage thể thao/cổ điển phương Tây)">MobilePay, S-Pankki, Edenred &amp; ePassi (Western Sports/Classic Massage)</span>
             </div>
-            <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs">
-              <button type="button" class="spa-menu-tab" data-spa-cat="overview" aria-pressed="true" data-en="Featured (4)" data-fi="Suosituimmat (4)">Featured (4)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="jalkahoidot" aria-pressed="false" data-en="Pedicures (6)" data-fi="Jalkahoidot (6)">Pedicures (6)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="kadet-kynnet" aria-pressed="false" data-en="Hands/Nails (12)" data-fi="Kädet/kynnet (12)">Hands/Nails (12)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="urheiluhieronta" aria-pressed="false" data-en="Sports Massage (12)" data-fi="Urheiluhieronta (12)">Sports Massage (12)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="thaihieronta" aria-pressed="false" data-en="Thai Massage (11)" data-fi="Thaihieronta (11)">Thai Massage (11)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="vietnamilainen-hieronta" aria-pressed="false" data-en="Vietnamese Massage (7)" data-fi="Vietnamilainen hieronta (7)">Vietnamese Massage (7)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="hius-paanahan-hoito" aria-pressed="false" data-en="Relaxing Hair &amp; Scalp Care (3)" data-fi="Rentouttava hius- ja päänahan hoito (3)">Relaxing Hair &amp; Scalp Care (3)</button>
-              <button type="button" class="spa-menu-tab" data-spa-cat="harjoittelijahoidot" aria-pressed="false" data-en="Trainee Treatments (7)" data-fi="Harjoittelijahoidot (7)">Trainee Treatments (7)</button>
-            </div>
+            <div id="spa-discount-banner" class="spa-discount-banner" hidden></div>
+            <div id="spa-menu-tabs" class="spa-menu-tabs" role="group" aria-label="Treatment category tabs"></div>
             <div id="spa-active-cat-meta" class="spa-active-cat-meta" hidden></div>
             <ul id="spa-detail-list" class="spa-detail-list"></ul>
             <div id="spa-addons-box" class="spa-addons-box" hidden></div>
@@ -373,7 +369,7 @@
           <div class="story-frame-media">
             <img
               id="story-photo"
-              src="./assets/images/boutique-story.jpg"
+              src="./assets/images/studio/boutique-story.jpg"
               alt="Sunlit interior of Aava Floristi & Spa with birch plant shelves, flower buckets, a white waving cat on the counter, and a pink Floristi wall sign"
               width="1376"
               height="768"
@@ -384,20 +380,21 @@
 
         <div class="story-grid">
           <div>
-            <h2 class="section-title" data-en="Ten years of Finnish-Vietnamese warmth" data-fi="Kymmenen vuotta lämminhenkistä palvelua">Ten years of Finnish-Vietnamese warmth</h2>
+            <h2 class="section-title" data-en="Ten years of Finnish-Vietnamese warmth" data-fi="Kymmenen vuotta lämminhenkistä palvelua" data-vi="Mười năm ấm áp tình người Việt – Phần Lan">Ten years of Finnish-Vietnamese warmth</h2>
             <div class="story-meta-bar">
               <span>Est. 2016</span>
               <span>Tmi - Trian</span>
+              <span data-en="1 Year in Puistola" data-fi="1 vuosi Puistolassa" data-vi="1 năm tại Puistola">1 Year in Puistola</span>
               <span>Puistolantori 1, Helsinki</span>
               <span>MobilePay, S-Pankki, Edenred &amp; ePassi</span>
             </div>
           </div>
 
           <div class="story-text">
-            <p data-en="Aava Floristi & Spa (Tmi - Trian) has been part of local neighborhood life in Finland for a decade. Step through our door and you will spot the pink Floristi light sign on the wall, our lucky waving cat greeting you on the counter, and fresh buckets of roses, tulips, and green houseplants." data-fi="Aava Floristi & Spa (Tmi - Trian) on tuonut kukkien iloa ja rauhallisia hemmotteluhetkiä asiakkaille jo vuosikymmenen ajan. Myymälämme pinkki Floristi-valokyltti, tiskillä vilkuttava onnenkissa ja tuoreiden kukkien tuoksu toivottavat jokaisen kävijän lämpimästi tervetulleeksi.">
-              Aava Floristi &amp; Spa (Tmi - Trian) has been part of local neighborhood life in Finland for a decade. Step through our door and you will spot the pink Floristi light sign on the wall, our lucky waving cat greeting you on the counter, and fresh buckets of roses, tulips, and green houseplants.
+            <p data-en="Aava Floristi & Spa (Tmi - Trian) has been part of local neighborhood life in Finland for a decade, and we are now proudly celebrating our 1st year in our Puistola store. Step through our door and you will spot the pink Floristi light sign on the wall, our lucky waving cat greeting you on the counter, and fresh buckets of roses, tulips, and green houseplants." data-fi="Aava Floristi & Spa (Tmi - Trian) on tuonut kukkien iloa ja rauhallisia hemmotteluhetkiä asiakkaille jo vuosikymmenen ajan — ja nyt juhlimme ensimmäistä vuottamme Puistolan myymälässä. Myymälämme pinkki Floristi-valokyltti, tiskillä vilkuttava onnenkissa ja tuoreiden kukkien tuoksu toivottavat jokaisen kävijän lämpimästi tervetulleeksi." data-vi="Aava Floristi & Spa (Tmi - Trian) đã gắn bó với khách hàng tại Phần Lan suốt 10 năm qua, và nay chúng tôi tự hào kỷ niệm 1 năm chuyển cửa hàng về Puistola. Bước qua cửa, bạn sẽ bắt gặp biển đèn Floristi màu hồng trên tường, chú mèo thần tài vẫy tay chào trên quầy cùng những xô hoa hồng, tulip và cây xanh mướt.">
+              Aava Floristi &amp; Spa (Tmi - Trian) has been part of local neighborhood life in Finland for a decade, and we are now proudly celebrating our 1st year in our Puistola store. Step through our door and you will spot the pink Floristi light sign on the wall, our lucky waving cat greeting you on the counter, and fresh buckets of roses, tulips, and green houseplants.
             </p>
-            <p data-en="What surprises first-time visitors most is what waits right behind the flowers: a serene beauty sanctuary for unhurried gel nails, spa pedicures, relaxing massage, and warm kahvi. That pairing is why our 2-in-1 Bouquet + Spa Gift Card has become a local favorite." data-fi="Monelle ensikertalaiselle mukavin yllätys löytyy kukkien takaa: rauhallinen kauneushoitola geelikynsille, jalkahoidoille, hieronnalle ja kupposelle lämmintä kahvia. Juuri tämän yhdistelmän vuoksi 2-in-1 Kukkakimppu + Spa-lahjakorttimme on noussut paikalliseksi suosikiksi.">
+            <p data-en="What surprises first-time visitors most is what waits right behind the flowers: a serene beauty sanctuary for unhurried gel nails, spa pedicures, relaxing massage, and warm kahvi. That pairing is why our 2-in-1 Bouquet + Spa Gift Card has become a local favorite." data-fi="Monelle ensikertalaiselle mukavin yllätys löytyy kukkien takaa: rauhallinen kauneushoitola geelikynsille, jalkahoidoille, hieronnalle ja kupposelle lämmintä kahvia. Juuri tämän yhdistelmän vuoksi 2-in-1 Kukkakimppu + Spa-lahjakorttimme on noussut paikalliseksi suosikiksi." data-vi="Điều khiến nhiều vị khách lần đầu ghé thăm bất ngờ nhất nằm ngay phía sau gian hoa: một góc làm đẹp yên tĩnh cho bộ móng gel chỉn chu, chăm sóc chân spa, massage thư giãn và tách cà phê nóng. Chính sự kết hợp ấy đã khiến Thẻ quà tặng 2 trong 1 Hoa + Spa trở thành món quà được yêu thích nhất.">
               What surprises first-time visitors most is what waits right behind the flowers: a serene beauty sanctuary for unhurried gel nails, spa pedicures, relaxing massage, and warm kahvi. That pairing is why our 2-in-1 Bouquet + Spa Gift Card has become a local favorite.
             </p>
 
@@ -405,18 +402,18 @@
               <div class="story-pillar">
                 <h3>
                   <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-flower"/></svg>
-                  <span data-en="Fresh Floristry & Plant Care" data-fi="Tuore sidonta & hoito-ohjeet">Fresh Floristry &amp; Plant Care</span>
+                  <span data-en="Fresh Floristry & Plant Care" data-fi="Tuore sidonta & hoito-ohjeet" data-vi="Hoa tươi & Chăm sóc cây xanh">Fresh Floristry &amp; Plant Care</span>
                 </h3>
-                <p data-en="Every stem is conditioned daily, and every Ficus or orchid goes home with clear care tips." data-fi="Huollamme kukat joka päivä ja annamme aina selkeät hoito-ohjeet viherkasveille ja orkideoille.">
+                <p data-en="Every stem is conditioned daily, and every Ficus or orchid goes home with clear care tips." data-fi="Huollamme kukat joka päivä ja annamme aina selkeät hoito-ohjeet viherkasveille ja orkideoille." data-vi="Hoa được dưỡng tươi mỗi ngày, và mỗi chậu Ficus hay hoa lan đều đi kèm hướng dẫn chăm sóc tận tình.">
                   Every stem is conditioned daily, and every Ficus or orchid goes home with clear care tips.
                 </p>
               </div>
               <div class="story-pillar">
                 <h3>
                   <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-sparkle"/></svg>
-                  <span data-en="Unhurried Spa & Easy Payment" data-fi="Kiireetön hoito & helppo maksu">Unhurried Spa &amp; Easy Payment</span>
+                  <span data-en="Unhurried Spa & Easy Payment" data-fi="Kiireetön hoito & helppo maksu" data-vi="Spa thư thái & Thanh toán tiện lợi">Unhurried Spa &amp; Easy Payment</span>
                 </h3>
-                <p data-en="Thoughtful one-to-one nail and massage care with MobilePay and S-Pankki accepted at the counter." data-fi="Huolellista yksilöllistä palvelua ilman kiirettä. Meillä käyvät kätevästi MobilePay ja S-Pankki.">
+                <p data-en="Thoughtful one-to-one nail and massage care with MobilePay and S-Pankki accepted at the counter." data-fi="Huolellista yksilöllistä palvelua ilman kiirettä. Meillä käyvät kätevästi MobilePay ja S-Pankki." data-vi="Chăm sóc tận tâm từng khách không vội vã, thanh toán tiện lợi với MobilePay, S-Pankki, Edenred & ePassi.">
                   Thoughtful one-to-one nail and massage care with MobilePay and S-Pankki accepted at the counter.
                 </p>
               </div>
@@ -430,8 +427,8 @@
     <section id="visit" class="folio-section folio-section-deep">
       <div class="container">
         <div class="section-heading-row">
-          <h2 class="section-title" data-en="Visit the Store, Order Flowers or Book on Timma" data-fi="Poikkea myymälään, tilaa kukat tai varaa Timmassa">Visit the Store, Order Flowers or Book on Timma</h2>
-          <p class="section-lead" data-en="Buy fresh bouquets, houseplants, and 2-in-1 Gift Cards in-store or via WhatsApp. Book nail, pedicure, and spa treatments online on Timma." data-fi="Osta tuoreet kukkakimput, viherkasvit ja 2-in-1 lahjakortit myymälästä tai WhatsAppilla. Varaa kynsi-, jalkahoito- ja spahoidot verkossa Timmasta.">
+          <h2 class="section-title" data-en="Visit the Store, Order Flowers or Book on Timma" data-fi="Poikkea myymälään, tilaa kukat tai varaa Timmassa" data-vi="Ghé cửa hàng, Đặt hoa hoặc Đặt lịch trên Timma">Visit the Store, Order Flowers or Book on Timma</h2>
+          <p class="section-lead" data-en="Buy fresh bouquets, houseplants, and 2-in-1 Gift Cards in-store or via WhatsApp. Book nail, pedicure, and spa treatments online on Timma." data-fi="Osta tuoreet kukkakimput, viherkasvit ja 2-in-1 lahjakortit myymälästä tai WhatsAppilla. Varaa kynsi-, jalkahoito- ja spahoidot verkossa Timmasta." data-vi="Mua hoa tươi, cây xanh và Thẻ quà tặng 2 trong 1 trực tiếp tại cửa hàng hoặc qua WhatsApp. Đặt lịch nail, chăm sóc chân và spa trực tuyến trên Timma.">
             Buy fresh bouquets, houseplants, and 2-in-1 Gift Cards in-store or via WhatsApp. Book nail, pedicure, and spa treatments online on Timma.
           </p>
         </div>
@@ -442,7 +439,7 @@
               <div class="visit-block-head">
                 <h3 class="visit-block-title">
                   <svg class="icon" aria-hidden="true"><use href="#ph-clock"/></svg>
-                  <span data-en="Opening Hours" data-fi="Aukioloajat">Opening Hours</span>
+                  <span data-en="Opening Hours" data-fi="Aukioloajat" data-vi="Giờ mở cửa">Opening Hours</span>
                 </h3>
                 <span id="live-hours-badge" class="live-status-badge">
                   <span class="status-dot" aria-hidden="true"></span>
@@ -455,13 +452,30 @@
             <div class="visit-block">
               <h3 class="visit-block-title">
                 <svg class="icon" aria-hidden="true"><use href="#ph-map-pin"/></svg>
-                <span data-en="Location & Direct Contact" data-fi="Sijainti & yhteystiedot">Location &amp; Direct Contact</span>
+                <span data-en="Location & Direct Contact" data-fi="Sijainti & yhteystiedot" data-vi="Địa chỉ & Liên hệ trực tiếp">Location &amp; Direct Contact</span>
               </h3>
               <address class="address-copy">
                 <strong>Aava Floristi &amp; Spa (Tmi - Trian)</strong><br>
                 <span id="shop-address-line">Puistolantori 1, 00760 Helsinki (Puistola)</span>
                 <span id="shop-address-hint" class="address-hint">Puistola station square (Puistori) · Free parking · Buy flowers in-store or via WhatsApp · Book nails &amp; spa on Timma.</span>
               </address>
+
+              <div class="shop-map-wrap">
+                <iframe
+                  id="shop-map-iframe"
+                  class="shop-map-frame"
+                  title="Aava Floristi & Spa — Puistolantori 1, 00760 Helsinki on Google Maps"
+                  src="https://maps.google.com/maps?q=Puistolantori+1,+00760+Helsinki,+Finland&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+                <a id="shop-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Puistolantori+1%2C+00760+Helsinki%2C+Finland" target="_blank" rel="noopener noreferrer" class="shop-map-link">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-map-pin"/></svg>
+                  <span data-en="Open in Google Maps" data-fi="Avaa Google Mapsissa" data-vi="Mở trên Google Maps">Open in Google Maps</span>
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
+                </a>
+              </div>
 
               <div class="contact-stack">
                 <a id="shop-phone-link" href="tel:+358413191686" class="contact-item">
@@ -470,7 +484,7 @@
                 </a>
                 <a id="shop-whatsapp-link" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="contact-item">
                   <svg class="icon" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
-                  <span data-en="WhatsApp for flowers, bouquets & 2-in-1 Gift Cards" data-fi="Tilaa kukat & lahjakortit WhatsAppilla">WhatsApp for flowers, bouquets &amp; 2-in-1 Gift Cards</span>
+                  <span data-en="WhatsApp for flowers, bouquets & 2-in-1 Gift Cards" data-fi="Tilaa kukat & lahjakortit WhatsAppilla" data-vi="Nhắn WhatsApp đặt hoa & Thẻ quà tặng 2 trong 1">WhatsApp for flowers, bouquets &amp; 2-in-1 Gift Cards</span>
                 </a>
               </div>
             </div>
@@ -480,22 +494,22 @@
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-star"/></svg>
                 <span id="shop-rating-val">4.9 / 5 Google · 4.5 / 5 Timma</span>
               </div>
-              <p class="review-caption" data-en="Rated by Puistola locals on Google &amp; Timma" data-fi="Puistolan paikallisten arvio Googlessa &amp; Timmassa">Rated by Puistola locals on Google &amp; Timma</p>
+              <p class="review-caption" data-en="Rated by Puistola locals on Google &amp; Timma" data-fi="Puistolan paikallisten arvio Googlessa &amp; Timmassa" data-vi="Đánh giá từ khách hàng tại Puistola trên Google &amp; Timma">Rated by Puistola locals on Google &amp; Timma</p>
             </div>
           </div>
 
           <div class="request-panel">
             <div class="request-panel-inner">
               <div id="booking-mode-switch" class="panel-mode-switch" role="tablist" aria-label="Choose Timma booking or flower order">
-                <button type="button" role="tab" class="panel-mode-tab" data-panel-mode="booking" aria-selected="true" aria-pressed="true" data-en="Book Nails & Spa (Timma)" data-fi="Varaa aika (Timma)">Book Nails &amp; Spa (Timma)</button>
-                <button type="button" role="tab" class="panel-mode-tab" data-panel-mode="inquiry" aria-selected="false" aria-pressed="false" data-en="Flowers & Gift Cards" data-fi="Kukat & lahjakortit">Flowers &amp; Gift Cards</button>
+                <button type="button" role="tab" class="panel-mode-tab" data-panel-mode="booking" aria-selected="true" aria-pressed="true" data-en="Book Nails & Spa (Timma)" data-fi="Varaa aika (Timma)" data-vi="Đặt Nail & Spa (Timma)">Book Nails &amp; Spa (Timma)</button>
+                <button type="button" role="tab" class="panel-mode-tab" data-panel-mode="inquiry" aria-selected="false" aria-pressed="false" data-en="Flowers & Gift Cards" data-fi="Kukat & lahjakortit" data-vi="Hoa & Thẻ quà tặng">Flowers &amp; Gift Cards</button>
               </div>
 
               <div id="timma-booking-pane" class="timma-booking-pane">
                 <div class="booking-header-row">
                   <div>
-                    <h3 class="request-panel-title" data-en="Book Nails, Pedicure & Spa on Timma" data-fi="Varaa kynsi-, jalkahoito- tai spahoito Timmassa">Book Nails, Pedicure &amp; Spa on Timma</h3>
-                    <p class="request-panel-lead" data-en="Choose your treatment, specialist, and open time directly in our official Timma booking calendar with instant confirmation." data-fi="Valitse hoito, tekijä ja vapaa aika suoraan virallisesta Timma-ajanvarauskalenteristamme välittömällä vahvistuksella.">
+                    <h3 class="request-panel-title" data-en="Book Nails, Pedicure & Spa on Timma" data-fi="Varaa kynsi-, jalkahoito- tai spahoito Timmassa" data-vi="Đặt lịch Nail, Chăm sóc chân & Spa trên Timma">Book Nails, Pedicure &amp; Spa on Timma</h3>
+                    <p class="request-panel-lead" data-en="Choose your treatment, specialist, and open time directly in our official Timma booking calendar with instant confirmation." data-fi="Valitse hoito, tekijä ja vapaa aika suoraan virallisesta Timma-ajanvarauskalenteristamme välittömällä vahvistuksella." data-vi="Chọn dịch vụ, kỹ thuật viên và khung giờ trống trực tiếp trên lịch Timma chính thức với xác nhận ngay lập tức.">
                       Choose your treatment, specialist, and open time directly in our official Timma booking calendar with instant confirmation.
                     </p>
                   </div>
@@ -506,37 +520,41 @@
                 <div id="timma-direct-card" class="timma-direct-card">
                   <dl class="timma-facts-list">
                     <div class="timma-fact-row">
-                      <dt data-en="Online Calendar" data-fi="Ajanvaraus">Online Calendar</dt>
-                      <dd data-en="Timma · 58 treatments across 7 categories" data-fi="Timma · 58 hoitoa 7 kategoriassa">Timma · 58 treatments across 7 categories</dd>
+                      <dt data-en="Online Calendar" data-fi="Ajanvaraus" data-vi="Lịch trực tuyến">Online Calendar</dt>
+                      <dd data-en="Timma · 58 treatments across 7 categories" data-fi="Timma · 58 hoitoa 7 kategoriassa" data-vi="Timma · 58 dịch vụ thuộc 7 nhóm">Timma · 58 treatments across 7 categories</dd>
                     </div>
                     <div class="timma-fact-row">
-                      <dt data-en="Studio Hours" data-fi="Aukioloajat">Studio Hours</dt>
-                      <dd class="tabular-nums" data-en="Mon–Fri 09:00–19:00 · Sat–Sun 09:00–16:00" data-fi="Ma–Pe 09:00–19:00 · La–Su 09:00–16:00">Mon–Fri 09:00–19:00 · Sat–Sun 09:00–16:00</dd>
+                      <dt data-en="Studio Hours" data-fi="Aukioloajat" data-vi="Giờ mở cửa">Studio Hours</dt>
+                      <dd class="tabular-nums" data-en="Mon–Fri 09:00–19:00 · Sat–Sun 09:00–16:00" data-fi="Ma–Pe 09:00–19:00 · La–Su 09:00–16:00" data-vi="T2–T6 09:00–19:00 · T7–CN 09:00–16:00">Mon–Fri 09:00–19:00 · Sat–Sun 09:00–16:00</dd>
                     </div>
                     <div class="timma-fact-row">
-                      <dt data-en="Payments" data-fi="Maksutavat">Payments</dt>
-                      <dd id="timma-payments-line" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (hieronta)">MobilePay, S-Pankki, Edenred &amp; ePassi (massage)</dd>
+                      <dt data-en="Payments" data-fi="Maksutavat" data-vi="Thanh toán">Payments</dt>
+                      <dd id="timma-payments-line" data-en="MobilePay, S-Pankki, Edenred &amp; ePassi (massage)" data-fi="MobilePay, S-Pankki, Edenred &amp; ePassi (hieronta)" data-vi="MobilePay, S-Pankki, Edenred &amp; ePassi (massage)">MobilePay, S-Pankki, Edenred &amp; ePassi (massage)</dd>
                     </div>
                     <div class="timma-fact-row">
-                      <dt data-en="Included" data-fi="Sisältyy">Included</dt>
-                      <dd data-en="Warm kahvi &amp; free parking at Puistolantori 1" data-fi="Lämmin kahvi &amp; ilmainen pysäköinti (Puistolantori 1)">Warm kahvi &amp; free parking at Puistolantori 1</dd>
+                      <dt data-en="Included" data-fi="Sisältyy" data-vi="Đi kèm">Included</dt>
+                      <dd data-en="Warm kahvi &amp; free parking at Puistolantori 1" data-fi="Lämmin kahvi &amp; ilmainen pysäköinti (Puistolantori 1)" data-vi="Cà phê nóng miễn phí &amp; đậu xe miễn phí tại Puistolantori 1">Warm kahvi &amp; free parking at Puistolantori 1</dd>
+                    </div>
+                    <div id="timma-discount-row" class="timma-fact-row timma-fact-highlight" hidden>
+                      <dt data-en="Holiday Offer" data-fi="Juhlatarjous" data-vi="Ưu đãi dịp lễ">Holiday Offer</dt>
+                      <dd id="timma-discount-val"></dd>
                     </div>
                   </dl>
 
                   <div class="timma-picker-actions">
                     <a id="booking-timma-link" href="https://timma.fi/yritys/aava-floristi-sincere-9-master" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                       <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-calendar"/></svg>
-                      <span data-en="Book Now on Timma" data-fi="Varaa aika Timmassa">Book Now on Timma</span>
+                      <span data-en="Book Now on Timma" data-fi="Varaa aika Timmassa" data-vi="Đặt lịch ngay trên Timma">Book Now on Timma</span>
                       <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
                     </a>
                     <div class="booking-alt-links">
                       <a id="booking-whatsapp-link" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                         <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
-                        <span data-en="Questions on WhatsApp" data-fi="Kysy WhatsAppilla">Questions on WhatsApp</span>
+                        <span data-en="Questions on WhatsApp" data-fi="Kysy WhatsAppilla" data-vi="Hỏi qua WhatsApp">Questions on WhatsApp</span>
                       </a>
                       <a id="booking-call-link" href="tel:+358413191686" class="btn btn-secondary btn-sm">
                         <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-phone"/></svg>
-                        <span data-en="Call Studio" data-fi="Soita myymälään">Call Studio</span>
+                        <span data-en="Call Studio" data-fi="Soita myymälään" data-vi="Gọi trực tiếp">Call Studio</span>
                       </a>
                     </div>
                   </div>
@@ -544,20 +562,20 @@
               </div>
 
               <div id="timma-inquiry-pane" class="timma-inquiry-pane" hidden>
-                <h3 class="request-panel-title" data-en="Buy Flowers In-Store or via WhatsApp" data-fi="Osta kukat myymälästä tai WhatsAppilla">Buy Flowers In-Store or via WhatsApp</h3>
-                <p class="request-panel-lead" data-en="Visit our counter at Puistolantori 1 to pick fresh bouquets and houseplants, or message us on WhatsApp to pre-order flowers and 2-in-1 Gift Cards." data-fi="Tule valitsemaan tuoreet kimput ja viherkasvit myymälästämme Puistolantori 1 tai laita viestiä WhatsAppilla ennakkotilausta ja 2-in-1 lahjakortteja varten.">
+                <h3 class="request-panel-title" data-en="Buy Flowers In-Store or via WhatsApp" data-fi="Osta kukat myymälästä tai WhatsAppilla" data-vi="Mua hoa tại cửa hàng hoặc đặt qua WhatsApp">Buy Flowers In-Store or via WhatsApp</h3>
+                <p class="request-panel-lead" data-en="Visit our counter at Puistolantori 1 to pick fresh bouquets and houseplants, or message us on WhatsApp to pre-order flowers and 2-in-1 Gift Cards." data-fi="Tule valitsemaan tuoreet kimput ja viherkasvit myymälästämme Puistolantori 1 tai laita viestiä WhatsAppilla ennakkotilausta ja 2-in-1 lahjakortteja varten." data-vi="Ghé quầy tại Puistolantori 1 để tự chọn bó hoa tươi và cây xanh, hoặc nhắn WhatsApp đặt trước hoa bó và Thẻ quà tặng 2 trong 1.">
                   Visit our counter at Puistolantori 1 to pick fresh bouquets and houseplants, or message us on WhatsApp to pre-order flowers and 2-in-1 Gift Cards.
                 </p>
 
                 <div class="flower-order-options">
                   <dl class="timma-facts-list">
                     <div class="timma-fact-row">
-                      <dt data-en="In-Store Pickup" data-fi="Osto myymälästä">In-Store Pickup</dt>
-                      <dd data-en="Walk in daily at Puistolantori 1 — ready bouquets, houseplants & custom wrapping" data-fi="Tervetuloa päivittäin Puistolantori 1 — valmiit kimput, viherkasvit & toivesidonta">Walk in daily at Puistolantori 1 — ready bouquets, houseplants &amp; custom wrapping</dd>
+                      <dt data-en="In-Store Pickup" data-fi="Osto myymälästä" data-vi="Mua tại cửa hàng">In-Store Pickup</dt>
+                      <dd data-en="Walk in daily at Puistolantori 1 — ready bouquets, houseplants & custom wrapping" data-fi="Tervetuloa päivittäin Puistolantori 1 — valmiit kimput, viherkasvit & toivesidonta" data-vi="Mở cửa mỗi ngày tại Puistolantori 1 — hoa bó sẵn, cây xanh & bó theo yêu cầu">Walk in daily at Puistolantori 1 — ready bouquets, houseplants &amp; custom wrapping</dd>
                     </div>
                     <div class="timma-fact-row">
-                      <dt data-en="WhatsApp Order" data-fi="Tilaus WhatsAppilla">WhatsApp Order</dt>
-                      <dd data-en="Send your occasion, preferred colors, pickup day, or 2-in-1 Gift Card pairing" data-fi="Kerro tilaisuus, värisävyt, noutopäivä tai 2-in-1 lahjakorttiyhdistelmä">Send your occasion, preferred colors, pickup day, or 2-in-1 Gift Card pairing</dd>
+                      <dt data-en="WhatsApp Order" data-fi="Tilaus WhatsAppilla" data-vi="Đặt qua WhatsApp">WhatsApp Order</dt>
+                      <dd data-en="Send your occasion, preferred colors, pickup day, or 2-in-1 Gift Card pairing" data-fi="Kerro tilaisuus, värisävyt, noutopäivä tai 2-in-1 lahjakorttiyhdistelmä" data-vi="Nhắn dịp tặng, tông màu yêu thích, ngày ghé lấy hoặc combo Thẻ quà tặng 2 trong 1">Send your occasion, preferred colors, pickup day, or 2-in-1 Gift Card pairing</dd>
                     </div>
                   </dl>
 
@@ -566,14 +584,14 @@
                   <div class="timma-picker-actions">
                     <a id="flower-whatsapp-cta" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                       <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
-                      <span data-en="Order Flowers via WhatsApp" data-fi="Tilaa kukat WhatsAppilla">Order Flowers via WhatsApp</span>
+                      <span data-en="Order Flowers via WhatsApp" data-fi="Tilaa kukat WhatsAppilla" data-vi="Đặt hoa qua WhatsApp">Order Flowers via WhatsApp</span>
                       <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
                     </a>
                   </div>
                 </div>
 
                 <div class="inquiry-divider">
-                  <span data-en="Or send a flower & gift message" data-fi="Tai lähetä kukka- ja lahjakorttiviesti">Or send a flower &amp; gift message</span>
+                  <span data-en="Or send a flower & gift message" data-fi="Tai lähetä kukka- ja lahjakorttiviesti" data-vi="Hoặc gửi tin nhắn đặt hoa & thẻ quà tặng">Or send a flower &amp; gift message</span>
                 </div>
 
                 <form id="inquiry-form" name="aava-inquiry" method="POST" class="inquiry-form" novalidate>
@@ -583,7 +601,7 @@
                 </p>
                 <div class="form-grid-2">
                   <div class="field-group">
-                    <label for="inquiry-name" class="field-label" data-en="Your Name" data-fi="Nimesi">Your Name</label>
+                    <label for="inquiry-name" class="field-label" data-en="Your Name" data-fi="Nimesi" data-vi="Tên của bạn">Your Name</label>
                     <input
                       id="inquiry-name"
                       name="name"
@@ -593,6 +611,7 @@
                       placeholder="Sanna Korhonen"
                       data-placeholder-en="Sanna Korhonen"
                       data-placeholder-fi="Sanna Korhonen"
+                      data-placeholder-vi="Nguyễn Minh Anh"
                       aria-describedby="err-name"
                       class="field-input"
                     >
@@ -600,7 +619,7 @@
                   </div>
 
                   <div class="field-group">
-                    <label for="inquiry-phone" class="field-label" data-en="Phone Number" data-fi="Puhelinnumero">Phone Number</label>
+                    <label for="inquiry-phone" class="field-label" data-en="Phone Number" data-fi="Puhelinnumero" data-vi="Số điện thoại">Phone Number</label>
                     <input
                       id="inquiry-phone"
                       name="phone"
@@ -610,6 +629,7 @@
                       placeholder="+358 40 512 8490"
                       data-placeholder-en="+358 40 512 8490"
                       data-placeholder-fi="+358 40 512 8490"
+                      data-placeholder-vi="+358 40 512 8490"
                       aria-describedby="err-phone"
                       class="field-input"
                     >
@@ -618,21 +638,21 @@
                 </div>
 
                 <div class="field-group">
-                  <label for="inquiry-service" class="field-label" data-en="What are you interested in?" data-fi="Mitä asiasi koskee?">What are you interested in?</label>
+                  <label for="inquiry-service" class="field-label" data-en="What are you interested in?" data-fi="Mitä asiasi koskee?" data-vi="Bạn đang quan tâm đến mục nào?">What are you interested in?</label>
                   <div class="select-wrap">
                     <select id="inquiry-service" name="service" class="field-input" style="appearance:none;-webkit-appearance:none;padding-right:2.4rem;">
-                      <option value="giftcard" data-en="2-in-1 Bouquet + Nail/Spa Gift Card" data-fi="2-in-1 Kukkakimppu + Kynsi-/Spa-lahjakortti">2-in-1 Bouquet + Nail/Spa Gift Card</option>
-                      <option value="bouquet" data-en="Pre-order a Bouquet for Store Pickup" data-fi="Kukkakimpun ennakkotilaus noudolla">Pre-order a Bouquet for Store Pickup</option>
-                      <option value="plants" data-en="Ask about Ficus or Houseplants" data-fi="Tiedustelu viherkasveista (esim. Ficus)">Ask about Ficus or Houseplants</option>
-                      <option value="events" data-en="Event, Funeral, or Wedding Flowers" data-fi="Juhla-, hää- tai surusidonta">Event, Funeral, or Wedding Flowers</option>
+                      <option value="giftcard" data-en="2-in-1 Bouquet + Nail/Spa Gift Card" data-fi="2-in-1 Kukkakimppu + Kynsi-/Spa-lahjakortti" data-vi="Thẻ quà tặng 2 trong 1: Hoa + Nail/Spa">2-in-1 Bouquet + Nail/Spa Gift Card</option>
+                      <option value="bouquet" data-en="Pre-order a Bouquet for Store Pickup" data-fi="Kukkakimpun ennakkotilaus noudolla" data-vi="Đặt trước bó hoa nhận tại cửa hàng">Pre-order a Bouquet for Store Pickup</option>
+                      <option value="plants" data-en="Ask about Ficus or Houseplants" data-fi="Tiedustelu viherkasveista (esim. Ficus)" data-vi="Hỏi về cây Ficus hoặc cây cảnh trong nhà">Ask about Ficus or Houseplants</option>
+                      <option value="events" data-en="Event, Funeral, or Wedding Flowers" data-fi="Juhla-, hää- tai surusidonta" data-vi="Hoa sự kiện, hoa cưới hoặc hoa chia buồn">Event, Funeral, or Wedding Flowers</option>
                     </select>
                     <svg class="icon icon-sm select-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg>
                   </div>
                 </div>
 
                 <div class="field-group">
-                  <label for="inquiry-message" class="field-label" data-en="Message" data-fi="Viesti">Message</label>
-                  <span id="message-helper" class="field-helper" data-en="Include preferred pickup day, color mood, or budget." data-fi="Mainitse toivottu noutopäivä, sävytoiveet tai budjetti.">Include preferred pickup day, color mood, or budget.</span>
+                  <label for="inquiry-message" class="field-label" data-en="Message" data-fi="Viesti" data-vi="Lời nhắn">Message</label>
+                  <span id="message-helper" class="field-helper" data-en="Include preferred pickup day, color mood, or budget." data-fi="Mainitse toivottu noutopäivä, sävytoiveet tai budjetti." data-vi="Ghi rõ ngày dự kiến ghé lấy, tông màu yêu thích hoặc ngân sách.">Include preferred pickup day, color mood, or budget.</span>
                   <textarea
                     id="inquiry-message"
                     name="message"
@@ -641,6 +661,7 @@
                     placeholder="Example: 2-in-1 Rose Bouquet + Spa Pedicure Gift Card for Saturday pickup."
                     data-placeholder-en="Example: 2-in-1 Rose Bouquet + Spa Pedicure Gift Card for Saturday pickup."
                     data-placeholder-fi="Esim. 2-in-1 Ruusukimppu + Jalkahoito-lahjakortti lauantaille noudettavaksi."
+                    data-placeholder-vi="Ví dụ: Thẻ quà tặng 2 trong 1 Bó hoa hồng + Chăm sóc chân Spa, ghé lấy vào Thứ Bảy."
                     aria-describedby="message-helper err-message"
                     class="field-input"
                   ></textarea>
@@ -648,7 +669,7 @@
                 </div>
 
                 <button type="submit" id="form-submit-btn" class="btn btn-primary" style="width: 100%;">
-                  <span id="form-submit-label" data-en="Send Request" data-fi="Lähetä pyyntö">Send Request</span>
+                  <span id="form-submit-label" data-en="Send Request" data-fi="Lähetä pyyntö" data-vi="Gửi yêu cầu">Send Request</span>
                   <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
                 </button>
 
@@ -672,21 +693,21 @@
           <span class="brand-rose-dot" aria-hidden="true"></span>
           <span class="brand-wordmark">Aava Floristi &amp; Spa</span>
         </a>
-        <span class="footer-copy" data-en="© 2026 Aava Floristi & Spa (Tmi - Trian). Handcrafted in Finland." data-fi="© 2026 Aava Floristi & Spa (Tmi - Trian). Kukkien iloa, kauniita kynsiä ja hyvinvointia.">
+        <span class="footer-copy" data-en="© 2026 Aava Floristi & Spa (Tmi - Trian). Handcrafted in Finland." data-fi="© 2026 Aava Floristi & Spa (Tmi - Trian). Kukkien iloa, kauniita kynsiä ja hyvinvointia." data-vi="© 2026 Aava Floristi & Spa (Tmi - Trian). Gửi trọn niềm vui hoa tươi và phút giây thư giãn tại Phần Lan.">
           © 2026 Aava Floristi &amp; Spa (Tmi - Trian). Handcrafted in Finland.
         </span>
       </div>
 
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#flowers" data-en="Flowers" data-fi="Kukat">Flowers</a>
-        <a href="nails.html" data-en="Nails & Spa" data-fi="Kynnet & Spa">Nails &amp; Spa</a>
-        <a href="#about" data-en="Story" data-fi="Tarina">Story</a>
-        <a href="#visit" data-en="Visit" data-fi="Käy & Varaa">Visit</a>
+        <a href="#flowers" data-en="Flowers" data-fi="Kukat" data-vi="Hoa tươi">Flowers</a>
+        <a href="./nails/" data-en="Nails & Spa" data-fi="Kynnet & Spa" data-vi="Nail & Spa">Nails &amp; Spa</a>
+        <a href="#about" data-en="Story" data-fi="Tarina" data-vi="Câu chuyện">Story</a>
+        <a href="#visit" data-en="Visit" data-fi="Käy & Varaa" data-vi="Ghé tiệm">Visit</a>
         <button type="button" id="campaign-reopen-btn" class="campaign-reopen-btn">
           <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
-          <span data-en="Seasonal Offer" data-fi="Kausikampanja">Seasonal Offer</span>
+          <span data-en="Seasonal Offer" data-fi="Kausikampanja" data-vi="Ưu đãi -10%">Seasonal Offer</span>
         </button>
-        <a href="?edit=1" id="owner-edit-link" class="footer-owner-link" data-en="Owner" data-fi="Omistaja">Owner</a>
+        <a href="?edit=1" id="owner-edit-link" class="footer-owner-link" data-en="Owner" data-fi="Omistaja" data-vi="Quản trị">Owner</a>
       </nav>
     </div>
   </footer>
@@ -696,7 +717,7 @@
     <div id="campaign-dialog" class="campaign-dialog" role="dialog" aria-modal="true" aria-labelledby="campaign-title" tabindex="-1">
       <div class="campaign-dialog-inner">
         <div class="campaign-media">
-          <img id="campaign-img" src="./assets/images/christmas-campaign.jpg" alt="Seasonal bouquet" width="1024" height="1024" decoding="async">
+          <img id="campaign-img" src="./assets/images/flowers/christmas-campaign.jpg" alt="Seasonal bouquet" width="1024" height="1024" decoding="async">
         </div>
         <div class="campaign-content">
           <button type="button" id="campaign-close-btn" class="btn-icon campaign-close-btn" aria-label="Close seasonal offer">
@@ -704,17 +725,17 @@
           </button>
 
           <div style="display:flex;flex-direction:column;gap:0.85rem;">
-            <h2 id="campaign-title" class="campaign-title">Christmas Bouquet &amp; Spa Gift Card</h2>
+            <h2 id="campaign-title" class="campaign-title">1 Year in Puistola &amp; Christmas — 10% Off</h2>
             <p id="campaign-body" class="campaign-body"></p>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:0.9rem;">
             <div class="campaign-actions">
               <button type="button" id="campaign-cta-btn" class="btn btn-primary">
-                <span id="campaign-cta-label">Reserve Christmas Gift Card</span>
+                <span id="campaign-cta-label">Order Flowers / Gift Card (-10%)</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </button>
-              <button type="button" id="campaign-dismiss-btn" class="btn btn-secondary btn-sm" data-en="Maybe later" data-fi="Ehkä myöhemmin">Maybe later</button>
+              <button type="button" id="campaign-dismiss-btn" class="btn btn-secondary btn-sm" data-en="Maybe later" data-fi="Ehkä myöhemmin" data-vi="Để sau">Maybe later</button>
             </div>
             <p id="campaign-note" class="campaign-note"></p>
           </div>
@@ -727,8 +748,8 @@
   <script src="./assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="./assets/vendor/gsap/Flip.min.js" defer></script>
   <script src="./assets/vendor/gsap/ScrollToPlugin.min.js" defer></script>
-  <script src="./assets/content-fallback.js" defer></script>
-  <script src="./assets/motion.js" defer></script>
-  <script src="./assets/app.js" defer></script>
+  <script src="./assets/js/content-fallback.js" defer></script>
+  <script src="./assets/js/motion.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
 </body>
 </html>
