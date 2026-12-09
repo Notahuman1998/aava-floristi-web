@@ -51,6 +51,8 @@ AavaFloristi/
 │           └── mailer.mjs               # Resend API email sender for /api/inquiry
 │
 ├── docs/
+│   ├── brand/
+│   │   └── aava-icon.svg                # Editable vector of the site icon (letter as outlines; layers: background, letter-A, rose-dot)
 │   └── client-overview.html             # Plain-language client handover overview (not online)
 │
 ├── AGENTS.md                            # 🤖 Rules for every AI agent (CLAUDE.md just imports it)

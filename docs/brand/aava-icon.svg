@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Aava Floristi &amp; Spa icon</title>
+  <!-- Letter: Brygada 1918 SemiBold (600), converted to outlines. Colors from DESIGN.md. -->
+  <rect id="background" width="512" height="512" rx="112" fill="#151A17"/>
+  <path id="letter-A" fill="#F5F1E8" d="M87.0 404.0V390.0H110.2L210.69 136.0H240.69L337.83 390.0H363.18V404.0H256.56V390.0H281.27L284.19 387.07L210.44 188.76H208.44L130.75 387.07L133.67 390.0H166.84V404.0ZM152.44 311.69V297.69H277.03V311.69Z"/>
+  <circle id="rose-dot" cx="408" cy="366" r="42" fill="#E8789B"/>
+</svg>
