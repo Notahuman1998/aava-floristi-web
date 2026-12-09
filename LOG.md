@@ -6,6 +6,11 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-10
 
+### Smaller phone menu (`task/mobile-drawer`)
+- The ☰ menu no longer covers the whole screen. It drops down as a compact panel that ends about halfway down the screen, with the page dimmed behind it.
+- Smaller menu links (still 48 px tall, easy to tap), with the gift card or booking button, day/night switch and phone number right under them instead of at the bottom of the screen.
+- Tap the dimmed page to close the menu (✕ and Esc still work). Opens with a short fade and slide; off for visitors who turn on reduced motion.
+
 ### Say each thing once (`task/taste-copy`)
 - The -10 % offer now appears once per place it helps: banner, pop-up, gift card price and the spa price box. Removed the "Juhlatarjous" row in the Visit panel; the banner button now reads "Katso tarjous" like the other campaign presets.
 - Payment methods: removed from the spa price list header and the story fact strip on the home page. They stay in the Visit panel and the story card. On the nails page the payment line now sits under "Palveluhinnasto" instead of floating on the right.

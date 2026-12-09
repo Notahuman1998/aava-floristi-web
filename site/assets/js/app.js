@@ -1475,6 +1475,11 @@
       link.addEventListener('click', function () { setOpen(false); });
     });
 
+    // The drawer itself is the dimmed page around the panel: a tap there closes the menu
+    drawer.addEventListener('click', function (e) {
+      if (e.target === drawer) setOpen(false);
+    });
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
         setOpen(false);
