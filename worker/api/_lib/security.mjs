@@ -15,6 +15,8 @@ export const ALLOWED_JSON_FILES = new Set([
   "data/flowers.json",
   "data/spa.json",
   "data/gift-story.json",
+  "data/texts.json",
+  "data/campaign.json",
 ]);
 
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;

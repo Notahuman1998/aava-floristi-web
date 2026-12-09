@@ -6,6 +6,13 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Owner can edit every text (`redesign-v5`)
+- New `site/data/texts.json` holds every fixed text in EN / FI / VI: 116 page texts, form placeholders, page titles, Google descriptions and 42 button labels and message templates (moved out of `app.js`). Templates use `{n}`, `{pct}`, `{title}` slots.
+- HTML elements carry a key (`data-text`, `data-text-ph`) instead of `data-en/fi/vi`. Finnish text stays in the HTML as a no-JS backup. A script check confirmed all 138 texts read the same as before in all three languages.
+- Edit mode: click any text to edit it, and double-click text on buttons. The new "All texts" toolbar panel lists everything with EN / FI / VI boxes and search, including campaign popup texts and texts that aren't clickable.
+- The payment note (MobilePay…) is now editable too. Publishing accepts `texts.json` and `campaign.json` (`worker/api/_lib/security.mjs`). The panel only shows campaign texts. The discount % and on/off settings are still edited in the file.
+- Language switch now also updates the page's Google description. Updated `CODE_MAP.md` (text guide, offline-mirror command).
+
 ### Language switch fix and flowers-only price strip (`redesign-v5`)
 - The EN / FI / VI switch is marked `translate="no"`. Chrome's auto-translate was turning "FI" into "EN" on the Finnish page.
 - The price strip under the hero on the flower page now lists only the five flower products (from `data/flowers.json`), with no nail or spa prices. In edit mode, the owner can edit each name and price there.

@@ -20,7 +20,7 @@ AavaFloristi/
 │   │   │   ├── app.js                   # Core UI controller (EN/FI/VI i18n, data/*.json hydration, 10% offer, Timma, WhatsApp, Maps, inquiry form)
 │   │   │   ├── motion.js                # Self-hosted GSAP 3.13 animations (respects prefers-reduced-motion & ?edit=1)
 │   │   │   ├── editor.js                # On-Page Owner Visual Editor + Canvas photo compressor (lazy-loaded ONLY on ?edit=1)
-│   │   │   └── content-fallback.js      # Offline file:// mirror of data/*.json
+│   │   │   └── content-fallback.js      # Offline file:// mirror of data/*.json (regenerate: see "Offline mirror" below)
 │   │   ├── fonts/                       # Self-hosted Brygada 1918 + Schibsted Grotesk (.woff2 + folio-fonts.css)
 │   │   ├── images/
 │   │   │   ├── flowers/                 # Bouquets, tulips, plants, gift ceramics, celebrations, Christmas campaign
@@ -31,10 +31,11 @@ AavaFloristi/
 │   │       └── gsap/                    # Self-hosted GSAP 3.13 (gsap, ScrollTrigger, Flip, ScrollToPlugin)
 │   ├── data/                            # Editable trilingual (EN / FI / VI) content, served at /data/*.json
 │   │   ├── shop.json                    # Phone, WhatsApp number, Timma URL/embed, Google Maps query, address, ratings, opening hours
-│   │   ├── campaign.json                # Designer-managed seasonal offers (activeCampaign, discountPercent: 10, hero banner & pop-up)
+│   │   ├── campaign.json                # Seasonal offers (activeCampaign, discountPercent: 10, hero banner & pop-up); owner edits its texts in "All texts"
 │   │   ├── flowers.json                 # Hero floral tabs + filterable Flower & Plant showcase cards
-│   │   ├── spa.json                     # 7 Timma treatment categories (58 services + 7 nail add-ons) + 8-photo lookbook gallery
-│   │   └── gift-story.json              # 2-in-1 Gift Card calculator options (€) + Our Story photo
+│   │   ├── spa.json                     # 7 Timma treatment categories (50 services + 7 nail add-ons) + 8-photo lookbook gallery
+│   │   ├── gift-story.json              # 2-in-1 Gift Card calculator options (€) + Our Story photo
+│   │   └── texts.json                   # Every fixed text: "page" (HTML data-text / data-text-ph keys) + "ui" (button labels, message templates)
 │   ├── _headers                         # Security & cache headers for static files
 │   └── _redirects                       # /nails.html -> /nails/ 301 redirect
 │
@@ -97,7 +98,7 @@ Shop Owner (/?edit=1 or /nails/?edit=1)
 | **Prices, service names, or flower cards** | `site/data/spa.json`, `site/data/flowers.json`, `site/data/gift-story.json` | Owner can also edit live at `/?edit=1` without touching code. |
 | **10% Puistola 1-Year & Christmas discount** | `site/data/campaign.json` | Change `discountPercent` (e.g. `10` → `0`) or switch `activeCampaign` to `"none"` / `"seasonal-default"` to turn off automatically everywhere. |
 | **Store address, Google Maps pin, phone, WhatsApp, hours, or Timma URL** | `site/data/shop.json` | Set `timmaEmbedUrl` to a `https://varaa.timma.fi/...` URL to embed Timma inline. |
-| **Add or update EN / FI / VI text** | `site/data/*.json` + `data-en` / `data-fi` / `data-vi` attributes in `site/index.html`, `site/nails/index.html` + `UI_COPY` in `site/assets/js/app.js` | Language choice persists in `localStorage` (`aava-lang`) and supports `?lang=en|fi|vi`. |
+| **Add or update EN / FI / VI text** | `site/data/texts.json`: `page` holds the texts placed in the HTML with `data-text="key"` (placeholders: `data-text-ph`), `ui` holds button labels and message templates (`{n}`, `{pct}`, `{title}` are filled in by `app.js`). A `data-text="ui:key"` element shows a `ui` label. | Owner edits live at `/?edit=1` (click a text, double-click a button, or open "All texts"). The HTML keeps the Finnish text only as a no-JS backup. Language choice is remembered after a click (`aava-lang-choice`) and supports `?lang=en|fi|vi`. |
 | **Colors, fonts, spacing, or layout** | `site/assets/css/styles.css` (`:root` and `[data-theme="light"]`) | Self-hosted fonts live in `site/assets/fonts/`. |
 | **Animations & scroll effects** | `site/assets/js/motion.js` | Automatically disabled for `prefers-reduced-motion` and `?edit=1`. |
 | **Add a new API endpoint** | `worker/api/<name>.mjs` + register in `ROUTES` inside `worker/worker.mjs` | Only `/api/*` hits the Worker (`run_worker_first` in `wrangler.jsonc`). |
@@ -111,7 +112,7 @@ Shop Owner (/?edit=1 or /nails/?edit=1)
 | Route | Methods | Auth | Purpose |
 | :--- | :--- | :--- | :--- |
 | `/api/auth` | `GET`, `POST`, `DELETE` | Public (`POST` checks `OWNER_PASSWORD`) | Session check, login (sets 8h HMAC cookie), logout. |
-| `/api/publish` | `POST` | Signed owner cookie + CSRF | Validates allow-listed `data/*.json` (4 files; never `campaign.json`) & images, commits them to `site/data/` and `site/assets/images/uploads/` on GitHub. |
+| `/api/publish` | `POST` | Signed owner cookie + CSRF | Validates allow-listed `data/*.json` (6 files: shop, flowers, spa, gift-story, texts, campaign) & images, commits them to `site/data/` and `site/assets/images/uploads/` on GitHub. |
 | `/api/inquiry` | `POST` | Public (same-origin + honeypot + rate limit) | Sends optional flower/gift form message to `OWNER_BOOKING_EMAIL` via Resend. |
 | `/nails.html` | `GET` | Public | 301 permanent redirect to `/nails/` (preserves query parameters like `?edit=1`). |
 
@@ -130,3 +131,11 @@ Shop Owner (/?edit=1 or /nails/?edit=1)
 | `RESEND_API_KEY` | Cloudflare Worker Secret | Optional | Resend API key powering `/api/inquiry` emails. |
 | `OWNER_BOOKING_EMAIL` | Cloudflare Worker Secret | Optional | Recipient email for `/api/inquiry` submissions. |
 | `RESEND_FROM_EMAIL` | Cloudflare Worker Secret | Optional | Verified sender address (defaults to `onboarding@resend.dev` for testing). |
+
+## Offline mirror
+
+`site/assets/js/content-fallback.js` is a copy of `site/data/*.json`, used for `file://` previews and when the data files fail to load. Regenerate it after changing any data file:
+
+```sh
+node -e 'const fs=require("fs"), r=f=>JSON.parse(fs.readFileSync("site/data/"+f+".json")); const fl=r("flowers"), gs=r("gift-story"), tx=r("texts"); const fb={meta:r("shop"),campaignPopup:r("campaign"),folioTabs:fl.folioTabs,flowers:fl.items,spa:r("spa"),giftBuilder:gs.giftBuilder,story:gs.story,texts:{page:tx.page,ui:tx.ui}}; fs.writeFileSync("site/assets/js/content-fallback.js","/* Offline fallback mirror of data/*.json for file:// previews. */\nwindow.AAVA_FALLBACK_CONTENT = "+JSON.stringify(fb,null,2)+";\n");'
+```

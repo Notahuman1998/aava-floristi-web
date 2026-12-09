@@ -212,7 +212,7 @@
 
     el.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (el.closest('a')) e.preventDefault();
+      if (el.closest('a') || el.closest('label')) e.preventDefault();
     });
 
     el.addEventListener('paste', function (e) {
@@ -244,6 +244,25 @@
           STUDIO.rerender();
         }
       }
+    });
+  }
+
+  function bindPromptEdit(el, host, options) {
+    if (!el || !host || el.getAttribute('data-aava-bound') === '1') return;
+    el.setAttribute('data-aava-bound', '1');
+    host.classList.add('aava-editable');
+    host.title = 'Double-click to edit this text';
+    host.addEventListener('dblclick', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var current = String(options.getValue() || '');
+      var next = window.prompt('Edit text (' + getLang().toUpperCase() + '):', current);
+      if (next === null) return;
+      next = next.replace(/\s+/g, ' ').trim();
+      if (!next || next === current) return;
+      options.setValue(next);
+      markDirty(options.filePath);
+      STUDIO.rerender();
     });
   }
 
@@ -818,7 +837,214 @@
       });
     }
 
+    // 8. Payment note (data/shop.json), shown in the service menu and the Timma panel
+    ['spa-payments-note', 'timma-payments-line'].forEach(function (id) {
+      if (!data.meta) return;
+      makeEditable(document.getElementById(id), {
+        filePath: 'data/shop.json',
+        getValue: function () { return data.meta.paymentsNote && data.meta.paymentsNote[getLang()]; },
+        setValue: function (v) { setLocalized(data.meta, 'paymentsNote', v); },
+        rerenderAfter: true
+      });
+    });
+
+    // 9. Every fixed page text (data/texts.json). Buttons use double-click; dropdown
+    //    options, placeholders and labels without a spot on the page are in "All texts".
+    var texts = ensureTexts(data);
+    document.querySelectorAll('[data-text]').forEach(function (el) {
+      if (el.tagName === 'OPTION') return;
+      var key = el.getAttribute('data-text');
+      var isUi = key.indexOf('ui:') === 0;
+      var store = isUi ? texts.ui : texts.page;
+      var id = isUi ? key.slice(3) : key;
+      var options = {
+        filePath: 'data/texts.json',
+        getValue: function () { return (store[id] && store[id][getLang()]) || ''; },
+        setValue: function (v) { setLocalized(store, id, v); },
+        rerenderAfter: true
+      };
+      var button = el.closest('button');
+      if (button) {
+        bindPromptEdit(el, button, options);
+      } else {
+        makeEditable(el, options);
+      }
+    });
+
     applyPendingImagePreviews();
+  }
+
+  function ensureTexts(data) {
+    if (!data.texts) data.texts = {};
+    if (!data.texts.page) data.texts.page = {};
+    if (!data.texts.ui) data.texts.ui = {};
+    return data.texts;
+  }
+
+  /* ------------------------------------------------------------------------
+   * 4b. "All texts" panel: every page text, label and campaign text in EN / FI / VI
+   * ------------------------------------------------------------------------ */
+  var TEXT_GROUP_NAMES = {
+    page: 'Whole page',
+    header: 'Header menu',
+    'mobile-drawer': 'Mobile menu',
+    hero: 'Flower page: top',
+    flowers: 'Flower page: flowers',
+    spa: 'Flower page: nails & spa',
+    about: 'Flower page: our story',
+    visit: 'Flower page: visit, booking & contact form',
+    footer: 'Footer',
+    'campaign-backdrop': 'Campaign popup buttons',
+    'nails-hero': 'Nails page: top',
+    lookbook: 'Nails page: gallery',
+    'nail-menu': 'Nails page: service menu'
+  };
+
+  function collectLocalized(node, path, out) {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(function (child, i) { collectLocalized(child, path.concat(String(i + 1)), out); });
+      return;
+    }
+    if (typeof node.en === 'string' || typeof node.fi === 'string') {
+      out.push({ label: path.join(' › '), entry: node });
+      return;
+    }
+    Object.keys(node).forEach(function (k) { collectLocalized(node[k], path.concat(k), out); });
+  }
+
+  function openAllTextsPanel() {
+    var data = STUDIO.getData();
+    if (!data) return;
+    var texts = ensureTexts(data);
+
+    var sections = [];
+    var groups = {};
+    Object.keys(texts.page).forEach(function (key) {
+      var g = key.split('.')[0];
+      if (!groups[g]) {
+        groups[g] = { title: TEXT_GROUP_NAMES[g] || g, file: 'data/texts.json', rows: [] };
+        sections.push(groups[g]);
+      }
+      groups[g].rows.push({ label: key.slice(g.length + 1), entry: texts.page[key] });
+    });
+    sections.push({
+      title: 'Buttons, labels & messages',
+      hint: 'Keep words in {curly brackets} exactly as they are: the site fills them in (a name, a price, a number).',
+      file: 'data/texts.json',
+      rows: Object.keys(texts.ui).map(function (k) { return { label: k, entry: texts.ui[k] }; })
+    });
+    var campaignRows = [];
+    collectLocalized(data.campaignPopup, [], campaignRows);
+    if (campaignRows.length) {
+      sections.push({ title: 'Campaign popup & banner', file: 'data/campaign.json', rows: campaignRows });
+    }
+
+    var backdrop = document.createElement('div');
+    backdrop.className = 'aava-modal-backdrop';
+    var card = document.createElement('div');
+    card.className = 'aava-modal-card aava-modal-card-wide aava-texts-card';
+    var inner = document.createElement('div');
+    inner.className = 'aava-modal-inner';
+
+    var head = document.createElement('div');
+    head.className = 'aava-texts-head';
+    head.innerHTML =
+      '<h3 class="aava-modal-title">All texts</h3>' +
+      '<p class="aava-modal-desc">Every text on the site in English, Finnish and Vietnamese. Changes show on the page right away; press Save &amp; Publish when you are done.</p>';
+    var search = document.createElement('input');
+    search.type = 'search';
+    search.className = 'aava-modal-input';
+    search.placeholder = 'Search texts…';
+    head.appendChild(search);
+
+    var list = document.createElement('div');
+    list.className = 'aava-texts-list';
+
+    var rerenderTimer = null;
+    function scheduleRerender() {
+      window.clearTimeout(rerenderTimer);
+      rerenderTimer = window.setTimeout(function () { STUDIO.rerender(); }, 350);
+    }
+
+    sections.forEach(function (section) {
+      var box = document.createElement('section');
+      box.className = 'aava-texts-group';
+      var h = document.createElement('h4');
+      h.textContent = section.title;
+      box.appendChild(h);
+      if (section.hint) {
+        var hint = document.createElement('p');
+        hint.className = 'aava-texts-hint';
+        hint.textContent = section.hint;
+        box.appendChild(hint);
+      }
+      section.rows.forEach(function (row) {
+        var rowEl = document.createElement('div');
+        rowEl.className = 'aava-text-row';
+        var label = document.createElement('div');
+        label.className = 'aava-text-key';
+        label.textContent = row.label;
+        rowEl.appendChild(label);
+        var haystack = [section.title, row.label];
+        ['en', 'fi', 'vi'].forEach(function (lang) {
+          var field = document.createElement('label');
+          field.className = 'aava-text-field';
+          var tag = document.createElement('span');
+          tag.textContent = lang.toUpperCase();
+          var area = document.createElement('textarea');
+          area.className = 'aava-modal-input';
+          area.rows = 2;
+          area.value = row.entry[lang] || '';
+          haystack.push(area.value);
+          area.addEventListener('input', function () {
+            row.entry[lang] = area.value;
+            markDirty(section.file);
+            scheduleRerender();
+          });
+          field.appendChild(tag);
+          field.appendChild(area);
+          rowEl.appendChild(field);
+        });
+        rowEl.setAttribute('data-search', haystack.join(' ').toLowerCase());
+        box.appendChild(rowEl);
+      });
+      list.appendChild(box);
+    });
+
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      list.querySelectorAll('.aava-texts-group').forEach(function (box) {
+        var shown = 0;
+        box.querySelectorAll('.aava-text-row').forEach(function (rowEl) {
+          var hit = !q || rowEl.getAttribute('data-search').indexOf(q) !== -1;
+          rowEl.hidden = !hit;
+          if (hit) shown += 1;
+        });
+        box.hidden = shown === 0;
+      });
+    });
+
+    var actions = document.createElement('div');
+    actions.className = 'aava-modal-actions';
+    var doneBtn = document.createElement('button');
+    doneBtn.type = 'button';
+    doneBtn.className = 'btn btn-primary btn-sm';
+    doneBtn.textContent = 'Done';
+    doneBtn.addEventListener('click', function () {
+      window.clearTimeout(rerenderTimer);
+      backdrop.remove();
+      STUDIO.rerender();
+    });
+    actions.appendChild(doneBtn);
+
+    inner.appendChild(head);
+    inner.appendChild(list);
+    inner.appendChild(actions);
+    card.appendChild(inner);
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+    search.focus();
   }
 
   /* ------------------------------------------------------------------------
@@ -962,6 +1188,12 @@
     if (dirtyFiles['data/spa.json']) {
       files['data/spa.json'] = data.spa;
     }
+    if (dirtyFiles['data/texts.json']) {
+      files['data/texts.json'] = data.texts;
+    }
+    if (dirtyFiles['data/campaign.json']) {
+      files['data/campaign.json'] = data.campaignPopup;
+    }
     if (dirtyFiles['data/gift-story.json']) {
       files['data/gift-story.json'] = {
         giftBuilder: data.giftBuilder,
@@ -1077,6 +1309,7 @@
       '</div>' +
       '<div class="aava-dock-group">' +
         '<button type="button" id="aava-dock-lang" class="aava-dock-btn">Editing: EN</button>' +
+        '<button type="button" id="aava-dock-texts" class="aava-dock-btn">All texts</button>' +
         '<button type="button" id="aava-dock-discard" class="aava-dock-btn" disabled>Discard</button>' +
         '<button type="button" id="aava-dock-publish" class="aava-dock-btn aava-dock-btn-primary" disabled>Save &amp; Publish</button>' +
         '<button type="button" id="aava-dock-exit" class="aava-dock-btn">Exit</button>' +
@@ -1090,6 +1323,8 @@
       STUDIO.setLang(next);
       updateDockUI();
     });
+
+    dockEl.querySelector('#aava-dock-texts').addEventListener('click', openAllTextsPanel);
 
     dockEl.querySelector('#aava-dock-discard').addEventListener('click', function () {
       if (!originalSnapshot) return;

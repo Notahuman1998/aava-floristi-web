@@ -31,155 +31,9 @@
     return window.__AAVA_MOTION__ || null;
   }
 
-  var UI_COPY = {
-    en: {
-      pageTitle: 'Aava Floristi & Spa | Flowers, Nails & Spa in Puistola, Helsinki',
-      nailsPageTitle: 'Nails, Pedicure & Spa Lookbook | Aava Floristi & Spa',
-      openPrefix: 'Open today',
-      closedTodayPrefix: 'Closed now · Today',
-      openBadge: 'Open now',
-      closedBadge: 'Closed now',
-      guideTotal: 'Total',
-      orderWhatsApp: 'WhatsApp',
-      bookLook: 'Book',
-      pairGiftCard: 'Pair in Gift Card',
-      bookNow: 'Book',
-      submitting: 'Sending...',
-      submitIdle: 'Send Request',
-      errName: 'Please enter your name.',
-      errPhone: 'Please enter a valid phone number.',
-      errMessage: 'Please write a short note about the bouquet, plant or gift card you want.',
-      successLive: 'Thanks! We got your message and will reply soon.',
-      successDemo: 'Thank you! Your message was recorded in this offline preview. Live submissions are emailed to the boutique.',
-      submitError: 'We couldn\'t send that right now. Please message us on WhatsApp or call us.',
-      themeDark: 'Switch to evening mode',
-      themeLight: 'Switch to daylight mode',
-      menuOpen: 'Open menu',
-      menuClose: 'Close menu',
-      popupClose: 'Close seasonal offer',
-      bannerDismiss: 'Dismiss campaign banner',
-      whatsappDefaultFlower: 'Hi Aava Floristi & Spa! I\'d like to ask about bouquets, houseplants or a 2-in-1 gift card.',
-      whatsappCustomBouquet: 'Hi Aava Floristi & Spa! I\'d like to order a custom bouquet to pick up in store. Occasion, colors and budget: ',
-      whatsappSpaQuestion: 'Hi Aava Floristi & Spa! I have a quick question about nail or spa treatments.',
-      whatsappFlowerItem: function (title) {
-        return 'Hi Aava Floristi & Spa! I\'m interested in "' + title + '" to pick up in store. Preferred day or colors: ';
-      },
-      giftCardMessage: function (bouquet, treatment, total, discountPct, discountedTotal) {
-        if (discountPct > 0 && discountedTotal > 0) {
-          return '2-in-1 Gift Card request (-' + discountPct + '% 1 Year in Puistola & Christmas offer): ' + bouquet + ' + ' + treatment + ' (' + total + '€ -> ' + discountedTotal + '€). Preferred store pickup day: ';
-        }
-        return '2-in-1 Gift Card request: ' + bouquet + ' + ' + treatment + ' (Guide total: ' + total + '€). Preferred store pickup day: ';
-      },
-      discountHowTo: 'Mention the offer at the counter, on WhatsApp or in your Timma booking note.',
-      discountTimmaValue: function (pct) {
-        return '-' + pct + '%: write "1 Year in Puistola -' + pct + '%" in your Timma booking note';
-      },
-      whatsappPreviewPrefix: 'Ready for WhatsApp:',
-      timmaIframeTitle: 'Timma booking calendar for Aava Floristi & Spa',
-      featuredTab: 'Featured',
-      addonsTitle: 'Nail Art & Extension Add-ons (Lisäpalvelut)',
-      addonsNote: 'Available on Timma when booking Hands/Nails',
-      servicesCount: function (n) { return n + (n === 1 ? ' service' : ' services'); }
-    },
-    fi: {
-      pageTitle: 'Aava Floristi & Spa | Kukat, kynnet & spa Puistolassa',
-      nailsPageTitle: 'Kynnet, jalkahoito & spa-galleria | Aava Floristi & Spa',
-      openPrefix: 'Avoinna tänään',
-      closedTodayPrefix: 'Suljettu nyt · Tänään',
-      openBadge: 'Avoinna nyt',
-      closedBadge: 'Suljettu nyt',
-      guideTotal: 'Yhteensä',
-      orderWhatsApp: 'WhatsApp',
-      bookLook: 'Varaa',
-      pairGiftCard: 'Liitä lahjakorttiin',
-      bookNow: 'Varaa',
-      submitting: 'Lähetetään...',
-      submitIdle: 'Lähetä pyyntö',
-      errName: 'Kirjoita nimesi.',
-      errPhone: 'Kirjoita toimiva puhelinnumero.',
-      errMessage: 'Kerro lyhyesti kukka-, kasvi- tai lahjakorttitoiveestasi.',
-      successLive: 'Kiitos! Viestisi on lähetetty. Vastaamme sinulle pian.',
-      successDemo: 'Kiitos! Viestisi tallennettiin esikatselussa. Julkaistuna viestit lähetetään suoraan myymälän sähköpostiin.',
-      submitError: 'Lähetys epäonnistui juuri nyt. Laita viestiä WhatsAppilla tai soita suoraan.',
-      themeDark: 'Vaihda iltatilaan',
-      themeLight: 'Vaihda vaaleaan päivätilaan',
-      menuOpen: 'Avaa valikko',
-      menuClose: 'Sulje valikko',
-      popupClose: 'Sulje kausikampanja',
-      bannerDismiss: 'Piilota kampanjapalkki',
-      whatsappDefaultFlower: 'Hei Aava Floristi & Spa! Haluaisin kysyä kukkakimpuista, viherkasveista tai 2-in-1-lahjakortista.',
-      whatsappCustomBouquet: 'Hei Aava Floristi & Spa! Haluaisin tilata toivekimpun noudolla myymälästä. Tilaisuus, lempivärit ja budjetti: ',
-      whatsappSpaQuestion: 'Hei Aava Floristi & Spa! Minulla olisi lyhyt kysymys kynsi- tai spahoidoista.',
-      whatsappFlowerItem: function (title) {
-        return 'Hei Aava Floristi & Spa! Olen kiinnostunut tuotteesta "' + title + '" myymälästä noudettavaksi. Toivottu päivä tai värisävy: ';
-      },
-      giftCardMessage: function (bouquet, treatment, total, discountPct, discountedTotal) {
-        if (discountPct > 0 && discountedTotal > 0) {
-          return '2-in-1-lahjakorttipyyntö (-' + discountPct + ' % Puistola 1 v & joulu): ' + bouquet + ' + ' + treatment + ' (' + total + '€ -> ' + discountedTotal + '€). Toivottu noutopäivä myymälästä: ';
-        }
-        return '2-in-1-lahjakorttipyyntö: ' + bouquet + ' + ' + treatment + ' (Arvio: ' + total + '€). Toivottu noutopäivä myymälästä: ';
-      },
-      discountHowTo: 'Mainitse tarjous myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.',
-      discountTimmaValue: function (pct) {
-        return '-' + pct + ' %: kirjoita "Puistola 1 v -' + pct + ' %" Timma-varauksen lisätietoihin';
-      },
-      whatsappPreviewPrefix: 'Valmiina WhatsAppiin:',
-      timmaIframeTitle: 'Aava Floristi & Span Timma-ajanvaraus',
-      featuredTab: 'Suosituimmat',
-      addonsTitle: 'Lisäpalvelut (Kädet/kynnet)',
-      addonsNote: 'Valittavissa Timmassa kynsipalvelun yhteyteen',
-      servicesCount: function (n) { return n + (n === 1 ? ' palvelu' : ' palvelua'); }
-    },
-    vi: {
-      pageTitle: 'Aava Floristi & Spa | Tiệm hoa, nail & spa ở Puistola, Helsinki',
-      nailsPageTitle: 'Mẫu nail, chăm sóc chân & spa | Aava Floristi & Spa',
-      openPrefix: 'Hôm nay mở cửa',
-      closedTodayPrefix: 'Hiện đã đóng · Hôm nay',
-      openBadge: 'Đang mở cửa',
-      closedBadge: 'Đã đóng cửa',
-      guideTotal: 'Tổng cộng',
-      orderWhatsApp: 'WhatsApp',
-      bookLook: 'Đặt lịch',
-      pairGiftCard: 'Ghép vào thẻ quà tặng',
-      bookNow: 'Đặt lịch',
-      submitting: 'Đang gửi...',
-      submitIdle: 'Gửi yêu cầu',
-      errName: 'Bạn nhập tên giúp tiệm nhé.',
-      errPhone: 'Số điện thoại chưa đúng, bạn kiểm tra lại giúp tiệm.',
-      errMessage: 'Bạn ghi vài dòng về bó hoa, cây xanh hoặc thẻ quà tặng bạn cần nhé.',
-      successLive: 'Cảm ơn bạn! Tiệm đã nhận tin nhắn và sẽ trả lời sớm.',
-      successDemo: 'Cảm ơn bạn! Đây là bản xem trước nên tin nhắn chỉ được lưu tạm. Trên trang thật, tin sẽ gửi về email của tiệm.',
-      submitError: 'Hiện chưa gửi được qua web. Bạn nhắn WhatsApp hoặc gọi thẳng cho tiệm nhé.',
-      themeDark: 'Chuyển sang giao diện tối',
-      themeLight: 'Chuyển sang giao diện sáng',
-      menuOpen: 'Mở menu',
-      menuClose: 'Đóng menu',
-      popupClose: 'Đóng ưu đãi theo mùa',
-      bannerDismiss: 'Ẩn thanh ưu đãi',
-      whatsappDefaultFlower: 'Chào tiệm Aava Floristi & Spa! Mình muốn hỏi về hoa bó, cây xanh hoặc thẻ quà tặng 2 trong 1.',
-      whatsappCustomBouquet: 'Chào tiệm Aava Floristi & Spa! Mình muốn đặt một bó hoa riêng, ghé tiệm lấy. Dịp tặng, màu và ngân sách: ',
-      whatsappSpaQuestion: 'Chào tiệm Aava Floristi & Spa! Mình muốn hỏi chút về dịch vụ nail hoặc spa.',
-      whatsappFlowerItem: function (title) {
-        return 'Chào tiệm Aava Floristi & Spa! Mình muốn hỏi về "' + title + '", ghé tiệm lấy. Ngày muốn lấy hoặc màu mình thích: ';
-      },
-      giftCardMessage: function (bouquet, treatment, total, discountPct, discountedTotal) {
-        if (discountPct > 0 && discountedTotal > 0) {
-          return 'Đặt thẻ quà tặng 2 trong 1 (ưu đãi -' + discountPct + '% 1 năm Puistola & Giáng sinh): ' + bouquet + ' + ' + treatment + ' (' + total + '€ -> ' + discountedTotal + '€). Ngày dự kiến ghé lấy tại tiệm: ';
-        }
-        return 'Đặt thẻ quà tặng 2 trong 1: ' + bouquet + ' + ' + treatment + ' (Ước tính: ' + total + '€). Ngày dự kiến ghé lấy tại tiệm: ';
-      },
-      discountHowTo: 'Nhắc ưu đãi khi tới quầy, khi nhắn WhatsApp hoặc ghi vào phần ghi chú lúc đặt lịch Timma.',
-      discountTimmaValue: function (pct) {
-        return 'Giảm ' + pct + '%: ghi "1 năm Puistola -' + pct + '%" vào ghi chú khi đặt lịch Timma';
-      },
-      whatsappPreviewPrefix: 'Sẵn sàng gửi WhatsApp:',
-      timmaIframeTitle: 'Lịch đặt hẹn Timma của Aava Floristi & Spa',
-      featuredTab: 'Nổi bật',
-      addonsTitle: 'Dịch vụ làm thêm cho móng tay (Lisäpalvelut)',
-      addonsNote: 'Chọn thêm trên Timma khi đặt lịch tay & móng',
-      servicesCount: function (n) { return n + ' dịch vụ'; }
-    }
-  };
+  // Interface labels and message templates live in data/texts.json ("ui") so the
+  // owner can edit them. syncUiCopy() rebuilds this lookup whenever texts load or change.
+  var UI_COPY = { en: {}, fi: {}, vi: {} };
 
   function t(obj) {
     if (!obj) return '';
@@ -268,7 +122,8 @@
       fetchJsonFile(ASSET_BASE + '/data/campaign.json'),
       fetchJsonFile(ASSET_BASE + '/data/flowers.json'),
       fetchJsonFile(ASSET_BASE + '/data/spa.json'),
-      fetchJsonFile(ASSET_BASE + '/data/gift-story.json')
+      fetchJsonFile(ASSET_BASE + '/data/gift-story.json'),
+      fetchJsonFile(ASSET_BASE + '/data/texts.json')
     ])
       .then(function (parts) {
         var shop = parts[0] || {};
@@ -276,6 +131,7 @@
         var flowersData = parts[2] || {};
         var spa = parts[3] || {};
         var giftStory = parts[4] || {};
+        var texts = parts[5] || {};
         siteData = {
           meta: shop,
           campaignPopup: campaign,
@@ -283,7 +139,8 @@
           flowers: flowersData.items || [],
           spa: spa,
           giftBuilder: giftStory.giftBuilder || { bouquets: [], treatments: [] },
-          story: giftStory.story || {}
+          story: giftStory.story || {},
+          texts: { page: texts.page || {}, ui: texts.ui || {} }
         };
         return siteData;
       })
@@ -575,7 +432,7 @@
       var itemId = safeItemId(item, 'flower', idx);
       var spanClass = idx < 2 ? 'catalog-plate-wide' : 'catalog-plate-std';
       var cats = (item.categories || []).join(' ');
-      var waHref = buildWhatsAppUrl(UI_COPY[currentLang].whatsappFlowerItem(t(item.title)));
+      var waHref = buildWhatsAppUrl(fillTemplate(UI_COPY[currentLang].whatsappFlowerItem, { title: t(item.title) }));
       return (
         '<article class="flower-card catalog-plate ' + spanClass + '" data-category="' + escapeHtml(cats) + '" data-flower-index="' + idx + '">' +
           '<div class="catalog-media">' +
@@ -715,7 +572,7 @@
           '<span class="spa-cat-meta-title">' + escapeHtml(catTitle) +
             (showTimmaTag ? ' <span class="spa-cat-meta-timma">· ' + escapeHtml(timmaOrig) + '</span>' : '') +
           '</span>' +
-          '<span class="spa-cat-meta-count tabular-nums">' + escapeHtml(UI_COPY[currentLang].servicesCount(rowsToRender.length)) + '</span>';
+          '<span class="spa-cat-meta-count tabular-nums">' + escapeHtml(fillTemplate(UI_COPY[currentLang][rowsToRender.length === 1 ? 'servicesCountOne' : 'servicesCount'], { n: rowsToRender.length })) + '</span>';
       } else {
         metaBar.hidden = true;
         metaBar.innerHTML = '';
@@ -905,7 +762,7 @@
     var timmaDiscVal = document.getElementById('timma-discount-val');
     if (timmaDiscRow && timmaDiscVal) {
       timmaDiscRow.hidden = !(disc.pct > 0);
-      timmaDiscVal.textContent = disc.pct > 0 ? UI_COPY[currentLang].discountTimmaValue(disc.pct) : '';
+      timmaDiscVal.textContent = disc.pct > 0 ? fillTemplate(UI_COPY[currentLang].discountTimmaValue, { pct: disc.pct }) : '';
     }
 
     updateFlowerWhatsAppCta();
@@ -1310,13 +1167,14 @@
                   (tOpt ? parseInt(tOpt.getAttribute('data-price') || '0', 10) : 0);
         var disc = getActiveDiscount();
         var discounted = disc.pct > 0 ? computeDiscountedEuro(sum, disc.pct) : sum;
-        var msg = UI_COPY[currentLang].giftCardMessage(
-          bOpt ? bOpt.textContent : '',
-          tOpt ? tOpt.textContent : '',
-          sum,
-          disc.pct,
-          discounted
-        );
+        var withOffer = disc.pct > 0 && discounted > 0;
+        var msg = fillTemplate(UI_COPY[currentLang][withOffer ? 'giftCardMessageOffer' : 'giftCardMessage'], {
+          bouquet: bOpt ? bOpt.textContent : '',
+          treatment: tOpt ? tOpt.textContent : '',
+          total: sum,
+          pct: disc.pct,
+          discounted: discounted
+        });
         prefillAndScrollToForm('giftcard', msg);
       });
     }
@@ -1378,6 +1236,7 @@
   }
 
   function renderAllSections() {
+    applyStaticTexts();
     renderFolioTabs();
     renderOpeningSpaLedger();
     renderGiftBuilderOptions();
@@ -1394,27 +1253,62 @@
     notifyRendered();
   }
 
+  function fillTemplate(str, vars) {
+    return String(str || '').replace(/\{(\w+)\}/g, function (match, name) {
+      return vars && vars[name] !== undefined && vars[name] !== null ? String(vars[name]) : match;
+    });
+  }
+
+  function syncUiCopy() {
+    var ui = (siteData && siteData.texts && siteData.texts.ui) || {};
+    ['en', 'fi', 'vi'].forEach(function (lang) {
+      var copy = {};
+      Object.keys(ui).forEach(function (key) {
+        var entry = ui[key] || {};
+        copy[key] = entry[lang] || entry.fi || entry.en || '';
+      });
+      UI_COPY[lang] = copy;
+    });
+  }
+
+  // Fixed page texts: <el data-text="key"> and <input data-text-ph="key"> read data/texts.json.
+  // A key starting with "ui:" points at an interface label instead of a page text.
+  function applyStaticTexts() {
+    syncUiCopy();
+    var page = (siteData && siteData.texts && siteData.texts.page) || {};
+    var lookup = function (key) {
+      if (key.indexOf('ui:') === 0) return UI_COPY[currentLang][key.slice(3)] || '';
+      var entry = page[key];
+      return entry ? (entry[currentLang] || entry.fi || entry.en || '') : '';
+    };
+
+    document.querySelectorAll('[data-text]').forEach(function (el) {
+      if (el === document.activeElement) return;
+      var val = lookup(el.getAttribute('data-text'));
+      if (val) el.textContent = val;
+    });
+    document.querySelectorAll('[data-text-ph]').forEach(function (el) {
+      var val = lookup(el.getAttribute('data-text-ph'));
+      if (val) el.setAttribute('placeholder', val);
+    });
+
+    var isNailsPage = document.body && document.body.getAttribute('data-page') === 'nails';
+    var title = UI_COPY[currentLang][isNailsPage ? 'nailsPageTitle' : 'pageTitle'];
+    if (title) document.title = title;
+    var desc = UI_COPY[currentLang][isNailsPage ? 'nailsPageDescription' : 'pageDescription'];
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (desc && metaDesc) metaDesc.setAttribute('content', desc);
+  }
+
   function applyLanguage(lang, remember) {
     currentLang = (lang === 'en' || lang === 'vi') ? lang : 'fi';
     document.documentElement.lang = currentLang;
-    var isNailsPage = document.body && document.body.getAttribute('data-page') === 'nails';
-    document.title = isNailsPage ? UI_COPY[currentLang].nailsPageTitle : UI_COPY[currentLang].pageTitle;
 
     if (remember) {
       try {
         localStorage.setItem(STORAGE_LANG, currentLang);
       } catch (_) {}
     }
-
-    document.querySelectorAll('[data-en]').forEach(function (el) {
-      var val = el.getAttribute('data-' + currentLang) || el.getAttribute('data-en');
-      if (val !== null) el.textContent = val;
-    });
-
-    document.querySelectorAll('[data-placeholder-en]').forEach(function (el) {
-      var ph = el.getAttribute('data-placeholder-' + currentLang) || el.getAttribute('data-placeholder-en');
-      if (ph !== null) el.setAttribute('placeholder', ph);
-    });
 
     var btnEn = document.getElementById('btn-en');
     var btnFi = document.getElementById('btn-fi');

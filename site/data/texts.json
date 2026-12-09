@@ -1,0 +1,796 @@
+{
+  "page": {
+    "page.skip-to-main-content": {
+      "en": "Skip to main content",
+      "fi": "Siirry sisältöön",
+      "vi": "Chuyển đến nội dung chính"
+    },
+    "header.flowers": {
+      "en": "Flowers",
+      "fi": "Kukat",
+      "vi": "Hoa tươi"
+    },
+    "header.nails-and-spa": {
+      "en": "Nails & Spa",
+      "fi": "Kynnet & Spa",
+      "vi": "Nail & Spa"
+    },
+    "header.story": {
+      "en": "Story",
+      "fi": "Tarina",
+      "vi": "Câu chuyện"
+    },
+    "header.visit": {
+      "en": "Visit",
+      "fi": "Käy & Varaa",
+      "vi": "Ghé tiệm"
+    },
+    "mobile-drawer.flowers-and-plants": {
+      "en": "Flowers & Plants",
+      "fi": "Kukat & viherkasvit",
+      "vi": "Hoa tươi & cây xanh"
+    },
+    "mobile-drawer.nails-and-spa-lookbook": {
+      "en": "Nails & Spa Lookbook",
+      "fi": "Kynsi- & Spa-galleria",
+      "vi": "Bộ sưu tập Nail & Spa"
+    },
+    "mobile-drawer.service-menu-and-prices": {
+      "en": "Service Menu & Prices",
+      "fi": "Palveluhinnasto",
+      "vi": "Bảng giá dịch vụ"
+    },
+    "mobile-drawer.our-story": {
+      "en": "Our Story",
+      "fi": "Tarinamme",
+      "vi": "Câu chuyện của tiệm"
+    },
+    "mobile-drawer.visit-and-booking": {
+      "en": "Visit & Booking",
+      "fi": "Käy & Varaa",
+      "vi": "Địa chỉ & Đặt lịch"
+    },
+    "mobile-drawer.reserve-2-in-1": {
+      "en": "Reserve 2-in-1 Gift Card",
+      "fi": "Varaa 2-in-1-lahjakortti",
+      "vi": "Đặt thẻ quà tặng 2 trong 1"
+    },
+    "hero.flowers-nails-and-a": {
+      "en": "Flowers, nails and a moment for yourself.",
+      "fi": "Kukkia, kynsiä ja hetki itselle.",
+      "vi": "Hoa tươi, bộ móng đẹp và chút thời gian cho riêng bạn."
+    },
+    "hero.flowers-houseplants-gel-nails": {
+      "en": "Flowers, houseplants, gel nails and pedicures under one roof for ten years, and now our first year in Puistola. The coffee is always on.",
+      "fi": "Kukkia, viherkasveja, geelikynsiä ja jalkahoitoja saman katon alta jo kymmenen vuotta, ja nyt ensimmäinen vuosi Puistolassa. Kahvi on aina valmiina.",
+      "vi": "Mười năm nay tiệm vừa bán hoa, cây cảnh, vừa làm móng gel và chăm sóc chân. Năm nay là năm đầu tiên tiệm ở Puistola. Lúc nào cũng có sẵn cà phê nóng."
+    },
+    "hero.2-in-1-bouquet": {
+      "en": "2-in-1 Bouquet + Spa Gift Card",
+      "fi": "2-in-1-lahjakortti: kimppu + spa",
+      "vi": "Thẻ quà tặng 2 trong 1: hoa + spa"
+    },
+    "hero.bouquet": {
+      "en": "Bouquet",
+      "fi": "Kukkakimppu",
+      "vi": "Bó hoa"
+    },
+    "hero.spa-treatment": {
+      "en": "Spa Treatment",
+      "fi": "Hoito",
+      "vi": "Dịch vụ spa"
+    },
+    "hero.order-gift-card": {
+      "en": "Order Gift Card",
+      "fi": "Tilaa lahjakortti",
+      "vi": "Đặt thẻ quà tặng"
+    },
+    "hero.nail-and-spa-lookbook": {
+      "en": "Nail & Spa Lookbook",
+      "fi": "Kynsi- & Spa-galleria",
+      "vi": "Bộ sưu tập Nail & Spa"
+    },
+    "flowers.seasonal-flowers-and-plants": {
+      "en": "Seasonal Flowers & Plants",
+      "fi": "Kauden kukat & viherkasvit",
+      "vi": "Hoa theo mùa & cây xanh"
+    },
+    "flowers.we-condition-the-cut": {
+      "en": "We condition the cut flowers every morning. Buy ready bouquets and houseplants at the shop on Puistolantori 1, or order ahead on WhatsApp.",
+      "fi": "Huollamme leikkokukat joka aamu. Osta valmiit kimput ja viherkasvit myymälästämme Puistolantorilta tai tilaa ennakkoon WhatsAppilla.",
+      "vi": "Sáng nào tiệm cũng cắt gốc, thay nước cho hoa. Bạn ghé mua hoa bó và cây cảnh tại Puistolantori 1, hoặc nhắn WhatsApp đặt trước."
+    },
+    "flowers.all-favorites": {
+      "en": "All Favorites",
+      "fi": "Kaikki suosikit",
+      "vi": "Tất cả"
+    },
+    "flowers.roses-and-tulips": {
+      "en": "Roses & Tulips",
+      "fi": "Ruusut & tulppaanit",
+      "vi": "Hoa hồng & tulip"
+    },
+    "flowers.ficus-and-houseplants": {
+      "en": "Ficus & Houseplants",
+      "fi": "Ficus & viherkasvit",
+      "vi": "Ficus & cây xanh"
+    },
+    "flowers.gifts-and-vases": {
+      "en": "Gifts & Vases",
+      "fi": "Lahjat & maljakot",
+      "vi": "Quà tặng & bình gốm"
+    },
+    "flowers.no-items-match-this": {
+      "en": "No items match this filter right now.",
+      "fi": "Tällä rajauksella ei löytynyt tuotteita.",
+      "vi": "Mục này hiện chưa có sản phẩm nào."
+    },
+    "flowers.show-all-items": {
+      "en": "Show all items",
+      "fi": "Näytä kaikki",
+      "vi": "Xem tất cả"
+    },
+    "flowers.buy-in-store-or": {
+      "en": "Buy in-store or order custom bouquets on WhatsApp",
+      "fi": "Osta myymälästä tai tilaa toivekimppu WhatsAppilla",
+      "vi": "Mua trực tiếp tại tiệm hoặc đặt bó hoa riêng qua WhatsApp"
+    },
+    "flowers.come-by-the-shop": {
+      "en": "Come by the shop at Puistolantori 1, or send us the occasion, the colors you like and your budget on WhatsApp. We tie the bouquet while you have a coffee.",
+      "fi": "Poikkea myymäläämme Puistolantori 1:ssä tai kerro WhatsAppissa tilaisuus, lempivärit ja hintaluokka. Sidomme kimpun sillä aikaa, kun juot kahvia.",
+      "vi": "Ghé tiệm ở Puistolantori 1, hoặc nhắn WhatsApp cho tiệm biết dịp tặng, màu bạn thích và ngân sách. Tiệm bó hoa trong lúc bạn uống cà phê."
+    },
+    "flowers.order-on-whatsapp": {
+      "en": "Order on WhatsApp",
+      "fi": "Tilaa WhatsAppilla",
+      "vi": "Đặt qua WhatsApp"
+    },
+    "flowers.store-and-hours": {
+      "en": "Store & Hours",
+      "fi": "Myymälä & aukiolo",
+      "vi": "Địa chỉ & giờ mở cửa"
+    },
+    "spa.behind-the-flowers-nails": {
+      "en": "Behind the Flowers: Nails, Spa & Coffee",
+      "fi": "Kukkien takana: kynnet, spa ja kahvi",
+      "vi": "Phía sau tiệm hoa: nail, spa và cà phê"
+    },
+    "spa.walk-past-the-flower": {
+      "en": "Walk past the flower buckets to our treatment room for gel nails, pedicures and massage, with a coffee while you're there.",
+      "fi": "Kukkaämpäreiden takana on hoitohuone, jossa teemme geelikynnet, jalkahoidot ja hieronnat. Kahvia saa samalla.",
+      "vi": "Đi qua mấy xô hoa là tới phòng làm móng và spa của tiệm: móng gel, chăm sóc chân, massage, kèm một tách cà phê."
+    },
+    "spa.open-nail-and-spa": {
+      "en": "Open Nail & Spa Lookbook",
+      "fi": "Avaa Kynsi- & Spa-galleria",
+      "vi": "Xem bộ sưu tập Nail & Spa"
+    },
+    "spa.our-treatment-room-behind": {
+      "en": "Our treatment room behind the flower shop",
+      "fi": "Hoitohuoneemme kukkakaupan takana",
+      "vi": "Phòng làm móng và spa phía sau tiệm hoa"
+    },
+    "spa.recent-nail-and-spa": {
+      "en": "Recent Nail & Spa Looks",
+      "fi": "Poimintoja kynsigalleriasta",
+      "vi": "Vài mẫu nail & spa gần đây"
+    },
+    "spa.see-all-8-looks": {
+      "en": "See all 8 looks",
+      "fi": "Katso kaikki 8 tyyliä",
+      "vi": "Xem cả 8 mẫu"
+    },
+    "spa.warm-kahvi": {
+      "en": "Warm Kahvi",
+      "fi": "Lämmin kahvi",
+      "vi": "Cà phê nóng"
+    },
+    "spa.freshly-brewed-coffee-while": {
+      "en": "Freshly brewed coffee while you get your nails done or wait for your bouquet.",
+      "fi": "Tuoretta kahvia kynsihoidon aikana tai kimppua odottaessa.",
+      "vi": "Cà phê mới pha trong lúc bạn làm móng hoặc chờ bó hoa."
+    },
+    "spa.2-in-1-gift": {
+      "en": "2-in-1 Gift Cards",
+      "fi": "2-in-1-lahjakortit",
+      "vi": "Thẻ quà tặng 2 trong 1"
+    },
+    "spa.add-a-seasonal-bouquet": {
+      "en": "Add a seasonal bouquet to any treatment voucher, for a birthday or Mother's Day.",
+      "fi": "Yhdistä mihin tahansa hoitolahjakorttiin kauden kukkakimppu syntymäpäiväksi tai äitienpäiväksi.",
+      "vi": "Mua phiếu dịch vụ kèm một bó hoa theo mùa để tặng sinh nhật, Giáng sinh hay Ngày của Mẹ."
+    },
+    "about.ten-years-in-finland": {
+      "en": "Ten years in Finland, with Vietnamese roots",
+      "fi": "Kymmenen vuotta Suomessa, vietnamilaisin juurin",
+      "vi": "Mười năm ở Phần Lan, gốc người Việt"
+    },
+    "about.1-year-in-puistola": {
+      "en": "1 Year in Puistola",
+      "fi": "1 vuosi Puistolassa",
+      "vi": "1 năm tại Puistola"
+    },
+    "about.aava-floristi-and-spa": {
+      "en": "Aava Floristi & Spa (Tmi - Trian) has been open in Finland for ten years, and this is our first year in Puistola. Inside you'll see the pink Floristi light sign on the wall, a waving lucky cat on the counter, and buckets of roses and tulips next to the houseplants.",
+      "fi": "Aava Floristi & Spa (Tmi - Trian) on toiminut Suomessa kymmenen vuotta, ja Puistolassa olemme nyt olleet vuoden. Sisällä vastassa ovat seinän pinkki Floristi-valokyltti, tiskillä vilkuttava onnenkissa ja ämpärit täynnä ruusuja, tulppaaneja ja viherkasveja.",
+      "vi": "Aava Floristi & Spa (Tmi - Trian) đã mở ở Phần Lan được 10 năm, và đây là năm đầu tiên tiệm ở Puistola. Vào tiệm, bạn sẽ thấy tấm biển đèn Floristi màu hồng trên tường, chú mèo thần tài vẫy tay trên quầy, và mấy xô hoa hồng, tulip cạnh các chậu cây xanh."
+    },
+    "about.many-first-time-visitors": {
+      "en": "Many first-time visitors don't expect the room behind the flowers, where we do gel nails, pedicures and massage, with coffee on the side. Because we do both, our 2-in-1 Bouquet + Spa Gift Card is a popular gift here.",
+      "fi": "Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.",
+      "vi": "Khách lần đầu ghé thường bất ngờ khi thấy phía sau gian hoa còn có phòng làm móng gel, chăm sóc chân và massage, có cả cà phê. Vì tiệm làm cả hai nên thẻ quà tặng 2 trong 1 (hoa + spa) được khách ở đây mua tặng nhau nhiều."
+    },
+    "about.fresh-flowers-and-plant": {
+      "en": "Fresh Flowers & Plant Care",
+      "fi": "Tuore sidonta & hoito-ohjeet",
+      "vi": "Hoa tươi & cách chăm cây"
+    },
+    "about.we-condition-the-flowers": {
+      "en": "We condition the flowers daily, and every Ficus or orchid comes with care instructions.",
+      "fi": "Huollamme kukat joka päivä ja annamme aina selkeät hoito-ohjeet viherkasveille ja orkideoille.",
+      "vi": "Hoa được cắt gốc, thay nước mỗi ngày. Mua Ficus hay hoa lan, bạn sẽ được chỉ cách chăm."
+    },
+    "about.unhurried-treatments-and-easy": {
+      "en": "Unhurried Treatments & Easy Payment",
+      "fi": "Kiireetön hoito & helppo maksu",
+      "vi": "Làm kỹ, không vội & thanh toán tiện"
+    },
+    "about.nails-and-massage-without": {
+      "en": "Nails and massage without rushing. We take MobilePay and S-Pankki, plus Edenred and ePassi for massage.",
+      "fi": "Kynsi- ja hierontahoidot ilman kiirettä. Käytössä MobilePay ja S-Pankki, hierontaan myös Edenred ja ePassi.",
+      "vi": "Làm móng và massage kỹ, không vội. Tiệm nhận MobilePay và S-Pankki; riêng massage nhận thêm Edenred và ePassi."
+    },
+    "visit.visit-the-store-order": {
+      "en": "Visit the Store, Order Flowers or Book a Treatment",
+      "fi": "Poikkea myymälään, tilaa kukat tai varaa hoito",
+      "vi": "Ghé tiệm, đặt hoa hoặc đặt lịch"
+    },
+    "visit.buy-fresh-bouquets-houseplants": {
+      "en": "Buy fresh bouquets, houseplants, and 2-in-1 Gift Cards in-store or via WhatsApp. Book nail, pedicure, and spa treatments online on Timma.",
+      "fi": "Osta tuoreet kukkakimput, viherkasvit ja 2-in-1-lahjakortit myymälästä tai WhatsAppilla. Varaa kynsi-, jalkahoito- ja spahoidot verkossa Timmasta.",
+      "vi": "Mua hoa tươi, cây xanh và thẻ quà tặng 2 trong 1 tại tiệm hoặc qua WhatsApp. Đặt lịch làm nail, chăm sóc chân và spa trên Timma."
+    },
+    "visit.opening-hours": {
+      "en": "Opening Hours",
+      "fi": "Aukioloajat",
+      "vi": "Giờ mở cửa"
+    },
+    "visit.location-and-direct-contact": {
+      "en": "Location & Direct Contact",
+      "fi": "Sijainti & yhteystiedot",
+      "vi": "Địa chỉ & liên hệ"
+    },
+    "visit.open-in-google-maps": {
+      "en": "Open in Google Maps",
+      "fi": "Avaa Google Mapsissa",
+      "vi": "Mở trên Google Maps"
+    },
+    "visit.whatsapp-for-flowers-bouquets": {
+      "en": "WhatsApp for flowers, bouquets & 2-in-1 Gift Cards",
+      "fi": "Tilaa kukat & lahjakortit WhatsAppilla",
+      "vi": "Nhắn WhatsApp đặt hoa & thẻ quà tặng 2 trong 1"
+    },
+    "visit.rated-by-puistola-locals": {
+      "en": "Rated by Puistola locals on Google & Timma",
+      "fi": "Puistolan paikallisten arvio Googlessa & Timmassa",
+      "vi": "Khách ở Puistola đánh giá trên Google & Timma"
+    },
+    "visit.book-nails-and-spa": {
+      "en": "Book Nails & Spa (Timma)",
+      "fi": "Varaa aika (Timma)",
+      "vi": "Đặt Nail & Spa (Timma)"
+    },
+    "visit.flowers-and-gift-cards": {
+      "en": "Flowers & Gift Cards",
+      "fi": "Kukat & lahjakortit",
+      "vi": "Hoa & Thẻ quà tặng"
+    },
+    "visit.book-nails-pedicure-and": {
+      "en": "Book Nails, Pedicure & Spa on Timma",
+      "fi": "Varaa kynsi-, jalkahoito- tai spahoito Timmassa",
+      "vi": "Đặt lịch nail, chăm sóc chân & spa trên Timma"
+    },
+    "visit.pick-the-treatment-the": {
+      "en": "Pick the treatment, the specialist and a free time in our Timma calendar. You get a confirmation right away.",
+      "fi": "Valitse hoito, tekijä ja vapaa aika Timma-kalenteristamme. Saat vahvistuksen heti.",
+      "vi": "Chọn dịch vụ, kỹ thuật viên và giờ còn trống trên lịch Timma của tiệm. Bạn nhận xác nhận ngay."
+    },
+    "visit.online-calendar": {
+      "en": "Online Calendar",
+      "fi": "Ajanvaraus",
+      "vi": "Lịch trực tuyến"
+    },
+    "visit.timma-50-treatments-across": {
+      "en": "Timma · 50 treatments across 7 categories",
+      "fi": "Timma · 50 hoitoa 7 kategoriassa",
+      "vi": "Timma · 50 dịch vụ thuộc 7 nhóm"
+    },
+    "visit.studio-hours": {
+      "en": "Studio Hours",
+      "fi": "Aukioloajat",
+      "vi": "Giờ mở cửa"
+    },
+    "visit.mon-fri-09-00": {
+      "en": "Mon–Fri 09:00–19:00 · Sat–Sun 09:00–16:00",
+      "fi": "Ma–Pe 09:00–19:00 · La–Su 09:00–16:00",
+      "vi": "T2–T6 09:00–19:00 · T7–CN 09:00–16:00"
+    },
+    "visit.payments": {
+      "en": "Payments",
+      "fi": "Maksutavat",
+      "vi": "Thanh toán"
+    },
+    "visit.included": {
+      "en": "Included",
+      "fi": "Sisältyy",
+      "vi": "Đi kèm"
+    },
+    "visit.coffee-and-free-parking": {
+      "en": "Coffee & free parking at Puistolantori 1",
+      "fi": "Kahvia & ilmainen pysäköinti (Puistolantori 1)",
+      "vi": "Cà phê nóng & chỗ đậu xe miễn phí tại Puistolantori 1"
+    },
+    "visit.holiday-offer": {
+      "en": "Holiday Offer",
+      "fi": "Juhlatarjous",
+      "vi": "Ưu đãi dịp lễ"
+    },
+    "visit.book": {
+      "en": "Book",
+      "fi": "Varaa",
+      "vi": "Đặt lịch"
+    },
+    "visit.questions-on-whatsapp": {
+      "en": "Questions on WhatsApp",
+      "fi": "Kysy WhatsAppilla",
+      "vi": "Hỏi qua WhatsApp"
+    },
+    "visit.call-studio": {
+      "en": "Call Studio",
+      "fi": "Soita myymälään",
+      "vi": "Gọi cho tiệm"
+    },
+    "visit.buy-flowers-in-store": {
+      "en": "Buy Flowers In-Store or via WhatsApp",
+      "fi": "Osta kukat myymälästä tai WhatsAppilla",
+      "vi": "Mua hoa tại tiệm hoặc qua WhatsApp"
+    },
+    "visit.visit-our-counter-at": {
+      "en": "Visit our counter at Puistolantori 1 to pick fresh bouquets and houseplants, or message us on WhatsApp to pre-order flowers and 2-in-1 Gift Cards.",
+      "fi": "Tule valitsemaan tuoreet kimput ja viherkasvit myymälästämme Puistolantori 1:ssä tai tilaa kukat ja 2-in-1-lahjakortit ennakkoon WhatsAppilla.",
+      "vi": "Ghé quầy ở Puistolantori 1 để chọn hoa bó và cây xanh, hoặc nhắn WhatsApp đặt trước hoa và thẻ quà tặng 2 trong 1."
+    },
+    "visit.in-store-pickup": {
+      "en": "In-Store Pickup",
+      "fi": "Osto myymälästä",
+      "vi": "Mua tại cửa hàng"
+    },
+    "visit.open-every-day-at": {
+      "en": "Open every day at Puistolantori 1: ready bouquets, houseplants and custom wrapping",
+      "fi": "Avoinna joka päivä, Puistolantori 1: valmiit kimput, viherkasvit ja toivesidonta",
+      "vi": "Mở cửa mỗi ngày tại Puistolantori 1: hoa bó sẵn, cây xanh và bó theo yêu cầu"
+    },
+    "visit.whatsapp-order": {
+      "en": "WhatsApp Order",
+      "fi": "Tilaus WhatsAppilla",
+      "vi": "Đặt qua WhatsApp"
+    },
+    "visit.send-your-occasion-preferred": {
+      "en": "Send your occasion, preferred colors, pickup day, or 2-in-1 Gift Card pairing",
+      "fi": "Kerro tilaisuus, värisävyt, noutopäivä tai haluamasi 2-in-1-lahjakortti",
+      "vi": "Nhắn dịp tặng, màu bạn thích, ngày ghé lấy hoặc thẻ quà tặng 2 trong 1 bạn muốn"
+    },
+    "visit.order-flowers-via-whatsapp": {
+      "en": "Order Flowers via WhatsApp",
+      "fi": "Tilaa kukat WhatsAppilla",
+      "vi": "Đặt hoa qua WhatsApp"
+    },
+    "visit.or-send-a-flower": {
+      "en": "Or send a flower & gift message",
+      "fi": "Tai lähetä kukka- ja lahjakorttiviesti",
+      "vi": "Hoặc gửi tin nhắn đặt hoa & thẻ quà tặng"
+    },
+    "visit.your-name": {
+      "en": "Your Name",
+      "fi": "Nimesi",
+      "vi": "Tên của bạn"
+    },
+    "visit.ph-sanna-korhonen": {
+      "en": "Sanna Korhonen",
+      "fi": "Sanna Korhonen",
+      "vi": "Nguyễn Minh Anh"
+    },
+    "visit.phone-number": {
+      "en": "Phone Number",
+      "fi": "Puhelinnumero",
+      "vi": "Số điện thoại"
+    },
+    "visit.ph-358-40-512-8490": {
+      "en": "+358 40 512 8490",
+      "fi": "+358 40 512 8490",
+      "vi": "+358 40 512 8490"
+    },
+    "visit.what-are-you-interested": {
+      "en": "What are you interested in?",
+      "fi": "Mitä asiasi koskee?",
+      "vi": "Bạn đang quan tâm đến mục nào?"
+    },
+    "visit.2-in-1-bouquet": {
+      "en": "2-in-1 Bouquet + Nail/Spa Gift Card",
+      "fi": "2-in-1: kukkakimppu + kynsi-/spa-lahjakortti",
+      "vi": "Thẻ quà tặng 2 trong 1: hoa + nail/spa"
+    },
+    "visit.pre-order-a-bouquet": {
+      "en": "Pre-order a Bouquet for Store Pickup",
+      "fi": "Kukkakimpun ennakkotilaus noudolla",
+      "vi": "Đặt trước bó hoa nhận tại cửa hàng"
+    },
+    "visit.ask-about-ficus-or": {
+      "en": "Ask about Ficus or Houseplants",
+      "fi": "Tiedustelu viherkasveista (esim. Ficus)",
+      "vi": "Hỏi về cây Ficus hoặc cây cảnh trong nhà"
+    },
+    "visit.event-funeral-or-wedding": {
+      "en": "Event, Funeral, or Wedding Flowers",
+      "fi": "Juhla-, hää- tai surusidonta",
+      "vi": "Hoa sự kiện, hoa cưới hoặc hoa chia buồn"
+    },
+    "visit.message": {
+      "en": "Message",
+      "fi": "Viesti",
+      "vi": "Lời nhắn"
+    },
+    "visit.include-preferred-pickup-day": {
+      "en": "Include preferred pickup day, color mood, or budget.",
+      "fi": "Mainitse toivottu noutopäivä, sävytoiveet tai budjetti.",
+      "vi": "Ghi rõ ngày dự kiến ghé lấy, tông màu yêu thích hoặc ngân sách."
+    },
+    "visit.ph-example-2-in-1": {
+      "en": "Example: 2-in-1 Rose Bouquet + Spa Pedicure Gift Card for Saturday pickup.",
+      "fi": "Esim. 2-in-1: ruusukimppu + jalkahoitolahjakortti, nouto lauantaina.",
+      "vi": "Ví dụ: thẻ quà tặng 2 trong 1, bó hoa hồng + chăm sóc chân, ghé lấy thứ Bảy."
+    },
+    "footer.2026-aava-floristi-and": {
+      "en": "© 2026 Aava Floristi & Spa (Tmi - Trian). Puistola, Helsinki.",
+      "fi": "© 2026 Aava Floristi & Spa (Tmi - Trian). Puistola, Helsinki.",
+      "vi": "© 2026 Aava Floristi & Spa (Tmi - Trian). Puistola, Helsinki."
+    },
+    "footer.seasonal-offer": {
+      "en": "Seasonal Offer",
+      "fi": "Kausikampanja",
+      "vi": "Ưu đãi theo mùa"
+    },
+    "footer.owner": {
+      "en": "Owner",
+      "fi": "Omistaja",
+      "vi": "Chủ tiệm"
+    },
+    "campaign-backdrop.maybe-later": {
+      "en": "Maybe later",
+      "fi": "Ehkä myöhemmin",
+      "vi": "Để sau"
+    },
+    "mobile-drawer.home-and-flowers": {
+      "en": "Home & Flowers",
+      "fi": "Etusivu & kukat",
+      "vi": "Trang chủ & hoa tươi"
+    },
+    "mobile-drawer.treatments-and-prices": {
+      "en": "Treatments & Prices",
+      "fi": "Palveluhinnasto",
+      "vi": "Bảng giá dịch vụ"
+    },
+    "mobile-drawer.visit-and-gift-cards": {
+      "en": "Visit & Gift Cards",
+      "fi": "Yhteystiedot & lahjakortit",
+      "vi": "Địa chỉ & thẻ quà tặng"
+    },
+    "nails-hero.back-to-the-flower": {
+      "en": "Back to the flower shop",
+      "fi": "Takaisin kukkakauppaan",
+      "vi": "Quay lại tiệm hoa"
+    },
+    "nails-hero.nails-pedicures-and-spa": {
+      "en": "Nails, Pedicures & Spa.",
+      "fi": "Kynnet, jalkahoidot & spa.",
+      "vi": "Nail, chăm sóc chân & spa."
+    },
+    "nails-hero.right-behind-the-flower": {
+      "en": "Right behind the flower buckets is our treatment room. We do gel extensions, gel polish, herbal pedicures and massage, and there's always coffee.",
+      "fi": "Heti kukkaämpäreiden takana on hoitohuoneemme. Teemme rakennekynnet, kestolakkaukset, yrttijalkahoidot ja hieronnat, ja kahvia on aina tarjolla.",
+      "vi": "Ngay sau mấy xô hoa là phòng làm móng và spa của tiệm. Tiệm làm móng gel nối, sơn gel, chăm sóc chân thảo mộc và massage, lúc nào cũng có cà phê."
+    },
+    "nails-hero.pair-with-a-bouquet": {
+      "en": "Pair with a Bouquet Gift Card",
+      "fi": "Yhdistä 2-in-1-lahjakorttiin",
+      "vi": "Ghép vào thẻ quà tặng 2 trong 1"
+    },
+    "lookbook.sheer-rose-sets-thin": {
+      "en": "Sheer rose sets, thin micro-French tips, winter burgundy shades, and the room where we do pedicures and massage.",
+      "fi": "Maitoroosat geelikynnet, ohuet ranskalaiset kärjet, talven viininpunaiset sävyt sekä huone, jossa teemme jalkahoidot ja hieronnat.",
+      "vi": "Móng gel hồng sữa, đầu French mảnh, tông đỏ rượu mùa đông, và căn phòng nơi tiệm chăm sóc chân, massage."
+    },
+    "lookbook.all-looks": {
+      "en": "All Looks",
+      "fi": "Kaikki tyylit",
+      "vi": "Tất cả mẫu"
+    },
+    "lookbook.gel-nails": {
+      "en": "Gel Nails",
+      "fi": "Geelikynnet",
+      "vi": "Móng gel nối"
+    },
+    "lookbook.gel-manicure": {
+      "en": "Gel Manicure",
+      "fi": "Kestolakkaus",
+      "vi": "Sơn gel"
+    },
+    "lookbook.pedicure-and-spa": {
+      "en": "Pedicure & Spa",
+      "fi": "Jalkahoito & Spa",
+      "vi": "Chăm sóc chân & Spa"
+    },
+    "lookbook.no-looks-match-this": {
+      "en": "No looks match this filter yet.",
+      "fi": "Tällä rajauksella ei ole vielä kuvia.",
+      "vi": "Mục này chưa có hình nào."
+    },
+    "lookbook.show-all-looks": {
+      "en": "Show all looks",
+      "fi": "Näytä kaikki",
+      "vi": "Xem tất cả"
+    },
+    "nail-menu.treatment-menu-and-prices": {
+      "en": "Treatment Menu & Prices",
+      "fi": "Palveluhinnasto",
+      "vi": "Bảng giá dịch vụ"
+    },
+    "nail-menu.coffee-while-you-wait": {
+      "en": "Coffee While You Wait",
+      "fi": "Kahvia hoidon aikana",
+      "vi": "Cà phê trong lúc chờ"
+    },
+    "nail-menu.freshly-brewed-coffee-during": {
+      "en": "Freshly brewed coffee during your manicure, pedicure or massage.",
+      "fi": "Tuoretta kahvia kynsi-, jalkahoito- tai hierontakäynnin aikana.",
+      "vi": "Cà phê mới pha trong lúc bạn làm móng, chăm sóc chân hay massage."
+    },
+    "nail-menu.maintenance-huolto-and-gentle": {
+      "en": "Maintenance (Huolto) & Gentle Removal",
+      "fi": "Huolto & poisto",
+      "vi": "Dặm móng & tháo gel"
+    },
+    "nail-menu.need-maintenance-huolto-or": {
+      "en": "Need maintenance (huolto) or a custom shape? Describe your current nails in the Timma booking note so we book enough time.",
+      "fi": "Tarvitsetko geelikynsien huollon tai toiveidesi mukaisen muodon? Mainitse asiasta Timma-varauksen lisätiedoissa, niin varaamme riittävästi aikaa.",
+      "vi": "Cần dặm móng (huolto) hoặc làm dáng riêng? Khi đặt lịch trên Timma, bạn ghi chú móng hiện tại thế nào để tiệm xếp đủ thời gian."
+    },
+    "nail-menu.make-it-a-2": {
+      "en": "Make it a 2-in-1 Bouquet + Nail/Spa Gift Card",
+      "fi": "Yhdistä kukkakimppu ja kynsi-/spa-lahjakortti",
+      "vi": "Ghép thành thẻ quà tặng 2 trong 1: hoa + nail/spa"
+    },
+    "nail-menu.choose-a-seasonal-bouquet": {
+      "en": "Choose a seasonal bouquet and add any nail, pedicure or massage voucher with the calculator on our main page.",
+      "fi": "Valitse kauden kukkakimppu ja lisää siihen kynsi-, jalkahoito- tai hierontalahjakortti etusivun laskurilla.",
+      "vi": "Chọn một bó hoa theo mùa rồi thêm phiếu làm móng, chăm sóc chân hoặc massage bằng bảng tính ở trang chủ."
+    },
+    "nail-menu.build-2-in-1": {
+      "en": "Build 2-in-1 Gift Card",
+      "fi": "Kokoa 2-in-1-lahjakortti",
+      "vi": "Chọn thẻ quà tặng 2 trong 1"
+    }
+  },
+  "ui": {
+    "pageTitle": {
+      "en": "Aava Floristi & Spa | Flowers, Nails & Spa in Puistola, Helsinki",
+      "fi": "Aava Floristi & Spa | Kukat, kynnet & spa Puistolassa",
+      "vi": "Aava Floristi & Spa | Tiệm hoa, nail & spa ở Puistola, Helsinki"
+    },
+    "nailsPageTitle": {
+      "en": "Nails, Pedicure & Spa Lookbook | Aava Floristi & Spa",
+      "fi": "Kynnet, jalkahoito & spa-galleria | Aava Floristi & Spa",
+      "vi": "Mẫu nail, chăm sóc chân & spa | Aava Floristi & Spa"
+    },
+    "pageDescription": {
+      "en": "Flower shop with a nail and spa room in Puistola, Helsinki. Bouquets, houseplants, gel nails, pedicures, massage and 2-in-1 bouquet + spa gift cards. Open since 2016.",
+      "fi": "Kukkakauppa sekä kynsi- ja spahoitola Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, jalkahoidot, hieronnat ja 2-in-1-lahjakortit (kukkakimppu + spa). Palvelemme vuodesta 2016.",
+      "vi": "Tiệm hoa có phòng làm nail và spa ở Puistola, Helsinki. Hoa bó, cây cảnh, móng gel, chăm sóc chân, massage và thẻ quà tặng 2 trong 1 (hoa + spa). Mở cửa từ năm 2016."
+    },
+    "nailsPageDescription": {
+      "en": "Nail and spa looks from Aava Floristi & Spa in Puistola, Helsinki: gel nails, micro-French manicures, pedicures and massage, in the room behind our flower shop.",
+      "fi": "Aava Floristi & Span kynsi- ja spagalleria Puistolassa, Helsingissä: geelikynnet, ranskalaiset kärjet, jalkahoidot ja hieronnat kukkakaupan yhteydessä.",
+      "vi": "Mẫu nail và spa của Aava Floristi & Spa ở Puistola, Helsinki: móng gel, French đầu móng, chăm sóc chân và massage, ngay trong phòng phía sau tiệm hoa."
+    },
+    "openPrefix": {
+      "en": "Open today",
+      "fi": "Avoinna tänään",
+      "vi": "Hôm nay mở cửa"
+    },
+    "closedTodayPrefix": {
+      "en": "Closed now · Today",
+      "fi": "Suljettu nyt · Tänään",
+      "vi": "Hiện đã đóng · Hôm nay"
+    },
+    "openBadge": {
+      "en": "Open now",
+      "fi": "Avoinna nyt",
+      "vi": "Đang mở cửa"
+    },
+    "closedBadge": {
+      "en": "Closed now",
+      "fi": "Suljettu nyt",
+      "vi": "Đã đóng cửa"
+    },
+    "guideTotal": {
+      "en": "Total",
+      "fi": "Yhteensä",
+      "vi": "Tổng cộng"
+    },
+    "orderWhatsApp": {
+      "en": "WhatsApp",
+      "fi": "WhatsApp",
+      "vi": "WhatsApp"
+    },
+    "bookLook": {
+      "en": "Book",
+      "fi": "Varaa",
+      "vi": "Đặt lịch"
+    },
+    "pairGiftCard": {
+      "en": "Pair in Gift Card",
+      "fi": "Liitä lahjakorttiin",
+      "vi": "Ghép vào thẻ quà tặng"
+    },
+    "bookNow": {
+      "en": "Book",
+      "fi": "Varaa",
+      "vi": "Đặt lịch"
+    },
+    "submitting": {
+      "en": "Sending...",
+      "fi": "Lähetetään...",
+      "vi": "Đang gửi..."
+    },
+    "submitIdle": {
+      "en": "Send Request",
+      "fi": "Lähetä pyyntö",
+      "vi": "Gửi yêu cầu"
+    },
+    "errName": {
+      "en": "Please enter your name.",
+      "fi": "Kirjoita nimesi.",
+      "vi": "Bạn nhập tên giúp tiệm nhé."
+    },
+    "errPhone": {
+      "en": "Please enter a valid phone number.",
+      "fi": "Kirjoita toimiva puhelinnumero.",
+      "vi": "Số điện thoại chưa đúng, bạn kiểm tra lại giúp tiệm."
+    },
+    "errMessage": {
+      "en": "Please write a short note about the bouquet, plant or gift card you want.",
+      "fi": "Kerro lyhyesti kukka-, kasvi- tai lahjakorttitoiveestasi.",
+      "vi": "Bạn ghi vài dòng về bó hoa, cây xanh hoặc thẻ quà tặng bạn cần nhé."
+    },
+    "successLive": {
+      "en": "Thanks! We got your message and will reply soon.",
+      "fi": "Kiitos! Viestisi on lähetetty. Vastaamme sinulle pian.",
+      "vi": "Cảm ơn bạn! Tiệm đã nhận tin nhắn và sẽ trả lời sớm."
+    },
+    "successDemo": {
+      "en": "Thank you! Your message was recorded in this offline preview. Live submissions are emailed to the boutique.",
+      "fi": "Kiitos! Viestisi tallennettiin esikatselussa. Julkaistuna viestit lähetetään suoraan myymälän sähköpostiin.",
+      "vi": "Cảm ơn bạn! Đây là bản xem trước nên tin nhắn chỉ được lưu tạm. Trên trang thật, tin sẽ gửi về email của tiệm."
+    },
+    "submitError": {
+      "en": "We couldn't send that right now. Please message us on WhatsApp or call us.",
+      "fi": "Lähetys epäonnistui juuri nyt. Laita viestiä WhatsAppilla tai soita suoraan.",
+      "vi": "Hiện chưa gửi được qua web. Bạn nhắn WhatsApp hoặc gọi thẳng cho tiệm nhé."
+    },
+    "themeDark": {
+      "en": "Switch to evening mode",
+      "fi": "Vaihda iltatilaan",
+      "vi": "Chuyển sang giao diện tối"
+    },
+    "themeLight": {
+      "en": "Switch to daylight mode",
+      "fi": "Vaihda vaaleaan päivätilaan",
+      "vi": "Chuyển sang giao diện sáng"
+    },
+    "menuOpen": {
+      "en": "Open menu",
+      "fi": "Avaa valikko",
+      "vi": "Mở menu"
+    },
+    "menuClose": {
+      "en": "Close menu",
+      "fi": "Sulje valikko",
+      "vi": "Đóng menu"
+    },
+    "popupClose": {
+      "en": "Close seasonal offer",
+      "fi": "Sulje kausikampanja",
+      "vi": "Đóng ưu đãi theo mùa"
+    },
+    "bannerDismiss": {
+      "en": "Dismiss campaign banner",
+      "fi": "Piilota kampanjapalkki",
+      "vi": "Ẩn thanh ưu đãi"
+    },
+    "whatsappDefaultFlower": {
+      "en": "Hi Aava Floristi & Spa! I'd like to ask about bouquets, houseplants or a 2-in-1 gift card.",
+      "fi": "Hei Aava Floristi & Spa! Haluaisin kysyä kukkakimpuista, viherkasveista tai 2-in-1-lahjakortista.",
+      "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn hỏi về hoa bó, cây xanh hoặc thẻ quà tặng 2 trong 1."
+    },
+    "whatsappCustomBouquet": {
+      "en": "Hi Aava Floristi & Spa! I'd like to order a custom bouquet to pick up in store. Occasion, colors and budget: ",
+      "fi": "Hei Aava Floristi & Spa! Haluaisin tilata toivekimpun noudolla myymälästä. Tilaisuus, lempivärit ja budjetti: ",
+      "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn đặt một bó hoa riêng, ghé tiệm lấy. Dịp tặng, màu và ngân sách: "
+    },
+    "whatsappSpaQuestion": {
+      "en": "Hi Aava Floristi & Spa! I have a quick question about nail or spa treatments.",
+      "fi": "Hei Aava Floristi & Spa! Minulla olisi lyhyt kysymys kynsi- tai spahoidoista.",
+      "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn hỏi chút về dịch vụ nail hoặc spa."
+    },
+    "whatsappFlowerItem": {
+      "en": "Hi Aava Floristi & Spa! I'm interested in \"{title}\" to pick up in store. Preferred day or colors: ",
+      "fi": "Hei Aava Floristi & Spa! Olen kiinnostunut tuotteesta \"{title}\" myymälästä noudettavaksi. Toivottu päivä tai värisävy: ",
+      "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn hỏi về \"{title}\", ghé tiệm lấy. Ngày muốn lấy hoặc màu mình thích: "
+    },
+    "giftCardMessage": {
+      "en": "2-in-1 Gift Card request: {bouquet} + {treatment} (Guide total: {total}€). Preferred store pickup day: ",
+      "fi": "2-in-1-lahjakorttipyyntö: {bouquet} + {treatment} (Arvio: {total}€). Toivottu noutopäivä myymälästä: ",
+      "vi": "Đặt thẻ quà tặng 2 trong 1: {bouquet} + {treatment} (Ước tính: {total}€). Ngày dự kiến ghé lấy tại tiệm: "
+    },
+    "giftCardMessageOffer": {
+      "en": "2-in-1 Gift Card request (-{pct}% 1 Year in Puistola & Christmas offer): {bouquet} + {treatment} ({total}€ -> {discounted}€). Preferred store pickup day: ",
+      "fi": "2-in-1-lahjakorttipyyntö (-{pct} % Puistola 1 v & joulu): {bouquet} + {treatment} ({total}€ -> {discounted}€). Toivottu noutopäivä myymälästä: ",
+      "vi": "Đặt thẻ quà tặng 2 trong 1 (ưu đãi -{pct}% 1 năm Puistola & Giáng sinh): {bouquet} + {treatment} ({total}€ -> {discounted}€). Ngày dự kiến ghé lấy tại tiệm: "
+    },
+    "discountHowTo": {
+      "en": "Mention the offer at the counter, on WhatsApp or in your Timma booking note.",
+      "fi": "Mainitse tarjous myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.",
+      "vi": "Nhắc ưu đãi khi tới quầy, khi nhắn WhatsApp hoặc ghi vào phần ghi chú lúc đặt lịch Timma."
+    },
+    "discountTimmaValue": {
+      "en": "-{pct}%: write \"1 Year in Puistola -{pct}%\" in your Timma booking note",
+      "fi": "-{pct} %: kirjoita \"Puistola 1 v -{pct} %\" Timma-varauksen lisätietoihin",
+      "vi": "Giảm {pct}%: ghi \"1 năm Puistola -{pct}%\" vào ghi chú khi đặt lịch Timma"
+    },
+    "whatsappPreviewPrefix": {
+      "en": "Ready for WhatsApp:",
+      "fi": "Valmiina WhatsAppiin:",
+      "vi": "Sẵn sàng gửi WhatsApp:"
+    },
+    "timmaIframeTitle": {
+      "en": "Timma booking calendar for Aava Floristi & Spa",
+      "fi": "Aava Floristi & Span Timma-ajanvaraus",
+      "vi": "Lịch đặt hẹn Timma của Aava Floristi & Spa"
+    },
+    "featuredTab": {
+      "en": "Featured",
+      "fi": "Suosituimmat",
+      "vi": "Nổi bật"
+    },
+    "addonsTitle": {
+      "en": "Nail Art & Extension Add-ons (Lisäpalvelut)",
+      "fi": "Lisäpalvelut (Kädet/kynnet)",
+      "vi": "Dịch vụ làm thêm cho móng tay (Lisäpalvelut)"
+    },
+    "addonsNote": {
+      "en": "Available on Timma when booking Hands/Nails",
+      "fi": "Valittavissa Timmassa kynsipalvelun yhteyteen",
+      "vi": "Chọn thêm trên Timma khi đặt lịch tay & móng"
+    },
+    "servicesCountOne": {
+      "en": "{n} service",
+      "fi": "{n} palvelu",
+      "vi": "{n} dịch vụ"
+    },
+    "servicesCount": {
+      "en": "{n} services",
+      "fi": "{n} palvelua",
+      "vi": "{n} dịch vụ"
+    }
+  }
+}

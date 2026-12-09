@@ -430,3 +430,78 @@ body.aava-edit-active {
     display: none;
   }
 }
+
+/* "All texts" panel */
+.aava-texts-card {
+  max-width: 880px;
+}
+
+.aava-texts-head {
+  position: sticky;
+  top: -10px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-bottom: 0.75rem;
+  background: var(--voucher-paper, #F4EFE6);
+  border-bottom: 1px solid rgba(26, 34, 30, 0.16);
+}
+
+.aava-texts-group h4 {
+  margin: 0.5rem 0 0.4rem;
+  font-size: 1rem;
+  color: #1A221E;
+}
+
+.aava-texts-group[hidden],
+.aava-text-row[hidden] {
+  display: none;
+}
+
+.aava-texts-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: #3E4B44;
+}
+
+.aava-text-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem 0.6rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(26, 34, 30, 0.12);
+}
+
+.aava-text-key {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #505F57;
+}
+
+.aava-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.aava-text-field span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #505F57;
+}
+
+.aava-text-field textarea {
+  padding: 0.5rem 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+@media (max-width: 720px) {
+  .aava-text-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
