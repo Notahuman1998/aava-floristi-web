@@ -761,13 +761,38 @@ button, input, select, textarea {
    ========================================================================== */
 .conservatory-hero {
   position: relative;
+  isolation: isolate;
   --glow-x: 86%;
   --glow-y: 24%;
+  background: var(--ground-deep);
+  border-bottom: 1px solid var(--spine-rule);
+}
+
+/* Candlelight: the hero's light pools sit on their own layer. They warm up on arrival, then
+   breathe very slowly (opacity only, so it stays cheap). motion.js pauses them off screen. */
+.conservatory-hero::before,
+.lookbook-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(48% 54% at var(--glow-x) var(--glow-y), var(--pool-blush) 0%, transparent 70%),
-    radial-gradient(42% 50% at 6% 96%, var(--pool-candle) 0%, transparent 70%),
-    var(--ground-deep);
-  border-bottom: 1px solid var(--spine-rule);
+    radial-gradient(42% 50% at 6% 96%, var(--pool-candle) 0%, transparent 70%);
+  animation: poolDawn 2.4s ease-out both, poolBreath 7s ease-in-out 2.4s infinite alternate;
+}
+
+.is-resting::before {
+  animation-play-state: paused;
+}
+
+@keyframes poolDawn {
+  from { opacity: 0; }
+}
+
+@keyframes poolBreath {
+  to { opacity: 0.62; }
 }
 
 .conservatory-hero-grid {
@@ -1356,11 +1381,13 @@ button, input, select, textarea {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+  transition: box-shadow 0.6s var(--ease-out-expo);
 }
 
-.catalog-plate:hover {
-  transform: translateY(-3px);
+/* Hover: the card stays still (so it never slips from under the pointer); a blush glow gathers beneath */
+.catalog-plate:hover,
+.nail-plate:hover {
+  box-shadow: var(--shadow-soft), 0 34px 60px -30px color-mix(in srgb, var(--accent-glow) 45%, transparent);
 }
 
 [data-theme="light"] .catalog-plate,
@@ -1961,15 +1988,13 @@ button, input, select, textarea {
    DEDICATED SUB-PAGE: NAILS & SPA LOOKBOOK (nails.html)
    ========================================================================== */
 .lookbook-hero {
-  background:
-    radial-gradient(45% 55% at 85% 22%, rgba(232, 120, 155, 0.11) 0%, rgba(232, 120, 155, 0) 70%),
-    var(--ground-deep);
+  position: relative;
+  isolation: isolate;
+  --glow-x: 85%;
+  --glow-y: 22%;
+  background: var(--ground-deep);
   border-bottom: 1px solid var(--spine-rule);
   padding: clamp(2.25rem, 4.5vw, 3.75rem) clamp(1.25rem, 3.2vw, 2.5rem);
-}
-
-[data-theme="light"] .lookbook-hero {
-  background: var(--ground-deep);
 }
 
 .lookbook-hero-grid {
@@ -2059,11 +2084,7 @@ button, input, select, textarea {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.5s var(--ease-out-expo);
-}
-
-.nail-plate:hover {
-  transform: translateY(-3px);
+  transition: box-shadow 0.6s var(--ease-out-expo);
 }
 
 .nail-plate.is-hidden {
@@ -2992,6 +3013,10 @@ textarea.field-input {
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress-bar {
     display: none;
+  }
+  .conservatory-hero::before,
+  .lookbook-hero::before {
+    animation: none !important;
   }
   html {
     scroll-behavior: auto;

@@ -166,6 +166,18 @@ The system is **soft paper in candlelight**. Photos, catalog and nail cards, the
 
 Soft rounded paper geometry: photos, cards, stitched pockets, panels and modals use `20px` corners, with `11px` on anything nested inside a padded frame (dashed stitch, framed photos). Buttons, filter pills, tabs, chips and icon buttons are full pills/circles; inputs and selects use `12px`. The offer percentage is a round paper seal (italic Brygada 500 on `--voucher-paper`). Interactive buttons use tactile press-impression feedback (`translateY(1px) scale(0.99)` on `:active`).
 
+## Motion
+
+GSAP 3.13 (self-hosted) in `site/assets/js/motion.js`, CSS keyframes for the hero light. Off in Owner Edit Mode.
+
+- **Focal moment (hero, both pages):** the blush and candle light pools fade up over 2.4s, then breathe slowly (opacity only, paused off screen). The headline is split into inline word spans that come into focus from `blur(10px)` with a 0.075s stagger; the spans are removed again when the opening ends. The main photo blooms from `inset(14% 12% round 50%)` to full over 1.8s `expo.out` while settling from `scale(1.14)`. The opening is skipped if the page was already painted more than 250ms earlier, so slow connections never see content vanish and replay.
+- **Supporting:** section headings focus in (`blur(8px)`, 8px rise); story and spa photos bloom; flower and nail cards rise 18px in batches while their photo settles from `scale(1.08)`; other blocks rise 14px. All `expo.out`, about 1s.
+- **Hover:** cards stay still; a blush glow gathers under them. Photos inside scale 1.03.
+- **Reduced motion:** hero parts fade in with opacity only (0.5s); no blur, movement, parallax or breathing light.
+
+### Named Rules
+**The Candlelight Motion Rule.** One focal moment only: the hero opening (light pools warm up, the headline comes into focus word by word from a soft blur, the main photo blooms open through a round mask). Elsewhere motion stays quiet: headings focus in, photos bloom, cards rise softly with `expo.out`. Hover never moves a card; a blush glow gathers beneath it. Reduced motion keeps only short opacity fades and still light.
+
 ## Components
 
 ### Buttons

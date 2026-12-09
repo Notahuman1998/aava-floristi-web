@@ -113,6 +113,7 @@ Rules:
 - The No-Kicker Rule. Headings stand alone without uppercase micro-eyebrows or `01 / 02` section numbers above them.
 - The Soft-Depth Rule. Photos, cards and paper stock float on one soft, offset shadow (`--shadow-soft`) with no hard `1px` outline; the dashed stitch stays as the paper motif. The heavy `--shadow-modal` is only for modals and the phone menu.
 - The Whispered-Line Rule. Display headings are Brygada 500, not bold; in the hero every line after the first is italic (`::first-line` stays upright), so it works for any copy in any language.
+- The Candlelight Motion Rule. One focal moment only: the hero opening (light pools warm up, the headline comes into focus word by word from a soft blur, the main photo blooms open through a round mask). Elsewhere motion stays quiet: headings focus in, photos bloom, cards rise softly with `expo.out`. Hover never moves a card; a blush glow gathers beneath it. Reduced motion keeps only short opacity fades and still light.
 Don't:
 - Don't add uppercase micro-eyebrows, `01 / 02` section numbers, or raw OS emojis anywhere in UI chrome.
 - Don't link external Google Fonts or Tailwind CDNs—self-host fonts in `site/assets/fonts/` and icons via the inline Phosphor SVG sprite.

@@ -1,5 +1,7 @@
-/* Aava Floristi & Spa — Nordic Evening Conservatory GSAP Motion System (v4)
- * Official GSAP 3.13 + ScrollTrigger + Flip + ScrollToPlugin choreography:
+/* Aava Floristi & Spa — Nordic Evening Conservatory GSAP Motion System (v5, soft)
+ * One focal moment (the candlelit hero opening), then quiet supporting motion:
+ * headings come into focus, photos bloom open through a round mask, cards rise softly.
+ * Official GSAP 3.13 + ScrollTrigger + Flip + ScrollToPlugin:
  * - Respects prefers-reduced-motion and Owner Edit Mode (?edit=1) via gsap.matchMedia()
  * - Compositor-only transforms (x, y, scale, scaleX, clipPath, autoAlpha)
  * - Top-to-bottom ScrollTrigger creation order + debounced ScrollTrigger.refresh()
@@ -90,59 +92,86 @@
     });
   }
 
+  /* Wrap each word of a heading in an inline span so the words can come into focus one by
+   * one. Inline (not inline-block) keeps the italic ::first-line styling and normal wrapping.
+   * restore() puts the plain text back so the editor and language switch see a normal heading. */
+  function splitWords(el) {
+    if (!el) return null;
+    var text = el.textContent.replace(/\s+/g, ' ').trim();
+    if (!text) return null;
+    el.textContent = '';
+    var words = [];
+    text.split(' ').forEach(function (word, i) {
+      if (i) el.appendChild(document.createTextNode(' '));
+      var span = document.createElement('span');
+      span.className = 'motion-word';
+      span.textContent = word;
+      el.appendChild(span);
+      words.push(span);
+    });
+    return {
+      words: words,
+      restore: function () {
+        if (el.querySelector('.motion-word')) el.textContent = text;
+      }
+    };
+  }
+
+  /* The focal moment: a candlelit opening. The light pools warm up (CSS), the headline comes
+   * into focus word by word, and the main photo blooms open through a soft rounded mask. */
+  var BLOOM_FROM = 'inset(14% 12% 14% 12% round 50%)';
+  var BLOOM_TO = 'inset(0% 0% 0% 0% round 0%)';
+
+  /* On a slow connection the hero may already be on screen before the content data arrives.
+   * Then it must not vanish and replay: skip the opening once the page has been seen for 250 ms. */
+  function heroAlreadySeen() {
+    try {
+      var fcp = performance.getEntriesByName('first-contentful-paint')[0];
+      return !!fcp && performance.now() - fcp.startTime > 250;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function setupHeroOpening(isDesktop) {
     var gsap = window.gsap;
     var isNails = document.body && document.body.getAttribute('data-page') === 'nails';
+    var hero = document.querySelector(isNails ? '.lookbook-hero' : '.conservatory-hero');
+    if (!hero || heroAlreadySeen()) return;
+
+    var title = hero.querySelector('.hero-display-title');
+    var lead = hero.querySelector('.hero-lead');
+    var split = splitWords(title);
+    var tl = gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      onComplete: function () { if (split) split.restore(); }
+    });
+    tl.addLabel('dawn', 0.1);
+
+    if (split) {
+      tl.fromTo(split.words,
+        { autoAlpha: 0, filter: 'blur(10px)' },
+        { autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.075, ease: 'power2.out', clearProps: 'opacity,visibility,filter' },
+        'dawn');
+    }
+    if (lead) {
+      tl.from(lead, { autoAlpha: 0, y: 8, filter: 'blur(6px)', duration: 1.1, clearProps: 'transform,opacity,visibility,filter' }, 'dawn+=0.45');
+    }
 
     if (isNails) {
-      var nailsHero = document.querySelector('.lookbook-hero');
-      if (!nailsHero) return;
-      var nBack = nailsHero.querySelector('.lookbook-back-link');
-      var nTitle = nailsHero.querySelector('.hero-display-title');
-      var nLead = nailsHero.querySelector('.hero-lead');
-      var nActions = nailsHero.querySelectorAll('.lookbook-hero-actions .btn');
-      var nFrame = nailsHero.querySelector('.lookbook-hero-frame');
+      var nBack = hero.querySelector('.lookbook-back-link');
+      var nActions = hero.querySelectorAll('.lookbook-hero-actions .btn');
+      var nFrame = hero.querySelector('.lookbook-hero-frame');
       var nImg = nFrame ? nFrame.querySelector('img') : null;
-
-      var nTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      nTl.addLabel('intro', 0);
-      if (nBack) nTl.from(nBack, { y: 12, autoAlpha: 0, duration: 0.45, clearProps: 'transform,opacity,visibility' }, 'intro');
-      if (nTitle) nTl.from(nTitle, { y: 26, autoAlpha: 0, duration: 0.72, clearProps: 'transform,opacity,visibility' }, 'intro+=0.06');
-      if (nLead) nTl.from(nLead, { y: 18, autoAlpha: 0, duration: 0.62, clearProps: 'transform,opacity,visibility' }, 'intro+=0.16');
-      if (nActions.length) {
-        nTl.from(nActions, {
-          y: 16,
-          autoAlpha: 0,
-          duration: 0.5,
-          stagger: 0.07,
-          clearProps: 'transform,opacity,visibility'
-        }, 'intro+=0.24');
-      }
-      if (nFrame) {
-        nTl.from(nFrame, {
-          clipPath: 'inset(7% 0% 0% 0% round 8px)',
-          y: 20,
-          autoAlpha: 0,
-          duration: 0.85,
-          clearProps: 'transform,opacity,visibility,clipPath'
-        }, 'intro+=0.12');
-      }
+      if (nBack) tl.from(nBack, { autoAlpha: 0, duration: 0.8, clearProps: 'opacity,visibility' }, 'dawn');
+      if (nActions.length) tl.from(nActions, { autoAlpha: 0, y: 10, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity,visibility' }, 'dawn+=0.6');
+      if (nFrame) tl.from(nFrame, { autoAlpha: 0, duration: 0.9, clearProps: 'opacity,visibility' }, 'dawn');
       if (nImg) {
-        nTl.from(nImg, {
-          scale: 1.09,
-          duration: 1.05,
-          ease: 'power2.out',
-          clearProps: 'transform'
-        }, 'intro+=0.12');
+        tl.fromTo(nImg, { clipPath: BLOOM_FROM, scale: 1.14 }, { clipPath: BLOOM_TO, scale: 1, duration: 1.8, clearProps: 'clipPath,transform' }, 'dawn+=0.1');
       }
       return;
     }
 
-    var hero = document.querySelector('.conservatory-hero');
-    if (!hero) return;
-
-    var title = hero.querySelector('.hero-display-title');
-    var lead = hero.querySelector('.hero-lead');
     var pocket = hero.querySelector('#gift-pocket');
     var tabs = hero.querySelectorAll('#folio-tabs .folio-tab-btn');
     var mainPlate = hero.querySelector('.hero-plate-main');
@@ -150,87 +179,35 @@
     var insetPlate = hero.querySelector('.hero-plate-inset');
     var priceItems = hero.querySelectorAll('#hero-price-list .hero-price-item');
 
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.addLabel('opening', 0);
-
-    if (title) {
-      tl.from(title, {
-        y: 28,
-        autoAlpha: 0,
-        duration: 0.78,
-        clearProps: 'transform,opacity,visibility'
-      }, 'opening');
-    }
-
-    if (lead) {
-      tl.from(lead, {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.64,
-        clearProps: 'transform,opacity,visibility'
-      }, 'opening+=0.12');
-    }
-
-    if (pocket) {
-      tl.from(pocket, {
-        y: 24,
-        scale: 0.985,
-        autoAlpha: 0,
-        duration: 0.72,
-        clearProps: 'transform,opacity,visibility'
-      }, 'opening+=0.22');
-    }
-
-    tl.addLabel('stage', 'opening+=0.08');
-
-    if (tabs.length) {
-      tl.from(tabs, {
-        y: 10,
-        autoAlpha: 0,
-        duration: 0.42,
-        stagger: 0.055,
-        clearProps: 'transform,opacity,visibility'
-      }, 'stage');
-    }
-
-    if (mainPlate) {
-      tl.from(mainPlate, {
-        clipPath: 'inset(7% 0% 0% 0% round 8px)',
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.88,
-        clearProps: 'opacity,visibility,clipPath'
-      }, 'stage+=0.06');
-    }
-
+    if (mainPlate) tl.from(mainPlate, { autoAlpha: 0, duration: 0.9, clearProps: 'opacity,visibility' }, 'dawn');
     if (mainImg) {
-      tl.from(mainImg, {
-        scale: 1.09,
-        duration: 1.1,
-        ease: 'power2.out',
-        clearProps: 'transform'
-      }, 'stage+=0.06');
+      tl.fromTo(mainImg, { clipPath: BLOOM_FROM, scale: 1.14 }, { clipPath: BLOOM_TO, scale: 1, duration: 1.8, clearProps: 'clipPath,transform' }, 'dawn+=0.1');
     }
+    if (tabs.length) tl.from(tabs, { autoAlpha: 0, duration: 0.8, stagger: 0.06, clearProps: 'opacity,visibility' }, 'dawn+=0.5');
+    if (pocket) tl.from(pocket, { autoAlpha: 0, y: 16, duration: 1.2, clearProps: 'transform,opacity,visibility' }, 'dawn+=0.55');
+    if (insetPlate) tl.from(insetPlate, { autoAlpha: 0, y: isDesktop ? 34 : 18, duration: 1.3, clearProps: 'opacity,visibility' }, 'dawn+=0.7');
+    if (priceItems.length) tl.from(priceItems, { autoAlpha: 0, duration: 0.8, stagger: 0.05, clearProps: 'opacity,visibility' }, 'dawn+=0.9');
+  }
 
-    if (insetPlate) {
-      tl.from(insetPlate, {
-        y: isDesktop ? 42 : 24,
-        autoAlpha: 0,
-        duration: 0.82,
-        clearProps: 'opacity,visibility'
-      }, 'stage+=0.22');
-    }
+  /* Reduced motion: no movement, no blur. The hero only settles in with a short, quiet fade. */
+  function setupReducedOpening() {
+    var gsap = window.gsap;
+    var hero = document.querySelector('.conservatory-hero, .lookbook-hero');
+    if (!hero || heroAlreadySeen()) return;
+    var parts = hero.querySelectorAll('.hero-display-title, .hero-lead, .hero-plate-main, .lookbook-hero-frame');
+    if (parts.length) gsap.from(parts, { autoAlpha: 0, duration: 0.5, stagger: 0.06, ease: 'power1.out', clearProps: 'opacity,visibility' });
+  }
 
-    if (priceItems.length) {
-      tl.addLabel('strip', 'opening+=0.42');
-      tl.from(priceItems, {
-        y: 12,
-        autoAlpha: 0,
-        duration: 0.46,
-        stagger: 0.05,
-        clearProps: 'transform,opacity,visibility'
-      }, 'strip');
-    }
+  /* The hero light pools breathe slowly in CSS; pause them while the hero is off screen. */
+  function setupLightRest() {
+    var hero = document.querySelector('.conservatory-hero, .lookbook-hero');
+    if (!hero) return;
+    window.ScrollTrigger.create({
+      trigger: hero,
+      start: 'top bottom',
+      end: 'bottom top',
+      onToggle: function (self) { hero.classList.toggle('is-resting', !self.isActive); }
+    });
   }
 
   function setupConservatoryPointerDepth() {
@@ -322,28 +299,50 @@
       }
     }
 
-    // 3. Top-to-Bottom Section Headings
+    // 3. Section headings come into focus (a soft focus pull, not a slide)
     gsap.utils.toArray('.folio-section .section-heading-row, #nail-menu .spa-detail-ledger-head').forEach(function (heading) {
       gsap.from(heading, {
-        y: 22,
         autoAlpha: 0,
-        duration: 0.68,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: heading,
-          start: 'top 88%',
-          once: true
-        }
+        y: 8,
+        filter: 'blur(8px)',
+        duration: 1.1,
+        ease: 'expo.out',
+        clearProps: 'transform,opacity,visibility,filter',
+        scrollTrigger: { trigger: heading, start: 'top 88%', once: true }
       });
     });
 
-    // 4. Batched Floral Catalog Plates (index.html)
-    var flowerCards = gsap.utils.toArray('#flower-grid .catalog-plate');
-    if (flowerCards.length) {
-      gsap.set(flowerCards, { y: 26, autoAlpha: 0 });
-      ScrollTrigger.batch(flowerCards, {
-        interval: 0.08,
+    // A gentle rise for supporting blocks: small travel, long soft settle
+    function softRise(targets, trigger, stagger) {
+      if (!targets || !targets.length || !trigger) return;
+      gsap.from(targets, {
+        autoAlpha: 0,
+        y: 14,
+        duration: 1,
+        stagger: stagger || 0,
+        ease: 'expo.out',
+        clearProps: 'transform,opacity,visibility',
+        scrollTrigger: { trigger: trigger, start: 'top 90%', once: true }
+      });
+    }
+
+    // Photos bloom open inside their frame: the frame fades in, the image opens through a soft round mask
+    function bloom(frame, img) {
+      if (!frame || !img) return;
+      var tl = gsap.timeline({
+        defaults: { ease: 'expo.out' },
+        scrollTrigger: { trigger: frame, start: 'top 86%', once: true }
+      });
+      tl.from(frame, { autoAlpha: 0, duration: 0.9, clearProps: 'opacity,visibility' }, 0)
+        .fromTo(img, { clipPath: BLOOM_FROM }, { clipPath: BLOOM_TO, duration: 1.6, clearProps: 'clipPath' }, 0.05);
+    }
+
+    // 4 + 5. Flower and nail cards: a soft batched rise, the photo inside settles from a slight zoom
+    function cardBatch(cards, mediaSelector) {
+      if (!cards.length) return;
+      gsap.set(cards, { y: 18, autoAlpha: 0 });
+      ScrollTrigger.batch(cards, {
+        interval: 0.1,
         batchMax: 4,
         start: 'top 90%',
         once: true,
@@ -351,196 +350,56 @@
           gsap.to(batch, {
             y: 0,
             autoAlpha: 1,
-            duration: 0.66,
-            stagger: 0.075,
-            ease: 'power3.out',
+            duration: 1.1,
+            stagger: 0.09,
+            ease: 'expo.out',
             overwrite: true,
             clearProps: 'transform,opacity,visibility'
           });
-        }
-      });
-    }
-
-    // 5. Batched Nail Lookbook Plates (nails.html)
-    var nailCards = gsap.utils.toArray('#nail-gallery-grid .nail-plate');
-    if (nailCards.length) {
-      gsap.set(nailCards, { y: 26, autoAlpha: 0 });
-      ScrollTrigger.batch(nailCards, {
-        interval: 0.08,
-        batchMax: 4,
-        start: 'top 90%',
-        once: true,
-        onEnter: function (batch) {
-          gsap.to(batch, {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.62,
-            stagger: 0.065,
-            ease: 'power3.out',
-            overwrite: true,
-            clearProps: 'transform,opacity,visibility'
-          });
-        }
-      });
-    }
-
-    // 6. Stitched Custom Order / Gift Bridge Strips
-    gsap.utils.toArray('.custom-order-strip').forEach(function (strip) {
-      gsap.from(strip, {
-        y: 22,
-        autoAlpha: 0,
-        duration: 0.66,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: strip,
-          start: 'top 90%',
-          once: true
-        }
-      });
-    });
-
-    // 7. Spa Sanctuary Visuals & Ritual Cards
-    var spaRoom = document.querySelector('.spa-room-figure');
-    if (spaRoom) {
-      gsap.from(spaRoom, {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.72,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: spaRoom,
-          start: 'top 88%',
-          once: true
-        }
-      });
-    }
-
-    var teaserThumbs = gsap.utils.toArray('#spa-lookbook-teaser .lookbook-teaser-thumb');
-    if (teaserThumbs.length) {
-      gsap.from(teaserThumbs, {
-        y: 18,
-        autoAlpha: 0,
-        duration: 0.56,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: '.lookbook-teaser-card',
-          start: 'top 88%',
-          once: true
-        }
-      });
-    }
-
-    var ritualCards = gsap.utils.toArray('.ritual-card');
-    if (ritualCards.length) {
-      gsap.set(ritualCards, { y: 20, autoAlpha: 0 });
-      ScrollTrigger.batch(ritualCards, {
-        start: 'top 90%',
-        once: true,
-        onEnter: function (batch) {
-          gsap.to(batch, {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.58,
-            stagger: 0.08,
-            ease: 'power3.out',
-            overwrite: true,
-            clearProps: 'transform,opacity,visibility'
-          });
-        }
-      });
-    }
-
-    // 8. Story Panorama Frame Reveal + Subtle Window Parallax (#about)
-    var storyFrame = document.querySelector('#about .story-frame');
-    var storyImg = storyFrame ? storyFrame.querySelector('img') : null;
-    if (storyFrame && storyImg) {
-      gsap.from(storyFrame, {
-        y: 26,
-        autoAlpha: 0,
-        duration: 0.78,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: storyFrame,
-          start: 'top 88%',
-          once: true
-        }
-      });
-
-      if (isDesktop) {
-        gsap.fromTo(storyImg,
-          { yPercent: -6, scale: 1.1 },
-          {
-            yPercent: 6,
-            scale: 1.1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: storyFrame,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
+          var imgs = batch.map(function (card) { return card.querySelector(mediaSelector); }).filter(Boolean);
+          if (imgs.length) {
+            gsap.fromTo(imgs, { scale: 1.08 }, { scale: 1, duration: 1.6, stagger: 0.09, ease: 'expo.out', clearProps: 'transform' });
           }
-        );
-      }
-    }
-
-    var storyGrid = document.querySelector('#about .story-grid');
-    if (storyGrid) {
-      gsap.from(storyGrid.children, {
-        y: 22,
-        autoAlpha: 0,
-        duration: 0.68,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
-        scrollTrigger: {
-          trigger: storyGrid,
-          start: 'top 88%',
-          once: true
         }
       });
     }
+    cardBatch(gsap.utils.toArray('#flower-grid .catalog-plate'), '.catalog-media img');
+    cardBatch(gsap.utils.toArray('#nail-gallery-grid .nail-plate'), '.nail-plate-media img');
 
-    // 9. Visit Ledger & Linen-Ivory Booking Panel (#visit)
+    // 6. Stitched custom order / gift bridge strips
+    gsap.utils.toArray('.custom-order-strip').forEach(function (strip) { softRise([strip], strip); });
+
+    // 7. Spa room photo blooms; lookbook thumbs and ritual cards rise softly
+    var spaRoom = document.querySelector('.spa-room-figure');
+    bloom(spaRoom, spaRoom ? spaRoom.querySelector('img') : null);
+    softRise(gsap.utils.toArray('#spa-lookbook-teaser .lookbook-teaser-thumb'), document.querySelector('.lookbook-teaser-card'), 0.08);
+    gsap.utils.toArray('.spa-ritual-notes').forEach(function (notes) { softRise(notes.querySelectorAll('.ritual-card'), notes, 0.1); });
+
+    // 8. Story panorama blooms, then drifts gently with scroll on desktop (#about)
+    var storyFrame = document.querySelector('#about .story-frame');
+    var storyMedia = storyFrame ? storyFrame.querySelector('.story-frame-media') : null;
+    var storyImg = storyFrame ? storyFrame.querySelector('img') : null;
+    bloom(storyFrame, storyMedia);
+    if (isDesktop && storyFrame && storyImg) {
+      gsap.fromTo(storyImg,
+        { yPercent: -5, scale: 1.1 },
+        {
+          yPercent: 5,
+          scale: 1.1,
+          ease: 'none',
+          scrollTrigger: { trigger: storyFrame, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
+        }
+      );
+    }
+    var storyGrid = document.querySelector('#about .story-grid');
+    if (storyGrid) softRise(storyGrid.children, storyGrid, 0.1);
+
+    // 9. Visit ledger and the paper booking panel (#visit)
     var visitGrid = document.querySelector('#visit .visit-grid');
     if (visitGrid) {
-      var visitBlocks = visitGrid.querySelectorAll('.visit-block, .review-colophon');
+      softRise(visitGrid.querySelectorAll('.visit-block, .review-colophon'), visitGrid, 0.08);
       var reqPanel = visitGrid.querySelector('.request-panel');
-      if (visitBlocks.length) {
-        gsap.from(visitBlocks, {
-          y: 20,
-          autoAlpha: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: visitGrid,
-            start: 'top 88%',
-            once: true
-          }
-        });
-      }
-      if (reqPanel) {
-        gsap.from(reqPanel, {
-          y: 28,
-          scale: 0.99,
-          autoAlpha: 0,
-          duration: 0.74,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: reqPanel,
-            start: 'top 88%',
-            once: true
-          }
-        });
-      }
+      softRise(reqPanel ? [reqPanel] : [], reqPanel);
     }
   }
 
@@ -555,8 +414,13 @@
     var gsap = window.gsap;
     gsap.registerPlugin(window.ScrollTrigger, window.Flip, window.ScrollToPlugin);
 
-    if (isEditModeActive() || prefersReducedMotion()) {
+    if (isEditModeActive()) {
       motionEnabled = false;
+      return;
+    }
+    if (prefersReducedMotion()) {
+      motionEnabled = false;
+      setupReducedOpening();
       return;
     }
 
@@ -581,6 +445,7 @@
 
         setupHeroOpening(cond.isDesktop);
         setupScrollChoreography(cond.isDesktop);
+        setupLightRest();
 
         var pointerCleanup = null;
         if (cond.isDesktop && cond.isFinePointer) {
