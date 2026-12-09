@@ -23,6 +23,7 @@ AavaFloristi/
 │   │   │   └── content-fallback.js      # Offline file:// mirror of data/*.json (regenerate: see "Offline mirror" below)
 │   │   ├── fonts/                       # Self-hosted Brygada 1918 + Schibsted Grotesk (.woff2 + folio-fonts.css)
 │   │   ├── images/
+│   │   │   ├── icons/                   # Browser tab icon (favicon 32 + 192 px) and iPhone home-screen icon (180 px)
 │   │   │   ├── flowers/                 # Bouquets, tulips, plants, gift ceramics, celebrations, Christmas campaign
 │   │   │   ├── nails/                   # 7 nail & pedicure lookbook photos
 │   │   │   ├── studio/                  # Spa treatment room + boutique interior story photo

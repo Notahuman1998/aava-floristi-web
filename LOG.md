@@ -6,6 +6,10 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Browser tab icon (`task/favicon`)
+- New site icon: a cream serif "A" with the rose dot from the logo, on the dark pine colour. It shows in browser tabs, bookmarks and on an iPhone home screen.
+- Files in `site/assets/images/icons/`, linked from both pages. This removes the favicon 404 error in the console.
+
 ### Edit mode: switch pages without losing edits (`task/editor-page-switch`)
 - The owner bar has a "Home | Nails & Spa" switch. In edit mode the menu links are editable text, so the owner had no way to reach the other page.
 - Unsaved edits (texts, prices, new photos) go with you to the other page as a draft in the browser tab. Edit both pages, then press Save & Publish once.
