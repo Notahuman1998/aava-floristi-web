@@ -6,6 +6,12 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Design notes cleanup (`task/impeccable-cleanup`)
+- No change to the website. This only tidies the design notes that AI design tools read.
+- `DESIGN.md` now points at the real file paths under `site/`, says EN / FI / VI (Finnish default) and mentions Owner Edit Mode instead of Pages CMS. It's now a short summary; the full version moved to `.impeccable/design-full.md`.
+- Deleted `.impeccable/surfaces/index-html.md`, an old brief for a page path that no longer exists, which described an earlier design direction.
+- Refreshed `.impeccable/design.json` to match: all 22 colours, the Vietnamese body font, and the rules and do's/don'ts copied from DESIGN.md. `impeccable doctor` now reports no issues.
+
 ### Phone and tablet polish (`task/polish-mobile`)
 - Phone header: the menu button (☰) was pushed off the right edge on every phone. The header is now compact (smaller wordmark, EN FI VI without slashes), and the day/night switch moved into the menu on phones. It still sits in the header on tablet and desktop. Fits from 320 px up.
 - Spa price list on phones: the price sits on its own line, then "Add to gift card" and "Book" side by side at equal width. Before, "Book" dropped alone onto a third line.

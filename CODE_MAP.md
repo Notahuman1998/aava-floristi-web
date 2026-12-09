@@ -60,7 +60,7 @@ AavaFloristi/
 ├── README.md                            # Setup, Cloudflare deployment, secrets & owner guide
 ├── LOG.md                               # Chronological changelog by date
 ├── PRODUCT.md                           # Product scope, brand commitments & content truth
-├── DESIGN.md                            # Visual tokens & design system specification
+├── DESIGN.md                            # Design system summary (full version: .impeccable/design-full.md)
 ├── wrangler.jsonc                       # Cloudflare config: main = worker/worker.mjs, assets = site/
 ├── .pages.yml                           # Optional Pages CMS schema (points at site/data, site/assets/images)
 └── .env.example                         # Local .dev.vars / Cloudflare runtime secret template
