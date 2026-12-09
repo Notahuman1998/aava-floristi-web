@@ -1379,7 +1379,7 @@
 
     var base = document.body.getAttribute('data-base') || '.';
     var currentPage = document.body.getAttribute('data-page') === 'nails' ? 'nails' : 'home';
-    var pageUrls = { home: base + '/', nails: base + '/nails/' };
+    var pageUrls = { home: base + '/index.html', nails: base + '/nails/index.html' };
     dockEl.querySelectorAll('.aava-dock-page').forEach(function (btn) {
       var target = btn.getAttribute('data-page-target');
       if (target === currentPage) {
