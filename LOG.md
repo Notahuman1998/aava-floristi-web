@@ -6,6 +6,13 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-10
 
+### Gentler, warmer motion (`task/motion`)
+- New opening on both pages: the pink and candle light slowly warms up, the headline comes into focus word by word out of a soft blur, and the main photo opens like a flower from a soft oval. About 1.5 s, then still.
+- Scrolling: section titles come into focus instead of sliding up; the story and spa photos bloom open the same way; flower and nail cards rise softly while their photo settles.
+- The light in the hero keeps breathing very slowly (pauses when you scroll away).
+- Hover on a card no longer moves it; a soft pink glow gathers under it instead.
+- Visitors who turn on "reduce motion" get short gentle fades only. On a slow connection the opening is skipped so nothing disappears and replays. Edit mode stays without motion.
+
 ### Softer, warmer look (`task/soft-feel`)
 - Rounder everywhere: photos, cards and paper panels have 20 px corners; buttons, filters, tabs and chips are fully round.
 - Soft depth instead of hard boxes: photos and cards float on a soft shadow with no thin outline, and lift a little on hover. The dashed "stitched" paper frame stays.

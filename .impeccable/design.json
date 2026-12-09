@@ -482,6 +482,11 @@
         "name": "The Whispered-Line Rule",
         "body": "Display headings are Brygada 500, not bold; in the hero every line after the first is italic (`::first-line` stays upright), so it works for any copy in any language.",
         "section": "typography"
+      },
+      {
+        "name": "The Candlelight Motion Rule",
+        "body": "One focal moment only: the hero opening (light pools warm up, the headline comes into focus word by word from a soft blur, the main photo blooms open through a round mask). Elsewhere motion stays quiet: headings focus in, photos bloom, cards rise softly with `expo.out`. Hover never moves a card; a blush glow gathers beneath it. Reduced motion keeps only short opacity fades and still light.",
+        "section": "motion"
       }
     ],
     "dos": [
