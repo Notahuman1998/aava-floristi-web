@@ -4,6 +4,15 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ---
 
+## 2026-12-10
+
+### Say each thing once (`task/taste-copy`)
+- The -10 % offer now appears once per place it helps: banner, pop-up, gift card price and the spa price box. Removed the "Juhlatarjous" row in the Visit panel; the banner button now reads "Katso tarjous" like the other campaign presets.
+- Payment methods: removed from the spa price list header and the story fact strip on the home page. They stay in the Visit panel and the story card. On the nails page the payment line now sits under "Palveluhinnasto" instead of floating on the right.
+- Visit panel: removed the "Ajanvaraus: Timma" and "Aukioloajat" rows, which repeated the heading and the hours table beside it.
+- One label per action: every "order a gift card" button reads "Tilaa lahjakortti" and every "order on WhatsApp" link reads "Tilaa WhatsAppilla" (EN / VI match). "Kysy WhatsAppilla" stays for questions about treatments. Unused text keys removed from `texts.json`.
+- One dash style: ranges use a normal hyphen (45-60 min, 12-17 mm, 48€ - 87€).
+
 ## 2026-12-09
 
 ### Design notes cleanup (`task/impeccable-cleanup`)

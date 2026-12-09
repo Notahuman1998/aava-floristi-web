@@ -38,8 +38,8 @@ window.AAVA_FALLBACK_CONTENT = {
         "close": "19:00",
         "day": {
           "en": "Monday - Friday",
-          "fi": "Maanantai–perjantai",
-          "vi": "Thứ Hai – Thứ Sáu"
+          "fi": "Maanantai-perjantai",
+          "vi": "Thứ Hai - Thứ Sáu"
         }
       },
       {
@@ -93,9 +93,9 @@ window.AAVA_FALLBACK_CONTENT = {
             "vi": "Năm đầu tiên ở Puistola, lại đúng dịp Giáng sinh: giảm 10% cho hoa bó, cây xanh, thẻ quà tặng 2 trong 1 và dịch vụ nail, spa."
           },
           "ctaLabel": {
-            "en": "Get 10% Off",
-            "fi": "Katso -10 % tarjous",
-            "vi": "Xem ưu đãi -10%"
+            "en": "View Offer",
+            "fi": "Katso tarjous",
+            "vi": "Xem ưu đãi"
           }
         },
         "popup": {
@@ -547,7 +547,7 @@ window.AAVA_FALLBACK_CONTENT = {
           "fi": "Kestävä geelilakkaus jopa 3 viikoksi (Uudet 35€ · Huolto vanhan poistolla 44€).",
           "vi": "Sơn gel giữ được đến 3 tuần (làm mới 35€ · dặm kèm tháo gel cũ 44€)."
         },
-        "duration": "45–60 min",
+        "duration": "45-60 min",
         "price": "35€ - 44€"
       },
       {
@@ -568,7 +568,7 @@ window.AAVA_FALLBACK_CONTENT = {
           "fi": "Kylpy, kuorinta, kovettumien poisto, kynsinauhojen hoito, hieronta ja voide (Perus 40€ · Spa 55€ · Geelilakalla 65€).",
           "vi": "Ngâm chân, tẩy tế bào chết, chà gót, nhặt da, massage và thoa kem (cơ bản 40€ · spa 55€ · kèm sơn gel 65€)."
         },
-        "duration": "45–60 min",
+        "duration": "45-60 min",
         "price": "alk. 55€"
       },
       {
@@ -585,11 +585,11 @@ window.AAVA_FALLBACK_CONTENT = {
           "vi": "Head Spa / Massage"
         },
         "description": {
-          "en": "Head Spa Classic 48€–87€, Thai, foot or head massage from 45€, plus sports and Vietnamese full-body massage.",
-          "fi": "Head Spa Classic 48€–87€, thai-, jalka- ja päähieronta alk. 45€ sekä urheilu- ja vietnamilainen hieronta.",
-          "vi": "Gội đầu dưỡng sinh Head Spa Classic 48€–87€, massage Thái, chân hoặc đầu từ 45€, thêm massage thể thao và massage toàn thân kiểu Việt."
+          "en": "Head Spa Classic 48€ - 87€, Thai, foot or head massage from 45€, plus sports and Vietnamese full-body massage.",
+          "fi": "Head Spa Classic 48€ - 87€, thai-, jalka- ja päähieronta alk. 45€ sekä urheilu- ja vietnamilainen hieronta.",
+          "vi": "Gội đầu dưỡng sinh Head Spa Classic 48€ - 87€, massage Thái, chân hoặc đầu từ 45€, thêm massage thể thao và massage toàn thân kiểu Việt."
         },
-        "duration": "30–120 min",
+        "duration": "30-120 min",
         "price": "45€ - 149€"
       }
     ],
@@ -895,9 +895,9 @@ window.AAVA_FALLBACK_CONTENT = {
           },
           {
             "title": {
-              "en": "Hand-painted nail art (1–2 nails)",
-              "fi": "Piirto 1–2 kynnelle",
-              "vi": "Vẽ móng tay (1–2 ngón)"
+              "en": "Hand-painted nail art (1-2 nails)",
+              "fi": "Piirto 1-2 kynnelle",
+              "vi": "Vẽ móng tay (1-2 ngón)"
             },
             "price": "+5€"
           },
@@ -935,9 +935,9 @@ window.AAVA_FALLBACK_CONTENT = {
           },
           {
             "title": {
-              "en": "Extra-Long Extensions (12–17 mm)",
-              "fi": "Rakennekynsien pitkät kynnet (12–17 mm)",
-              "vi": "Móng đắp dài (12–17 mm)"
+              "en": "Extra-Long Extensions (12-17 mm)",
+              "fi": "Rakennekynsien pitkät kynnet (12-17 mm)",
+              "vi": "Móng đắp dài (12-17 mm)"
             },
             "price": "+15€"
           }
@@ -1615,7 +1615,7 @@ window.AAVA_FALLBACK_CONTENT = {
         },
         "caption": {
           "en": "Gel polish on hands and toes (75€), or a Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€).",
-          "fi": "Käsien & varpaiden geelilakkauspaketti (75€) tai rentouttava Head Spa (48€–87€).",
+          "fi": "Käsien & varpaiden geelilakkauspaketti (75€) tai rentouttava Head Spa (48€ - 87€).",
           "vi": "Gói sơn gel tay và chân (75€), hoặc gội đầu dưỡng sinh Head Spa (Classic 48€ · Deluxe 64€ · Diamond 87€)."
         },
         "price": "48€ - 87€"
@@ -1808,11 +1808,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "en": "Visit & Booking",
         "fi": "Käy & Varaa",
         "vi": "Địa chỉ & Đặt lịch"
-      },
-      "mobile-drawer.reserve-2-in-1": {
-        "en": "Reserve 2-in-1 Gift Card",
-        "fi": "Varaa 2-in-1-lahjakortti",
-        "vi": "Đặt thẻ quà tặng 2 trong 1"
       },
       "hero.flowers-nails-and-a": {
         "en": "Flowers, nails and a moment for yourself.",
@@ -2024,11 +2019,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Avaa Google Mapsissa",
         "vi": "Mở trên Google Maps"
       },
-      "visit.whatsapp-for-flowers-bouquets": {
-        "en": "WhatsApp for flowers, bouquets & 2-in-1 Gift Cards",
-        "fi": "Tilaa kukat & lahjakortit WhatsAppilla",
-        "vi": "Nhắn WhatsApp đặt hoa & thẻ quà tặng 2 trong 1"
-      },
       "visit.rated-by-puistola-locals": {
         "en": "Rated by Puistola locals on Google & Timma",
         "fi": "Puistolan paikallisten arvio Googlessa & Timmassa",
@@ -2054,26 +2044,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Valitse hoito, tekijä ja vapaa aika Timma-kalenteristamme. Saat vahvistuksen heti.",
         "vi": "Chọn dịch vụ, kỹ thuật viên và giờ còn trống trên lịch Timma của tiệm. Bạn nhận xác nhận ngay."
       },
-      "visit.online-calendar": {
-        "en": "Online Calendar",
-        "fi": "Ajanvaraus",
-        "vi": "Lịch trực tuyến"
-      },
-      "visit.timma": {
-        "en": "Timma",
-        "fi": "Timma",
-        "vi": "Timma"
-      },
-      "visit.studio-hours": {
-        "en": "Studio Hours",
-        "fi": "Aukioloajat",
-        "vi": "Giờ mở cửa"
-      },
-      "visit.mon-fri-09-00": {
-        "en": "Mon–Fri 09:00–19:00 · Sat–Sun 09:00–16:00",
-        "fi": "Ma–Pe 09:00–19:00 · La–Su 09:00–16:00",
-        "vi": "T2–T6 09:00–19:00 · T7–CN 09:00–16:00"
-      },
       "visit.payments": {
         "en": "Payments",
         "fi": "Maksutavat",
@@ -2088,11 +2058,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "en": "Coffee & free parking at Puistolantori 1",
         "fi": "Kahvia & ilmainen pysäköinti (Puistolantori 1)",
         "vi": "Cà phê nóng & chỗ đậu xe miễn phí tại Puistolantori 1"
-      },
-      "visit.holiday-offer": {
-        "en": "Holiday Offer",
-        "fi": "Juhlatarjous",
-        "vi": "Ưu đãi dịp lễ"
       },
       "visit.book": {
         "en": "Book",
@@ -2138,11 +2103,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "en": "Send your occasion, preferred colors, pickup day, or 2-in-1 Gift Card pairing",
         "fi": "Kerro tilaisuus, värisävyt, noutopäivä tai haluamasi 2-in-1-lahjakortti",
         "vi": "Nhắn dịp tặng, màu bạn thích, ngày ghé lấy hoặc thẻ quà tặng 2 trong 1 bạn muốn"
-      },
-      "visit.order-flowers-via-whatsapp": {
-        "en": "Order Flowers via WhatsApp",
-        "fi": "Tilaa kukat WhatsAppilla",
-        "vi": "Đặt hoa qua WhatsApp"
       },
       "visit.or-send-a-flower": {
         "en": "Or send a flower & gift message",
@@ -2259,11 +2219,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Heti kukkaämpäreiden takana on hoitohuoneemme. Teemme rakennekynnet, kestolakkaukset, yrttijalkahoidot ja hieronnat, ja kahvia on aina tarjolla.",
         "vi": "Ngay sau mấy xô hoa là phòng làm móng và spa của tiệm. Tiệm làm móng gel nối, sơn gel, chăm sóc chân thảo mộc và massage, lúc nào cũng có cà phê."
       },
-      "nails-hero.pair-with-a-bouquet": {
-        "en": "Pair with a Bouquet Gift Card",
-        "fi": "Yhdistä 2-in-1-lahjakorttiin",
-        "vi": "Ghép vào thẻ quà tặng 2 trong 1"
-      },
       "lookbook.sheer-rose-sets-thin": {
         "en": "Sheer rose sets, thin micro-French tips, winter burgundy shades, and the room where we do pedicures and massage.",
         "fi": "Maitoroosat geelikynnet, ohuet ranskalaiset kärjet, talven viininpunaiset sävyt sekä huone, jossa teemme jalkahoidot ja hieronnat.",
@@ -2333,11 +2288,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "en": "Choose a seasonal bouquet and add any nail, pedicure or massage voucher with the calculator on our main page.",
         "fi": "Valitse kauden kukkakimppu ja lisää siihen kynsi-, jalkahoito- tai hierontalahjakortti etusivun laskurilla.",
         "vi": "Chọn một bó hoa theo mùa rồi thêm phiếu làm móng, chăm sóc chân hoặc massage bằng bảng tính ở trang chủ."
-      },
-      "nail-menu.build-2-in-1": {
-        "en": "Build 2-in-1 Gift Card",
-        "fi": "Kokoa 2-in-1-lahjakortti",
-        "vi": "Chọn thẻ quà tặng 2 trong 1"
       }
     },
     "ui": {
@@ -2387,9 +2337,9 @@ window.AAVA_FALLBACK_CONTENT = {
         "vi": "Tổng cộng"
       },
       "orderWhatsApp": {
-        "en": "WhatsApp",
-        "fi": "WhatsApp",
-        "vi": "WhatsApp"
+        "en": "Order on WhatsApp",
+        "fi": "Tilaa WhatsAppilla",
+        "vi": "Đặt qua WhatsApp"
       },
       "bookLook": {
         "en": "Book",
@@ -2510,11 +2460,6 @@ window.AAVA_FALLBACK_CONTENT = {
         "en": "Mention the offer at the counter, on WhatsApp or in your Timma booking note.",
         "fi": "Mainitse tarjous myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.",
         "vi": "Nhắc ưu đãi khi tới quầy, khi nhắn WhatsApp hoặc ghi vào phần ghi chú lúc đặt lịch Timma."
-      },
-      "discountTimmaValue": {
-        "en": "-{pct}%: write \"1 Year in Puistola -{pct}%\" in your Timma booking note",
-        "fi": "-{pct} %: kirjoita \"Puistola 1 v -{pct} %\" Timma-varauksen lisätietoihin",
-        "vi": "Giảm {pct}%: ghi \"1 năm Puistola -{pct}%\" vào ghi chú khi đặt lịch Timma"
       },
       "whatsappPreviewPrefix": {
         "en": "Ready for WhatsApp:",

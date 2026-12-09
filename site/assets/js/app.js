@@ -758,13 +758,6 @@
         spaDiscBanner.textContent = '';
       }
     }
-    var timmaDiscRow = document.getElementById('timma-discount-row');
-    var timmaDiscVal = document.getElementById('timma-discount-val');
-    if (timmaDiscRow && timmaDiscVal) {
-      timmaDiscRow.hidden = !(disc.pct > 0);
-      timmaDiscVal.textContent = disc.pct > 0 ? fillTemplate(UI_COPY[currentLang].discountTimmaValue, { pct: disc.pct }) : '';
-    }
-
     updateFlowerWhatsAppCta();
 
     if (siteData.spa) {
