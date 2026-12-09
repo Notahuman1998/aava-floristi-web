@@ -1027,20 +1027,31 @@ button, input, select, textarea {
 
 /* Bottom Hero Guide Pricing Strip */
 .hero-price-strip {
+  /* Paper band on the dark theme, ink band on the light theme, so the strip
+     never takes the colour of the flower section right below it. */
+  --ink-primary: var(--voucher-ink);
+  --ink-secondary: var(--voucher-secondary);
+  --spine-rule: var(--voucher-hairline-strong);
   border-top: 1px solid var(--spine-rule);
-  background: var(--ground-surface);
+  border-bottom: 1px solid var(--spine-rule);
+  background: var(--voucher-paper);
   padding: 0.95rem clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+[data-theme="light"] .hero-price-strip {
+  --ink-primary: #F5F1E8;
+  --ink-secondary: #C5CEC7;
+  --spine-rule: rgba(245, 241, 232, 0.16);
+  background: var(--voucher-ink);
 }
 
 .hero-price-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem 1.5rem;
 }
 
 .hero-price-item a,
@@ -1049,9 +1060,11 @@ button, input, select, textarea {
   background: transparent;
   padding: 0.25rem 0;
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  font-size: 0.9rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  text-align: left;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--ink-secondary);
   cursor: pointer;

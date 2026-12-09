@@ -44,8 +44,6 @@
       bookLook: 'Book',
       pairGiftCard: 'Pair in Gift Card',
       bookNow: 'Book',
-      bouquetsShort: 'Bouquets',
-      kahviIncluded: 'Coffee While You Wait',
       submitting: 'Sending...',
       submitIdle: 'Send Request',
       errName: 'Please enter your name.',
@@ -95,8 +93,6 @@
       bookLook: 'Varaa',
       pairGiftCard: 'Liitä lahjakorttiin',
       bookNow: 'Varaa',
-      bouquetsShort: 'Kimput',
-      kahviIncluded: 'Kahvia hoidon aikana',
       submitting: 'Lähetetään...',
       submitIdle: 'Lähetä pyyntö',
       errName: 'Kirjoita nimesi.',
@@ -146,8 +142,6 @@
       bookLook: 'Đặt lịch',
       pairGiftCard: 'Ghép vào thẻ quà tặng',
       bookNow: 'Đặt lịch',
-      bouquetsShort: 'Hoa bó',
-      kahviIncluded: 'Cà phê trong lúc chờ',
       submitting: 'Đang gửi...',
       submitIdle: 'Gửi yêu cầu',
       errName: 'Bạn nhập tên giúp tiệm nhé.',
@@ -476,47 +470,20 @@
       });
     }
 
-    // 2. v3 Bottom Hero Pricing Strip
+    // 2. Hero price strip: flowers only (nail & spa prices live in the service menu)
     var heroStrip = document.getElementById('hero-price-list');
     if (heroStrip) {
-      var bouquetDetail = (siteData.folioTabs && siteData.folioTabs[0]) ? t(siteData.folioTabs[0].ledgerDetail) : '25€ - 45€';
-      var rows = [
-        '<li class="hero-price-item">' +
-          '<a href="#flowers">' +
-            '<span>' + escapeHtml(UI_COPY[currentLang].bouquetsShort) + '</span>' +
-            '<span class="hero-price-val tabular-nums" data-hero-bouquet-price="1">' + escapeHtml(bouquetDetail) + '</span>' +
-          '</a>' +
-        '</li>'
-      ];
-
-      siteData.spa.treatments.forEach(function (item, idx) {
-        var id = safeItemId(item, 'spa', idx);
-        rows.push(
-          '<li class="hero-price-item" data-spa-index="' + idx + '">' +
-            '<button type="button" data-pair-treatment="' + escapeHtml(id) + '">' +
-              '<span class="hero-strip-name">' + escapeHtml(t(item.shortTitle || item.title)) + '</span>' +
-              '<span class="hero-price-val tabular-nums">' + escapeHtml(item.price) + '</span>' +
-            '</button>' +
+      var stripFlowers = Array.isArray(siteData.flowers) ? siteData.flowers : [];
+      heroStrip.innerHTML = stripFlowers.map(function (item, idx) {
+        return (
+          '<li class="hero-price-item" data-flower-index="' + idx + '">' +
+            '<a href="#flowers">' +
+              '<span class="hero-strip-name">' + escapeHtml(t(item.title)) + '</span>' +
+              '<span class="hero-price-val tabular-nums">' + escapeHtml(t(item.price)) + '</span>' +
+            '</a>' +
           '</li>'
         );
-      });
-
-      rows.push(
-        '<li class="hero-price-item">' +
-          '<span class="hero-price-kahvi">' +
-            '<svg class="icon icon-sm" aria-hidden="true"><use href="#ph-coffee"/></svg>' +
-            '<span>' + escapeHtml(UI_COPY[currentLang].kahviIncluded) + '</span>' +
-          '</span>' +
-        '</li>'
-      );
-
-      heroStrip.innerHTML = rows.join('');
-      heroStrip.querySelectorAll('[data-pair-treatment]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (document.body.classList.contains('aava-edit-active')) return;
-          pairTreatmentInPocket(btn.getAttribute('data-pair-treatment'), false);
-        });
-      });
+      }).join('');
     }
   }
 

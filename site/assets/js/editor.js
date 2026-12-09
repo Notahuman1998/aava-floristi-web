@@ -329,28 +329,20 @@
       });
     }
 
-    var heroBouquetPrice = document.querySelector('#hero-price-list [data-hero-bouquet-price]');
-    if (heroBouquetPrice && data.folioTabs && data.folioTabs[0]) {
-      makeEditable(heroBouquetPrice, {
-        filePath: 'data/flowers.json',
-        getValue: function () { return data.folioTabs[0].ledgerDetail && data.folioTabs[0].ledgerDetail[getLang()]; },
-        setValue: function (v) { setLocalized(data.folioTabs[0], 'ledgerDetail', v); }
-      });
-    }
-
-    document.querySelectorAll('#hero-price-list .hero-price-item[data-spa-index]').forEach(function (li) {
-      var idx = parseInt(li.getAttribute('data-spa-index'), 10);
-      var tr = data.spa && data.spa.treatments && data.spa.treatments[idx];
-      if (!tr) return;
+    document.querySelectorAll('#hero-price-list .hero-price-item[data-flower-index]').forEach(function (li) {
+      var idx = parseInt(li.getAttribute('data-flower-index'), 10);
+      var item = data.flowers && data.flowers[idx];
+      if (!item) return;
       makeEditable(li.querySelector('.hero-strip-name'), {
-        filePath: 'data/spa.json',
-        getValue: function () { return tr.shortTitle && tr.shortTitle[getLang()]; },
-        setValue: function (v) { setLocalized(tr, 'shortTitle', v); }
+        filePath: 'data/flowers.json',
+        getValue: function () { return item.title && item.title[getLang()]; },
+        setValue: function (v) { setLocalized(item, 'title', v); },
+        rerenderAfter: true
       });
       makeEditable(li.querySelector('.hero-price-val'), {
-        filePath: 'data/spa.json',
-        getValue: function () { return tr.price; },
-        setValue: function (v) { tr.price = v; },
+        filePath: 'data/flowers.json',
+        getValue: function () { return item.price && item.price[getLang()]; },
+        setValue: function (v) { setLocalized(item, 'price', v); },
         rerenderAfter: true
       });
     });

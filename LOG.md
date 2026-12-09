@@ -6,6 +6,11 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Language switch fix and flowers-only price strip (`redesign-v5`)
+- The EN / FI / VI switch is marked `translate="no"`. Chrome's auto-translate was turning "FI" into "EN" on the Finnish page.
+- The price strip under the hero on the flower page now lists only the five flower products (from `data/flowers.json`), with no nail or spa prices. In edit mode, the owner can edit each name and price there.
+- The strip has its own color: a cream paper band on the dark theme and a dark band on the light theme, so it no longer blends into the flower section below. Laid out as an even grid.
+
 ### Finnish by default, Timma-matched menu, clearer offer banner (`task/fi-default-menu-fixes`)
 - Finnish is now the default language. Only a click on EN / FI / VI is remembered (new `aava-lang-choice` key), so returning visitors also start in Finnish. The HTML itself is in Finnish, including titles and meta descriptions.
 - New hero line: "Kukkia, kynsiä ja hetki itselle." (EN "Flowers, nails and a moment for yourself.", VI "Hoa tươi, bộ móng đẹp và chút thời gian cho riêng bạn.").
