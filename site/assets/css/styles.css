@@ -824,14 +824,50 @@ button, input, select, textarea {
 }
 
 .spa-discount-banner {
-  margin-bottom: 1.15rem;
-  padding: 0.72rem 0.95rem;
-  border-radius: var(--radius-control);
-  border: 1px dashed var(--accent-glow);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem 1.1rem;
+  margin: 1.15rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-frame);
+  border: 1px solid var(--accent-glow);
   background: var(--accent-soft);
   color: var(--ink-primary);
+}
+
+/* Big "-10 %" stamp, kept apart from the offer name so it reads first */
+.spa-discount-pct {
+  flex: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.spa-discount-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.spa-discount-text strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.spa-discount-text span {
   font-size: 0.875rem;
   line-height: 1.45;
+  color: var(--ink-secondary);
 }
 
 .spa-discount-banner[hidden] {
@@ -1480,6 +1516,43 @@ button, input, select, textarea {
 .ritual-card p {
   font-size: 0.9rem;
   color: var(--ink-secondary);
+}
+
+/* Service menu sits on a light paper panel so it stands apart from the dark
+   flower sections around it. Re-pointing the tokens restyles everything inside
+   (tabs, rows, buttons, add-ons) without touching each rule. */
+.spa-menu-card {
+  --ink-primary: var(--voucher-ink);
+  --ink-secondary: var(--voucher-secondary);
+  --ink-muted: var(--voucher-muted);
+  --spine-rule: var(--voucher-hairline-strong);
+  --hairline: var(--voucher-hairline);
+  --hairline-strong: var(--voucher-hairline-strong);
+  --ground-deep: #FFFFFF;
+  --ground-card: #FFFFFF;
+  --ground-surface: #ECE5D8;
+  --ground-elevated: #E4DCCD;
+  --accent-text: var(--accent);
+  padding: clamp(0.9rem, 2.4vw, 1.6rem);
+  border-radius: var(--radius-frame);
+  border: 1px solid var(--voucher-hairline);
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
+  box-shadow: var(--shadow-inset);
+}
+
+[data-theme="light"] .spa-menu-card {
+  background: #FFFFFF;
+}
+
+.spa-menu-card .spa-menu-tabs {
+  margin-top: 0;
+}
+
+.spa-menu-card .spa-menu-tab[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Detailed Spa Ledger */

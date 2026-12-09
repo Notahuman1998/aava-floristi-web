@@ -32,9 +32,9 @@
         "vi": "Móng gel UV"
       },
       "description": {
-        "en": "UV gel built over your natural nails, or a maintenance fill (66€ · Builder gel 61€ · Acrylic fill 61€).",
-        "fi": "Rakennekynnet omien kynsien päälle UV-geelillä tai huolto (66€ · Builder gel 61€ · Akryylihuolto 61€).",
-        "vi": "Đắp gel UV trên móng thật hoặc dặm lại (66€ · Builder gel 61€ · Dặm bột 61€)."
+        "en": "UV gel built over your natural nails, or a maintenance fill (66€ · Acrylic fill 61€).",
+        "fi": "Rakennekynnet omien kynsien päälle UV-geelillä tai huolto (66€ · Akryylihuolto 61€).",
+        "vi": "Đắp gel UV trên móng thật hoặc dặm lại (66€ · Dặm bột 61€)."
       },
       "duration": "60 min",
       "price": "66€"
@@ -146,10 +146,10 @@
         },
         {
           "id": "jalkahoito-geelilakkaus",
-          "duration": "60 min",
+          "duration": "45 min",
           "title": {
             "en": "Pedicure + Gel Polish Package",
-            "fi": "Jalkahoito + geelilakkaus -paketti",
+            "fi": "Jalkahoito + geelilakkaus paketti",
             "vi": "Gói chăm sóc chân + sơn gel"
           },
           "description": {
@@ -176,10 +176,10 @@
         },
         {
           "id": "geelilakka-kadet-varpaat-paketti",
-          "duration": "105 min",
+          "duration": "90 min",
           "title": {
             "en": "Hands & Toes Gel Polish Package",
-            "fi": "Geelilakkaus käsiin ja varpaisiin -paketti",
+            "fi": "Geelilakka kynsille ja geelilakka varpaankynsille paketti",
             "vi": "Combo sơn gel tay & chân"
           },
           "description": {
@@ -194,7 +194,7 @@
           "duration": "60 min",
           "title": {
             "en": "Footcare & Nail Polish",
-            "fi": "Jalkahoito & kynsilakkaus",
+            "fi": "Footcare & nail polish",
             "vi": "Chăm sóc chân & sơn thường"
           },
           "description": {
@@ -203,6 +203,33 @@
             "vi": "Ngâm chân, chà gót, cắt giũa móng, xử lý da quanh móng, dưỡng kem kèm sơn thường cho tay và chân."
           },
           "price": "60€"
+        }
+      ]
+    },
+    {
+      "id": "kasvohoidot",
+      "serviceOption": "spa",
+      "timmaName": "Kasvohoidot",
+      "label": {
+        "en": "Facials",
+        "fi": "Kasvohoidot",
+        "vi": "Chăm sóc da mặt"
+      },
+      "items": [
+        {
+          "id": "kasvohoito",
+          "duration": "45 min",
+          "title": {
+            "en": "Facial",
+            "fi": "Kasvohoito",
+            "vi": "Chăm sóc da mặt"
+          },
+          "description": {
+            "en": "Cleansing, exfoliation and treatments you choose together with the beautician.",
+            "fi": "Alkupuhdistus, kuorinta ja yhdessä kosmetologin kanssa valittavat hoidot.",
+            "vi": "Làm sạch, tẩy tế bào chết và các bước chăm sóc bạn chọn cùng chuyên viên thẩm mỹ."
+          },
+          "price": "65€"
         }
       ]
     },
@@ -281,7 +308,7 @@
           "duration": "60 min",
           "title": {
             "en": "Acrylic Nails Maintenance (Huolto)",
-            "fi": "Rakennekynnet huolto akryylillä",
+            "fi": "Rakennekynnet huolto Akryylillä",
             "vi": "Dặm móng bột acrylic (huolto)"
           },
           "description": {
@@ -320,36 +347,6 @@
             "vi": "Giũa móng, làm sạch da quanh móng, massage tay và sơn thường."
           },
           "price": "35€"
-        },
-        {
-          "id": "builder-gel-uudet",
-          "duration": "75 min",
-          "title": {
-            "en": "Natural Nail Overlay (Builder Gel)",
-            "fi": "Oman kynnen vahvistus (Builder gel)",
-            "vi": "Làm cứng móng thật (Builder gel)"
-          },
-          "description": {
-            "en": "Builder gel over your natural nail to make it stronger, without adding length.",
-            "fi": "Builder-geeli oman kynnen päälle vahvistamaan kynttä ilman pidennystä.",
-            "vi": "Phủ một lớp Builder gel lên móng thật cho móng cứng hơn, không nối dài."
-          },
-          "price": "61€"
-        },
-        {
-          "id": "builder-gel-huolto",
-          "duration": "75 min",
-          "title": {
-            "en": "Builder Gel Maintenance (Huolto)",
-            "fi": "Oman kynnen vahvistus huolto (Builder gel)",
-            "vi": "Dặm Builder gel (huolto)"
-          },
-          "description": {
-            "en": "Maintenance of an existing builder gel overlay, with manicure, shortening if you want it, and cuticle oil. No added length.",
-            "fi": "Vanhan geelauksen huolto, sisältää manikyyrin, kynsien lyhentämisen halutessa sekä kynsinauhojen kosteutuksen. Ei lisäpituutta.",
-            "vi": "Dặm lại lớp Builder gel cũ, kèm chăm sóc móng, cắt ngắn nếu bạn muốn và dưỡng dầu viền móng. Không nối dài."
-          },
-          "price": "40€"
         },
         {
           "id": "builder-gel-poisto",
@@ -945,10 +942,10 @@
     {
       "id": "hius-paanahan-hoito",
       "serviceOption": "spa",
-      "timmaName": "Rentouttava hius- ja päänahan hoito",
+      "timmaName": "Päähieronnat",
       "label": {
-        "en": "Relaxing Hair & Scalp Care",
-        "fi": "Rentouttava hius- ja päänahan hoito",
+        "en": "Head Spa",
+        "fi": "Päähieronnat",
         "vi": "Gội đầu dưỡng sinh (Head Spa)"
       },
       "items": [
@@ -996,123 +993,6 @@
             "vi": "Massage tinh dầu vùng đầu và thân trên, gội sạch sâu, ủ tóc, đắp mặt nạ và sấy tóc."
           },
           "price": "87€"
-        }
-      ]
-    },
-    {
-      "id": "harjoittelijahoidot",
-      "serviceOption": "nails",
-      "timmaName": "Harjoittelijahoidot",
-      "label": {
-        "en": "Trainee Treatments",
-        "fi": "Harjoittelijahoidot",
-        "vi": "Dịch vụ do học viên làm"
-      },
-      "items": [
-        {
-          "id": "trainee-geelikynnet",
-          "duration": "60 min",
-          "title": {
-            "en": "New Gel Nails (Trainee)",
-            "fi": "Geelikynnet uudet (Harjoittelija)",
-            "vi": "Đắp móng gel mới (học viên)"
-          },
-          "description": {
-            "en": "A full set of gel nails done by a supervised trainee. Lower price, more time.",
-            "fi": "Ohjatun harjoittelijan tekemät uudet geelikynnet alennettuun hintaan rauhallisella ajalla.",
-            "vi": "Bộ móng gel do học viên làm, có người giám sát. Giá thấp hơn, làm lâu hơn một chút."
-          },
-          "price": "27€"
-        },
-        {
-          "id": "trainee-gel-hand-legs",
-          "duration": "90 min",
-          "title": {
-            "en": "Gel Nails Hands & Toes (Trainee)",
-            "fi": "Geelikynnet kädet ja jalat (Harjoittelija)",
-            "vi": "Sơn gel tay & chân (học viên)"
-          },
-          "description": {
-            "en": "Gel polish on hands and toes, done by a supervised trainee.",
-            "fi": "Käsien ja jalkojen geelikynsipaketti ohjatun harjoittelijan tekemänä.",
-            "vi": "Sơn gel tay và chân do học viên làm, có người giám sát."
-          },
-          "price": "50€"
-        },
-        {
-          "id": "trainee-spa-jalkahoito-30",
-          "duration": "30 min",
-          "title": {
-            "en": "Spa Pedicure 30 min (Trainee)",
-            "fi": "Spa-jalkahoito 30 min (Harjoittelija)",
-            "vi": "Chăm sóc chân spa 30 phút (học viên)"
-          },
-          "description": {
-            "en": "30-minute foot spa by a supervised trainee: cleansing, scrub, moisturizing and relaxation.",
-            "fi": "Ohjatun harjoittelijan tekemä 30 minuutin puhdistava, kuoriva ja rentouttava jalkahoito.",
-            "vi": "30 phút chăm sóc chân do học viên làm: làm sạch, tẩy tế bào chết, dưỡng ẩm."
-          },
-          "price": "30€"
-        },
-        {
-          "id": "trainee-spa-jalkahoito-60",
-          "duration": "60 min",
-          "title": {
-            "en": "Spa Pedicure 60 min (Trainee)",
-            "fi": "Spa-jalkahoito 60 min (Harjoittelija)",
-            "vi": "Chăm sóc chân spa 60 phút (học viên)"
-          },
-          "description": {
-            "en": "60-minute foot spa with scrub and moisturizing, by a supervised trainee.",
-            "fi": "60 minuutin spa-jalkahoito ohjatun harjoittelijan tekemänä.",
-            "vi": "60 phút chăm sóc chân spa, tẩy tế bào chết và dưỡng ẩm, do học viên làm có người giám sát."
-          },
-          "price": "49€"
-        },
-        {
-          "id": "trainee-thai-45",
-          "duration": "45 min",
-          "title": {
-            "en": "Thai Massage 45 min (Trainee)",
-            "fi": "Thaihieronta 45 min (Harjoittelija)",
-            "vi": "Massage Thái 45 phút (học viên)"
-          },
-          "description": {
-            "en": "Gentle, relaxing Thai massage by a supervised trainee.",
-            "fi": "Lempeä rentouttava 45 minuutin thaihieronta harjoittelijahintaan.",
-            "vi": "45 phút massage Thái nhẹ nhàng, giá học viên."
-          },
-          "price": "29€"
-        },
-        {
-          "id": "trainee-thai-60",
-          "duration": "60 min",
-          "title": {
-            "en": "Thai Massage 60 min (Trainee)",
-            "fi": "Thaihieronta 60 min (Harjoittelija)",
-            "vi": "Massage Thái 60 phút (học viên)"
-          },
-          "description": {
-            "en": "A full hour of gentle Thai massage at the trainee price.",
-            "fi": "Tunnin lempeä rentouttava thaihieronta harjoittelijahintaan.",
-            "vi": "Một giờ massage Thái nhẹ nhàng, giá học viên."
-          },
-          "price": "35€"
-        },
-        {
-          "id": "trainee-thai-75",
-          "duration": "75 min",
-          "title": {
-            "en": "Thai Massage 75 min (Trainee)",
-            "fi": "Thaihieronta 75 min (Harjoittelija)",
-            "vi": "Massage Thái 75 phút (học viên)"
-          },
-          "description": {
-            "en": "75 minutes of relaxing Thai massage by a supervised trainee.",
-            "fi": "Pidempi 75 minuutin rentouttava thaihieronta harjoittelijahintaan.",
-            "vi": "75 phút massage Thái do học viên làm, có người giám sát."
-          },
-          "price": "50€"
         }
       ]
     }
@@ -1261,14 +1141,14 @@
         "vi": "Đôi tay sơn gel hồng tự nhiên cầm tách cà phê gốm, cạnh cành bạch đàn"
       },
       "title": {
-        "en": "Quick, Builder Gel & Spa Manicure",
-        "fi": "Pikamanikyyri, Builder gel & Spa-käsihoito",
-        "vi": "Làm móng nhanh, Builder gel & spa tay"
+        "en": "Quick & Spa Manicure",
+        "fi": "Pikamanikyyri & spa-käsihoito",
+        "vi": "Làm móng nhanh & spa tay"
       },
       "caption": {
-        "en": "Quick manicure (28€), classic hand care (35€), spa manicure (49€) or builder gel overlay (61€).",
-        "fi": "Pikamanikyyri (28€), perusmanikyyri (35€), Spa-käsihoito (49€) tai Builder gel -vahvistus (61€).",
-        "vi": "Làm móng nhanh (28€), chăm sóc tay (35€), spa tay (49€) hoặc làm cứng móng bằng Builder gel (61€)."
+        "en": "Quick manicure (28€), classic hand care (35€) or spa manicure (49€).",
+        "fi": "Pikamanikyyri (28€), käsihoito (35€) tai spa-käsihoito (49€).",
+        "vi": "Làm móng nhanh (28€), chăm sóc tay (35€) hoặc spa tay (49€)."
       },
       "price": "28€ - 61€"
     },

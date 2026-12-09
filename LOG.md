@@ -6,6 +6,13 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ## 2026-12-09
 
+### Finnish by default, Timma-matched menu, clearer offer banner (`task/fi-default-menu-fixes`)
+- Finnish is now the default language. Only a click on EN / FI / VI is remembered (new `aava-lang-choice` key), so returning visitors also start in Finnish. The HTML itself is in Finnish, including titles and meta descriptions.
+- New hero line: "Kukkia, kynsiä ja hetki itselle." (EN "Flowers, nails and a moment for yourself.", VI "Hoa tươi, bộ móng đẹp và chút thời gian cho riêng bạn.").
+- Service menu now matches Timma: 7 categories, 50 services, Timma's order, prices and durations. Added Kasvohoito (65 €, 45 min). Removed the trainee category and the two Builder gel services that are no longer on Timma.
+- The menu sits on a light paper panel with berry active tabs, so it no longer blends into the dark flower sections. The offer banner shows a large "-10 %" badge, with the offer name and how to claim it on separate lines.
+- "Book on Timma" buttons now say "Varaa / Book / Đặt lịch". Removed the last em dashes from offer, WhatsApp and gift-card texts. Regenerated `content-fallback.js`.
+
 ### Vietnamese font fix and humanized copy in EN / FI / VI (`task/vi-font-and-copy`)
 - Vietnamese text no longer mixes fonts inside words. Added Brygada 1918's Vietnamese subset, and VI body text now uses Be Vietnam Pro (documented in `DESIGN.md`). EN and FI fonts are unchanged.
 - Rewrote 272 of 423 site texts with the humanizer checklist: removed em dashes, sales words and literal translations from English. Vietnamese uses the friendly "tiệm / bạn" voice. Fixed "bó tay" (10×), which means "I give up" in Vietnamese.
