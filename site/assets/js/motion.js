@@ -375,6 +375,12 @@
     softRise(gsap.utils.toArray('#spa-lookbook-teaser .lookbook-teaser-thumb'), document.querySelector('.lookbook-teaser-card'), 0.08);
     gsap.utils.toArray('.spa-ritual-notes').forEach(function (notes) { softRise(notes.querySelectorAll('.ritual-card'), notes, 0.1); });
 
+    // 7b. Vietnamese takeaway menu & photos (#food)
+    var foodMenu = document.querySelector('#food .food-menu-card');
+    if (foodMenu) softRise([foodMenu], foodMenu);
+    var foodGallery = document.getElementById('food-photo-gallery');
+    if (foodGallery) softRise(foodGallery.querySelectorAll('.food-photo-card'), foodGallery, 0.09);
+
     // 8. Story panorama blooms, then drifts gently with scroll on desktop (#about)
     var storyFrame = document.querySelector('#about .story-frame');
     var storyMedia = storyFrame ? storyFrame.querySelector('.story-frame-media') : null;

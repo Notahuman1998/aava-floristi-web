@@ -25,6 +25,7 @@ AavaFloristi/
 │   │   ├── images/
 │   │   │   ├── icons/                   # Browser tab icon (favicon 32 + 192 px) and iPhone home-screen icon (180 px)
 │   │   │   ├── flowers/                 # Bouquets, tulips, plants, gift ceramics, celebrations, Christmas campaign
+│   │   │   ├── food/                    # Editorial Vietnamese takeaway & matcha photos (Phở, rolls & Bánh mì, matcha & salad)
 │   │   │   ├── nails/                   # 7 nail & pedicure lookbook photos
 │   │   │   ├── studio/                  # Spa treatment room + boutique interior story photo
 │   │   │   └── uploads/                 # Created automatically when the owner uploads new photos via /?edit=1
@@ -32,9 +33,10 @@ AavaFloristi/
 │   │       └── gsap/                    # Self-hosted GSAP 3.13 (gsap, ScrollTrigger, Flip, ScrollToPlugin)
 │   ├── data/                            # Editable trilingual (EN / FI / VI) content, served at /data/*.json
 │   │   ├── shop.json                    # Phone, WhatsApp number, Timma URL/embed, Google Maps query, address, ratings, opening hours
-│   │   ├── campaign.json                # Seasonal offers (activeCampaign, discountPercent: 10, hero banner & pop-up); owner edits its texts in "All texts"
+│   │   ├── campaign.json                # Seasonal campaigns (activeCampaign, optional discountPercent, hero banner & pop-up); owner edits texts in "All texts"
 │   │   ├── flowers.json                 # Hero floral tabs + filterable Flower & Plant showcase cards
 │   │   ├── spa.json                     # 7 Timma treatment categories (50 services + 7 nail add-ons) + 8-photo lookbook gallery
+│   │   ├── food.json                    # Vietnamese takeaway menu (Phở, Bánh mì, summer/spring rolls, salads, matcha) + 3 editorial photos
 │   │   ├── gift-story.json              # 2-in-1 Gift Card calculator options (€) + Our Story photo
 │   │   └── texts.json                   # Every fixed text: "page" (HTML data-text / data-text-ph keys) + "ui" (button labels, message templates)
 │   ├── _headers                         # Security & cache headers for static files
@@ -98,8 +100,8 @@ Shop Owner (/?edit=1 or /nails/?edit=1)
 
 | What you want to change | File(s) to edit | Notes |
 | :--- | :--- | :--- |
-| **Prices, service names, or flower cards** | `site/data/spa.json`, `site/data/flowers.json`, `site/data/gift-story.json` | Owner can also edit live at `/?edit=1` without touching code. |
-| **10% Puistola 1-Year & Christmas discount** | `site/data/campaign.json` | Change `discountPercent` (e.g. `10` → `0`) or switch `activeCampaign` to `"none"` / `"seasonal-default"` to turn off automatically everywhere. |
+| **Prices, service names, food menu, or flower cards** | `site/data/spa.json`, `site/data/food.json`, `site/data/flowers.json`, `site/data/gift-story.json` | Owner can also edit live at `/?edit=1` without touching code. |
+| **Seasonal campaign banner & pop-up** | `site/data/campaign.json` | Switch `activeCampaign` (`"christmas"`, `"mothers-day"`, `"seasonal-default"`, `"none"`) or set `discountPercent` (`0` = no discount). |
 | **Store address, Google Maps pin, phone, WhatsApp, hours, or Timma URL** | `site/data/shop.json` | Set `timmaEmbedUrl` to a `https://varaa.timma.fi/...` URL to embed Timma inline. |
 | **Add or update EN / FI / VI text** | `site/data/texts.json`: `page` holds the texts placed in the HTML with `data-text="key"` (placeholders: `data-text-ph`), `ui` holds button labels and message templates (`{n}`, `{pct}`, `{title}` are filled in by `app.js`). A `data-text="ui:key"` element shows a `ui` label. | Owner edits live at `/?edit=1` (click a text, double-click a button, or open "All texts"). The HTML keeps the Finnish text only as a no-JS backup. Language choice is remembered after a click (`aava-lang-choice`) and supports `?lang=en|fi|vi`. |
 | **Colors, fonts, spacing, or layout** | `site/assets/css/styles.css` (`:root` and `[data-theme="light"]`) | Self-hosted fonts live in `site/assets/fonts/`. |
@@ -115,7 +117,7 @@ Shop Owner (/?edit=1 or /nails/?edit=1)
 | Route | Methods | Auth | Purpose |
 | :--- | :--- | :--- | :--- |
 | `/api/auth` | `GET`, `POST`, `DELETE` | Public (`POST` checks `OWNER_PASSWORD`) | Session check, login (sets 8h HMAC cookie), logout. |
-| `/api/publish` | `POST` | Signed owner cookie + CSRF | Validates allow-listed `data/*.json` (6 files: shop, flowers, spa, gift-story, texts, campaign) & images, commits them to `site/data/` and `site/assets/images/uploads/` on GitHub. |
+| `/api/publish` | `POST` | Signed owner cookie + CSRF | Validates allow-listed `data/*.json` (7 files: shop, flowers, spa, food, gift-story, texts, campaign) & images, commits them to `site/data/` and `site/assets/images/uploads/` on GitHub. |
 | `/api/inquiry` | `POST` | Public (same-origin + honeypot + rate limit) | Sends optional flower/gift form message to `OWNER_BOOKING_EMAIL` via Resend. |
 | `/nails.html` | `GET` | Public | 301 permanent redirect to `/nails/` (preserves query parameters like `?edit=1`). |
 
@@ -140,5 +142,5 @@ Shop Owner (/?edit=1 or /nails/?edit=1)
 `site/assets/js/content-fallback.js` is a copy of `site/data/*.json`, used for `file://` previews and when the data files fail to load. Regenerate it after changing any data file:
 
 ```sh
-node -e 'const fs=require("fs"), r=f=>JSON.parse(fs.readFileSync("site/data/"+f+".json")); const fl=r("flowers"), gs=r("gift-story"), tx=r("texts"); const fb={meta:r("shop"),campaignPopup:r("campaign"),folioTabs:fl.folioTabs,flowers:fl.items,spa:r("spa"),giftBuilder:gs.giftBuilder,story:gs.story,texts:{page:tx.page,ui:tx.ui}}; fs.writeFileSync("site/assets/js/content-fallback.js","/* Offline fallback mirror of data/*.json for file:// previews. */\nwindow.AAVA_FALLBACK_CONTENT = "+JSON.stringify(fb,null,2)+";\n");'
+node -e 'const fs=require("fs"), r=f=>JSON.parse(fs.readFileSync("site/data/"+f+".json")); const fl=r("flowers"), gs=r("gift-story"), tx=r("texts"); const fb={meta:r("shop"),campaignPopup:r("campaign"),folioTabs:fl.folioTabs,flowers:fl.items,spa:r("spa"),food:r("food"),giftBuilder:gs.giftBuilder,story:gs.story,texts:{page:tx.page,ui:tx.ui}}; fs.writeFileSync("site/assets/js/content-fallback.js","/* Offline fallback mirror of data/*.json for file:// previews. */\nwindow.AAVA_FALLBACK_CONTENT = "+JSON.stringify(fb,null,2)+";\n");'
 ```

@@ -402,7 +402,7 @@ button, input, select, textarea {
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 1.75rem;
+  gap: clamp(1.1rem, 1.55vw, 1.65rem);
 }
 
 .desktop-nav a {
@@ -1392,6 +1392,7 @@ button, input, select, textarea {
 
 [data-theme="light"] .catalog-plate,
 [data-theme="light"] .nail-plate,
+[data-theme="light"] .food-photo-card,
 [data-theme="light"] .custom-order-strip,
 [data-theme="light"] .story-frame {
   background: var(--ground-card);
@@ -2151,7 +2152,188 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   SECTION 4: OUR STORY (#about)
+   SECTION 4: VIETNAMESE TAKEAWAY & MATCHA (#food)
+   ========================================================================== */
+.food-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.8vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .food-spread {
+    grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
+  }
+}
+
+.food-menu-card {
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
+  border: 1px solid var(--voucher-hairline);
+  border-radius: var(--radius-frame);
+  padding: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.food-menu-inner {
+  border: 1px dashed var(--voucher-hairline);
+  border-radius: var(--radius-inset);
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.food-menu-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--voucher-hairline-strong);
+}
+
+.food-menu-head h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--voucher-ink);
+}
+
+.food-takeaway-meta {
+  font-size: 0.875rem;
+  color: var(--voucher-muted);
+}
+
+.food-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.food-menu-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem 1.25rem;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--voucher-hairline);
+}
+
+.food-menu-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.15rem;
+}
+
+@media (min-width: 600px) {
+  .food-menu-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.food-item-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--voucher-ink);
+  line-height: 1.25;
+}
+
+.food-item-desc {
+  margin-top: 0.28rem;
+  font-size: 0.92rem;
+  color: var(--voucher-secondary);
+  line-height: 1.54;
+}
+
+.food-item-options {
+  margin-top: 0.42rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.food-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.food-item-price {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.food-order-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--voucher-hairline-strong);
+  background: var(--voucher-field);
+  color: var(--voucher-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.food-order-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 599px) {
+  .food-order-link {
+    min-height: 44px;
+  }
+}
+
+.food-photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.food-photo-card {
+  margin: 0;
+  border-radius: var(--radius-frame);
+  overflow: hidden;
+  background: var(--ground-elevated);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.6s var(--ease-out-expo);
+}
+
+.food-photo-card:hover {
+  box-shadow: var(--shadow-soft), 0 34px 60px -30px color-mix(in srgb, var(--accent-glow) 45%, transparent);
+}
+
+.food-photo-card:first-child {
+  grid-column: 1 / -1;
+}
+
+.food-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.food-photo-card:hover img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 479px) {
+  .food-photo-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   SECTION 5: OUR STORY (#about)
    ========================================================================== */
 .story-frame {
   background: var(--ground-elevated);
@@ -2740,6 +2922,10 @@ textarea.field-input {
 .folio-footer {
   background: var(--ground-surface);
   padding: 2.25rem clamp(1.25rem, 3.2vw, 2.5rem);
+}
+
+body[data-page="home"] .folio-footer {
+  background: var(--ground-deep);
 }
 
 .footer-inner {

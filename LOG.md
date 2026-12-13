@@ -4,6 +4,16 @@ All notable changes to the **Aava Floristi & Spa** website are recorded here in 
 
 ---
 
+## 2026-12-13
+
+### New opening hours, discount-free Christmas campaign & Vietnamese takeaway food (`task/hours-christmas-food`)
+- Updated opening hours to **Mon–Fri 09:00 - 20:00** and **Sat–Sun 09:00 - 21:00** in `site/data/shop.json` (and header fallbacks on both pages), updating both the Visit hours table and the live "Open today" status automatically.
+- Removed the **10% Christmas discount** everywhere (`discountPercent: 0` in `site/data/campaign.json`) while keeping the warm "1 Year in Puistola & Christmas" banner and pop-up active for Christmas bouquets, houseplants and 2-in-1 gift cards. The crossed-out Gift Card price, `-10 %` pill and Spa service menu offer bar now stay hidden automatically.
+- Added a dedicated **Vietnamese Takeaway & Matcha** section (`#food`) on the home page (plus `Ruoka / Food / Món Việt` navigation links on both pages) backed by editable `site/data/food.json` in Finnish, English and Vietnamese:
+  - 5 takeaway items with no prices shown for now: **Pho-keitto**, **Vietnamilainen patonki (Bánh mì)**, **Kesärullat & kevätrullat** *(Tofu · Katkarapu · Vegaaninen)*, **Vietnamilaiset salaatit**, and **Matcha**, each with a pre-filled WhatsApp takeaway order button.
+  - 3 generated Nordic-editorial food and matcha photos (`site/assets/images/food/pho-soup.jpg`, `rolls-banh-mi.jpg`, `matcha-salad.jpg`).
+  - Wired `data/food.json` into Owner Edit Mode (`/?edit=1`, `worker/api/_lib/security.mjs`, `site/assets/js/editor.js`), GSAP motion (`site/assets/js/motion.js`), `CODE_MAP.md` and `site/assets/js/content-fallback.js`.
+
 ## 2026-12-10
 
 ### Gentler, warmer motion (`task/motion`)

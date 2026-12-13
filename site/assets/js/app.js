@@ -122,6 +122,7 @@
       fetchJsonFile(ASSET_BASE + '/data/campaign.json'),
       fetchJsonFile(ASSET_BASE + '/data/flowers.json'),
       fetchJsonFile(ASSET_BASE + '/data/spa.json'),
+      fetchJsonFile(ASSET_BASE + '/data/food.json'),
       fetchJsonFile(ASSET_BASE + '/data/gift-story.json'),
       fetchJsonFile(ASSET_BASE + '/data/texts.json')
     ])
@@ -130,14 +131,16 @@
         var campaign = parts[1] || {};
         var flowersData = parts[2] || {};
         var spa = parts[3] || {};
-        var giftStory = parts[4] || {};
-        var texts = parts[5] || {};
+        var food = parts[4] || { photos: [], items: [] };
+        var giftStory = parts[5] || {};
+        var texts = parts[6] || {};
         siteData = {
           meta: shop,
           campaignPopup: campaign,
           folioTabs: flowersData.folioTabs || [],
           flowers: flowersData.items || [],
           spa: spa,
+          food: food,
           giftBuilder: giftStory.giftBuilder || { bouquets: [], treatments: [] },
           story: giftStory.story || {},
           texts: { page: texts.page || {}, ui: texts.ui || {} }
@@ -470,6 +473,71 @@
     });
 
     applyFlowerFilter(activeFlowerCategory, false);
+  }
+
+  function renderFoodSection() {
+    var list = document.getElementById('food-menu-list');
+    var gallery = document.getElementById('food-photo-gallery');
+    var waCta = document.getElementById('food-whatsapp-cta');
+    if (waCta) {
+      waCta.setAttribute('href', buildWhatsAppUrl(UI_COPY[currentLang].whatsappFoodDefault));
+      if (!waCta.dataset.editBound) {
+        waCta.dataset.editBound = '1';
+        waCta.addEventListener('click', function (e) {
+          if (document.body.classList.contains('aava-edit-active')) {
+            e.preventDefault();
+          }
+        });
+      }
+    }
+
+    var food = siteData && siteData.food;
+    if (!food) return;
+
+    if (list && Array.isArray(food.items)) {
+      list.innerHTML = food.items.map(function (item, idx) {
+        var itemId = safeItemId(item, 'food', idx);
+        var title = t(item.title);
+        var desc = t(item.description);
+        var options = t(item.options);
+        var price = item.price ? t(item.price) : '';
+        var waHref = buildWhatsAppUrl(fillTemplate(UI_COPY[currentLang].whatsappFoodItem, { title: title }));
+        return (
+          '<li class="food-menu-row" data-food-index="' + idx + '">' +
+            '<div>' +
+              '<h4 class="food-item-title">' + escapeHtml(title) + '</h4>' +
+              (desc ? '<p class="food-item-desc">' + escapeHtml(desc) + '</p>' : '') +
+              (options ? '<p class="food-item-options">' + escapeHtml(options) + '</p>' : '') +
+            '</div>' +
+            '<div class="food-item-actions">' +
+              (price ? '<span class="food-item-price tabular-nums">' + escapeHtml(price) + '</span>' : '') +
+              '<a href="' + escapeHtml(waHref) + '" target="_blank" rel="noopener noreferrer" class="food-order-link" data-wa-food="' + escapeHtml(itemId) + '">' +
+                '<svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>' +
+                '<span>' + escapeHtml(UI_COPY[currentLang].orderWhatsApp) + '</span>' +
+              '</a>' +
+            '</div>' +
+          '</li>'
+        );
+      }).join('');
+
+      list.querySelectorAll('[data-wa-food]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (document.body.classList.contains('aava-edit-active')) {
+            e.preventDefault();
+          }
+        });
+      });
+    }
+
+    if (gallery && Array.isArray(food.photos)) {
+      gallery.innerHTML = food.photos.map(function (photo, idx) {
+        return (
+          '<figure class="food-photo-card" data-food-photo-index="' + idx + '">' +
+            '<img src="' + escapeHtml(resolveImagePath(photo.image)) + '" alt="' + escapeHtml(t(photo.imageAlt)) + '" width="1152" height="864" loading="lazy" decoding="async">' +
+          '</figure>'
+        );
+      }).join('');
+    }
   }
 
   function renderSpaMenuTabs() {
@@ -1244,6 +1312,7 @@
     renderSpaLookbookTeaser();
     renderNailLookbookGallery();
     renderDetailedSpaLedger();
+    renderFoodSection();
     renderTimmaBookingPane();
     renderMetaAndHours();
     renderCampaignHeroBanner();
@@ -1399,7 +1468,7 @@
           if (typeof d === 'number') return d === weekdayIdx;
           return String(d).slice(0, 3).toLowerCase() === weekdayShort.toLowerCase();
         });
-      }) || { open: '09:30', close: '18:00', time: '09:30 - 18:00' };
+      }) || { open: '09:00', close: '20:00', time: '09:00 - 20:00' };
 
       var openMins = parseHhMm(todayRule.open);
       var closeMins = parseHhMm(todayRule.close);

@@ -244,6 +244,14 @@
         }
       });
     }
+    if (data.food && Array.isArray(data.food.photos)) {
+      document.querySelectorAll('#food-photo-gallery .food-photo-card[data-food-photo-index]').forEach(function (card) {
+        var idx = parseInt(card.getAttribute('data-food-photo-index'), 10);
+        if (data.food.photos[idx]) {
+          maybePreview(card.querySelector('img'), data.food.photos[idx].image);
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -796,6 +804,52 @@
       nailGrid.parentNode.insertBefore(addNailWrap, nailGrid.nextSibling);
     }
 
+    // 5b. Vietnamese Takeaway & Matcha Menu + Photos
+    if (data.food && Array.isArray(data.food.items)) {
+      document.querySelectorAll('#food-menu-list .food-menu-row[data-food-index]').forEach(function (row) {
+        var idx = parseInt(row.getAttribute('data-food-index'), 10);
+        var item = data.food.items[idx];
+        if (!item) return;
+        makeEditable(row.querySelector('.food-item-title'), {
+          filePath: 'data/food.json',
+          getValue: function () { return item.title && item.title[getLang()]; },
+          setValue: function (v) { setLocalized(item, 'title', v); },
+          rerenderAfter: true
+        });
+        makeEditable(row.querySelector('.food-item-desc'), {
+          filePath: 'data/food.json',
+          getValue: function () { return item.description && item.description[getLang()]; },
+          setValue: function (v) { setLocalized(item, 'description', v); }
+        });
+        var optEl = row.querySelector('.food-item-options');
+        if (optEl) {
+          makeEditable(optEl, {
+            filePath: 'data/food.json',
+            getValue: function () { return item.options && item.options[getLang()]; },
+            setValue: function (v) { setLocalized(item, 'options', v); }
+          });
+        }
+        var priceEl = row.querySelector('.food-item-price');
+        if (priceEl) {
+          makeEditable(priceEl, {
+            filePath: 'data/food.json',
+            getValue: function () { return typeof item.price === 'object' ? (item.price[getLang()] || '') : (item.price || ''); },
+            setValue: function (v) { item.price = v; }
+          });
+        }
+      });
+    }
+    if (data.food && Array.isArray(data.food.photos)) {
+      document.querySelectorAll('#food-photo-gallery .food-photo-card[data-food-photo-index]').forEach(function (card) {
+        var idx = parseInt(card.getAttribute('data-food-photo-index'), 10);
+        var photo = data.food.photos[idx];
+        if (!photo) return;
+        attachPhotoButton(card, 'Change Photo', 'data/food.json', function (newPath) {
+          photo.image = newPath;
+        });
+      });
+    }
+
     // 6. Our Story Photo
     var storyImg = document.getElementById('story-photo');
     if (storyImg && data.story) {
@@ -854,7 +908,7 @@
           var openIn = document.createElement('input');
           openIn.type = 'text';
           openIn.className = 'aava-time-input';
-          openIn.value = row.open || '09:30';
+          openIn.value = row.open || '09:00';
           openIn.setAttribute('aria-label', 'Opening time');
 
           var dash = document.createElement('span');
@@ -863,7 +917,7 @@
           var closeIn = document.createElement('input');
           closeIn.type = 'text';
           closeIn.className = 'aava-time-input';
-          closeIn.value = row.close || '18:00';
+          closeIn.value = row.close || '20:00';
           closeIn.setAttribute('aria-label', 'Closing time');
 
           function syncTime() {
@@ -938,6 +992,7 @@
     hero: 'Flower page: top',
     flowers: 'Flower page: flowers',
     spa: 'Flower page: nails & spa',
+    food: 'Flower page: Vietnamese food & matcha',
     about: 'Flower page: our story',
     visit: 'Flower page: visit, booking & contact form',
     footer: 'Footer',
@@ -1234,6 +1289,9 @@
     }
     if (dirtyFiles['data/spa.json']) {
       files['data/spa.json'] = data.spa;
+    }
+    if (dirtyFiles['data/food.json']) {
+      files['data/food.json'] = data.food;
     }
     if (dirtyFiles['data/texts.json']) {
       files['data/texts.json'] = data.texts;

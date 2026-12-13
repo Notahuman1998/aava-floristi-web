@@ -35,7 +35,7 @@ window.AAVA_FALLBACK_CONTENT = {
           "Fri"
         ],
         "open": "09:00",
-        "close": "19:00",
+        "close": "20:00",
         "day": {
           "en": "Monday - Friday",
           "fi": "Maanantai-perjantai",
@@ -44,26 +44,15 @@ window.AAVA_FALLBACK_CONTENT = {
       },
       {
         "days": [
-          "Sat"
-        ],
-        "open": "09:00",
-        "close": "16:00",
-        "day": {
-          "en": "Saturday",
-          "fi": "Lauantai",
-          "vi": "Thứ Bảy"
-        }
-      },
-      {
-        "days": [
+          "Sat",
           "Sun"
         ],
         "open": "09:00",
-        "close": "16:00",
+        "close": "21:00",
         "day": {
-          "en": "Sunday",
-          "fi": "Sunnuntai",
-          "vi": "Chủ Nhật"
+          "en": "Saturday - Sunday",
+          "fi": "Lauantai-sunnuntai",
+          "vi": "Thứ Bảy - Chủ Nhật"
         }
       }
     ]
@@ -74,28 +63,23 @@ window.AAVA_FALLBACK_CONTENT = {
       "christmas": {
         "enabled": true,
         "showDelayMs": 1400,
-        "discountPercent": 10,
-        "discountBadge": {
-          "en": "-10% · 1 Year in Puistola & Christmas",
-          "fi": "-10 % · 1 vuosi Puistolassa & joulu",
-          "vi": "-10% · 1 năm tại Puistola & Giáng sinh"
-        },
+        "discountPercent": 0,
         "heroBanner": {
           "enabled": true,
           "label": {
-            "en": "1 Year in Puistola & Christmas · -10%",
-            "fi": "1 vuosi Puistolassa & joulu · -10 %",
-            "vi": "1 năm tại Puistola & Giáng sinh · -10%"
+            "en": "1 Year in Puistola & Christmas",
+            "fi": "1 vuosi Puistolassa & joulu",
+            "vi": "1 năm tại Puistola & Giáng sinh"
           },
           "text": {
-            "en": "Our first year in Puistola, and Christmas: 10% off bouquets, houseplants, 2-in-1 gift cards and nail and spa treatments.",
-            "fi": "Ensimmäinen vuotemme Puistolassa ja joulu: -10 % kukkakimpuista, viherkasveista, 2-in-1-lahjakorteista sekä kynsi- ja spahoidoista.",
-            "vi": "Năm đầu tiên ở Puistola, lại đúng dịp Giáng sinh: giảm 10% cho hoa bó, cây xanh, thẻ quà tặng 2 trong 1 và dịch vụ nail, spa."
+            "en": "Christmas bouquets, houseplants and 2-in-1 bouquet + spa gift cards at Puistolantori 1. Pick up in store or pre-order on WhatsApp.",
+            "fi": "Joulukimput, viherkasvit ja 2-in-1-lahjakortit Puistolantori 1:stä. Osta myymälästä tai tilaa ennakkoon WhatsAppilla.",
+            "vi": "Hoa bó Giáng sinh, cây cảnh và thẻ quà tặng 2 trong 1 tại Puistolantori 1. Ghé mua trực tiếp hoặc nhắn WhatsApp đặt trước."
           },
           "ctaLabel": {
-            "en": "View Offer",
-            "fi": "Katso tarjous",
-            "vi": "Xem ưu đãi"
+            "en": "See Christmas Gifts",
+            "fi": "Katso joululahjat",
+            "vi": "Xem quà Giáng sinh"
           }
         },
         "popup": {
@@ -106,30 +90,30 @@ window.AAVA_FALLBACK_CONTENT = {
             "vi": "Bó hoa Giáng sinh gồm hoa hồng đỏ, hoa loa kèn đỏ và cành thông, thắt ruy băng lụa đỏ rượu, đặt cạnh phong bì thẻ quà tặng"
           },
           "title": {
-            "en": "1 Year in Puistola & Christmas: 10% Off",
-            "fi": "1 vuosi Puistolassa & joulu: -10 %",
-            "vi": "1 năm ở Puistola & Giáng sinh: giảm 10%"
+            "en": "1 Year in Puistola & Christmas",
+            "fi": "1 vuosi Puistolassa & joulu",
+            "vi": "1 năm ở Puistola & Giáng sinh"
           },
           "body": {
-            "en": "We opened 10 years ago, and this is our first Christmas in the Puistola shop. To celebrate, bouquets, houseplants, 2-in-1 gift cards and nail and spa treatments are 10% off.",
-            "fi": "Olemme palvelleet asiakkaitamme 10 vuotta, ja tämä on ensimmäinen joulumme Puistolan myymälässä. Sen kunniaksi kukkakimput, viherkasvit, 2-in-1-lahjakortit sekä kynsi- ja spahoidot ovat nyt 10 % edullisempia.",
-            "vi": "Tiệm đã mở được 10 năm, và đây là Giáng sinh đầu tiên ở cửa hàng Puistola. Nhân dịp này, hoa bó, cây cảnh, thẻ quà tặng 2 trong 1 và các dịch vụ nail, spa đều giảm 10%."
+            "en": "We opened 10 years ago, and this is our first Christmas in the Puistola shop. Pick up fresh Christmas bouquets, houseplants and 2-in-1 bouquet + spa gift cards at our counter, or pre-order ahead on WhatsApp.",
+            "fi": "Olemme palvelleet asiakkaitamme 10 vuotta, ja tämä on ensimmäinen joulumme Puistolan myymälässä. Nouda tuoreet joulukimput, viherkasvit ja 2-in-1-lahjakortit myymälästämme tai tilaa ennakkoon WhatsAppilla.",
+            "vi": "Tiệm đã mở được 10 năm, và đây là Giáng sinh đầu tiên ở cửa hàng Puistola. Bạn có thể ghé quầy chọn hoa bó Giáng sinh, cây cảnh và thẻ quà tặng 2 trong 1, hoặc nhắn WhatsApp đặt trước."
           },
           "note": {
-            "en": "How to claim: mention \"1 Year in Puistola -10%\" at our counter, on WhatsApp, or in your Timma booking note.",
-            "fi": "Näin lunastat: mainitse \"Puistola 1 v -10 %\" myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.",
-            "vi": "Cách nhận ưu đãi: nhắc câu \"1 năm Puistola -10%\" khi tới quầy, khi nhắn WhatsApp, hoặc ghi vào phần ghi chú lúc đặt lịch Timma."
+            "en": "Order early on WhatsApp if you want to pick up on Christmas week.",
+            "fi": "Tilaa ajoissa WhatsAppilla, jos haluat noutaa jouluviikolla.",
+            "vi": "Nếu bạn muốn ghé lấy hoa vào tuần Giáng sinh thì nên nhắn đặt sớm nhé."
           },
           "ctaLabel": {
-            "en": "Order Flowers / Gift Card (-10%)",
-            "fi": "Tilaa kukat / lahjakortti (-10 %)",
-            "vi": "Đặt hoa / thẻ quà tặng (-10%)"
+            "en": "Order Flowers / Gift Card",
+            "fi": "Tilaa kukat / lahjakortti",
+            "vi": "Đặt hoa / thẻ quà tặng"
           },
           "prefillService": "giftcard",
           "prefillNote": {
-            "en": "1 Year in Puistola & Christmas (-10% offer): Holiday Bouquet / 2-in-1 Gift Card. Preferred pickup day: ",
-            "fi": "1 vuosi Puistolassa & joulu (-10 %): joulukimppu / 2-in-1-lahjakortti. Toivottu noutopäivä: ",
-            "vi": "Ưu đãi 1 năm ở Puistola & Giáng sinh (-10%): bó hoa Giáng sinh / thẻ quà tặng 2 trong 1. Ngày muốn ghé lấy: "
+            "en": "Christmas order: Holiday Bouquet / 2-in-1 Gift Card. Preferred pickup day: ",
+            "fi": "Joulutilaus: joulukimppu / 2-in-1-lahjakortti. Toivottu noutopäivä: ",
+            "vi": "Đặt quà Giáng sinh: bó hoa Giáng sinh / thẻ quà tặng 2 trong 1. Ngày muốn ghé lấy: "
           }
         }
       },
@@ -1666,6 +1650,134 @@ window.AAVA_FALLBACK_CONTENT = {
       }
     ]
   },
+  "food": {
+    "photos": [
+      {
+        "id": "pho-soup",
+        "image": "/assets/images/food/pho-soup.jpg",
+        "imageAlt": {
+          "en": "Steaming bowl of Vietnamese Pho noodle soup with fresh herbs, bean sprouts and lime",
+          "fi": "Höyryävä kulho vietnamilaista Pho-keittoa tuoreiden yrttien, itujen ja limen kera",
+          "vi": "Tô phở nóng hổi với bánh phở, rau thơm, giá đỗ và chanh tươi"
+        }
+      },
+      {
+        "id": "rolls-banh-mi",
+        "image": "/assets/images/food/rolls-banh-mi.jpg",
+        "imageAlt": {
+          "en": "Fresh Vietnamese summer rolls, crispy spring rolls and a bánh mì baguette with dipping sauces",
+          "fi": "Tuoreita kesärullia, rapeita kevätrullia ja vietnamilainen bánh mì -patonki kastikkeineen",
+          "vi": "Gỏi cuốn tươi, nem rán giòn và bánh mì Việt Nam kèm nước chấm"
+        }
+      },
+      {
+        "id": "matcha-salad",
+        "image": "/assets/images/food/matcha-salad.jpg",
+        "imageAlt": {
+          "en": "Iced and warm ceremonial matcha beside a fresh Vietnamese herb and tofu salad bowl",
+          "fi": "Kylmä ja lämmin matcha tuoreen vietnamilaisen yrttisalaatin vieressä",
+          "vi": "Matcha đá và matcha nóng đặt cạnh tô gỏi rau thơm và đậu phụ"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "pho",
+        "title": {
+          "en": "Pho Soup",
+          "fi": "Pho-keitto",
+          "vi": "Phở"
+        },
+        "description": {
+          "en": "Warm Vietnamese Pho noodle soup packed fresh for takeaway, with aromatic broth and fresh herbs.",
+          "fi": "Lämmin vietnamilainen Pho-nuudelikeitto mukaan, täyteläinen liemi ja tuoreet yrtit.",
+          "vi": "Phở nóng hổi đóng hộp mang về, nước dùng thơm ngọt cùng rau thơm tươi."
+        },
+        "options": {
+          "en": "",
+          "fi": "",
+          "vi": ""
+        },
+        "price": ""
+      },
+      {
+        "id": "banh-mi",
+        "title": {
+          "en": "Vietnamese Baguette (Bánh mì)",
+          "fi": "Vietnamilainen patonki (Bánh mì)",
+          "vi": "Bánh mì Việt Nam"
+        },
+        "description": {
+          "en": "Crisp baguette filled to order with pickled vegetables, cucumber, fresh herbs and savory toppings.",
+          "fi": "Rapea patonki täytettynä pikkelöidyillä kasviksilla, kurkulla ja tuoreilla yrteillä.",
+          "vi": "Bánh mì giòn làm mới khi đặt, kèm đồ chua, dưa leo và rau thơm."
+        },
+        "options": {
+          "en": "",
+          "fi": "",
+          "vi": ""
+        },
+        "price": ""
+      },
+      {
+        "id": "rolls",
+        "title": {
+          "en": "Summer Rolls & Spring Rolls",
+          "fi": "Kesärullat & kevätrullat",
+          "vi": "Gỏi cuốn & nem rán"
+        },
+        "description": {
+          "en": "Fresh rice-paper summer rolls and crisp fried spring rolls, served with dipping sauce to go.",
+          "fi": "Raikkaita kesärullia riisipaperissa ja rapeita kevätrullia dippikastikkeella mukaan.",
+          "vi": "Gỏi cuốn tươi thanh mát và nem rán giòn rụm kèm nước chấm mang về."
+        },
+        "options": {
+          "en": "Choices: Tofu · Shrimp · Vegan",
+          "fi": "Vaihtoehdot: Tofu · Katkarapu · Vegaaninen",
+          "vi": "Lựa chọn: Đậu phụ · Tôm · Chay"
+        },
+        "price": ""
+      },
+      {
+        "id": "salads",
+        "title": {
+          "en": "Vietnamese Salads",
+          "fi": "Vietnamilaiset salaatit",
+          "vi": "Gỏi & salad Việt"
+        },
+        "description": {
+          "en": "Fresh herb and crisp vegetable salads with Vietnamese dressing, ready to take away.",
+          "fi": "Raikkaita vietnamilaisia salaatteja tuoreilla yrteillä ja kastikkeella mukaan.",
+          "vi": "Các món gỏi và salad rau thơm tươi mát, trộn nước sốt kiểu Việt mang về."
+        },
+        "options": {
+          "en": "",
+          "fi": "",
+          "vi": ""
+        },
+        "price": ""
+      },
+      {
+        "id": "matcha",
+        "title": {
+          "en": "Matcha",
+          "fi": "Matcha",
+          "vi": "Matcha"
+        },
+        "description": {
+          "en": "Freshly made matcha to enjoy on the go or while you pick up flowers or takeaway.",
+          "fi": "Tuoretta matchaa mukaan tai nautittavaksi kukkien ja ruoan noudon yhteydessä.",
+          "vi": "Matcha pha mới mang đi, hoặc thưởng thức khi bạn ghé lấy hoa và đồ ăn."
+        },
+        "options": {
+          "en": "",
+          "fi": "",
+          "vi": ""
+        },
+        "price": ""
+      }
+    ]
+  },
   "giftBuilder": {
     "bouquets": [
       {
@@ -1774,6 +1886,11 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Kynnet & Spa",
         "vi": "Nail & Spa"
       },
+      "header.food": {
+        "en": "Food",
+        "fi": "Ruoka",
+        "vi": "Món Việt"
+      },
       "header.story": {
         "en": "Story",
         "fi": "Tarina",
@@ -1798,6 +1915,11 @@ window.AAVA_FALLBACK_CONTENT = {
         "en": "Service Menu & Prices",
         "fi": "Palveluhinnasto",
         "vi": "Bảng giá dịch vụ"
+      },
+      "mobile-drawer.food-and-matcha": {
+        "en": "Vietnamese Food & Matcha",
+        "fi": "Vietnamilainen ruoka & matcha",
+        "vi": "Món Việt mang về & Matcha"
       },
       "mobile-drawer.our-story": {
         "en": "Our Story",
@@ -1954,6 +2076,26 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Yhdistä mihin tahansa hoitolahjakorttiin kauden kukkakimppu syntymäpäiväksi tai äitienpäiväksi.",
         "vi": "Mua phiếu dịch vụ kèm một bó hoa theo mùa để tặng sinh nhật, Giáng sinh hay Ngày của Mẹ."
       },
+      "food.vietnamese-takeaway-and-matcha": {
+        "en": "Vietnamese Takeaway & Matcha",
+        "fi": "Vietnamilainen ruoka mukaan & matcha",
+        "vi": "Món Việt mang về & Matcha"
+      },
+      "food.fresh-vietnamese-food-to-go": {
+        "en": "Fresh Vietnamese food and matcha to go from our counter at Puistolantori 1. Pick up in store or pre-order on WhatsApp.",
+        "fi": "Tuoretta vietnamilaista ruokaa ja matchaa mukaan myymälästämme Puistolantorilta. Nouda tiskiltä tai tilaa ennakkoon WhatsAppilla.",
+        "vi": "Món Việt nấu mới mang về và matcha tại quầy Puistolantori 1. Bạn ghé lấy trực tiếp hoặc nhắn WhatsApp đặt trước."
+      },
+      "food.takeaway-menu": {
+        "en": "Takeaway Menu",
+        "fi": "Mukaan myymälästä",
+        "vi": "Thực đơn mang về"
+      },
+      "food.takeaway-note": {
+        "en": "Takeaway only · Pickup at Puistolantori 1",
+        "fi": "Vain mukaan · Nouto Puistolantori 1",
+        "vi": "Chỉ bán mang về · Lấy tại Puistolantori 1"
+      },
       "about.ten-years-in-finland": {
         "en": "Ten years in Finland, with Vietnamese roots",
         "fi": "Kymmenen vuotta Suomessa, vietnamilaisin juurin",
@@ -1970,9 +2112,9 @@ window.AAVA_FALLBACK_CONTENT = {
         "vi": "Aava Floristi & Spa (Tmi - Trian) đã mở ở Phần Lan được 10 năm, và đây là năm đầu tiên tiệm ở Puistola. Vào tiệm, bạn sẽ thấy tấm biển đèn Floristi màu hồng trên tường, chú mèo thần tài vẫy tay trên quầy, và mấy xô hoa hồng, tulip cạnh các chậu cây xanh."
       },
       "about.many-first-time-visitors": {
-        "en": "Many first-time visitors don't expect the room behind the flowers, where we do gel nails, pedicures and massage, with coffee on the side. Because we do both, our 2-in-1 Bouquet + Spa Gift Card is a popular gift here.",
-        "fi": "Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.",
-        "vi": "Khách lần đầu ghé thường bất ngờ khi thấy phía sau gian hoa còn có phòng làm móng gel, chăm sóc chân và massage, có cả cà phê. Vì tiệm làm cả hai nên thẻ quà tặng 2 trong 1 (hoa + spa) được khách ở đây mua tặng nhau nhiều."
+        "en": "Many first-time visitors don't expect the room behind the flowers, where we do gel nails, pedicures and massage, with coffee on the side. At the counter we also make fresh Vietnamese takeaway and matcha. Because we do both flowers and spa, our 2-in-1 Bouquet + Spa Gift Card is a popular gift here.",
+        "fi": "Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Tiskiltä saa myös tuoretta vietnamilaista ruokaa mukaan ja matchaa. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.",
+        "vi": "Khách lần đầu ghé thường bất ngờ khi thấy phía sau gian hoa còn có phòng làm móng gel, chăm sóc chân và massage, có cả cà phê. Ở quầy phía trước, tiệm còn bán món Việt mang về và matcha. Vì tiệm làm cả hoa lẫn spa nên thẻ quà tặng 2 trong 1 (hoa + spa) được khách ở đây mua tặng nhau nhiều."
       },
       "about.fresh-flowers-and-plant": {
         "en": "Fresh Flowers & Plant Care",
@@ -2302,9 +2444,9 @@ window.AAVA_FALLBACK_CONTENT = {
         "vi": "Mẫu nail, chăm sóc chân & spa | Aava Floristi & Spa"
       },
       "pageDescription": {
-        "en": "Flower shop with a nail and spa room in Puistola, Helsinki. Bouquets, houseplants, gel nails, pedicures, massage and 2-in-1 bouquet + spa gift cards. Open since 2016.",
-        "fi": "Kukkakauppa sekä kynsi- ja spahoitola Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, jalkahoidot, hieronnat ja 2-in-1-lahjakortit (kukkakimppu + spa). Palvelemme vuodesta 2016.",
-        "vi": "Tiệm hoa có phòng làm nail và spa ở Puistola, Helsinki. Hoa bó, cây cảnh, móng gel, chăm sóc chân, massage và thẻ quà tặng 2 trong 1 (hoa + spa). Mở cửa từ năm 2016."
+        "en": "Flower shop with a nail and spa room plus Vietnamese takeaway and matcha in Puistola, Helsinki. Bouquets, houseplants, gel nails, pedicures, Pho, Bánh mì, rolls and 2-in-1 gift cards.",
+        "fi": "Kukkakauppa, kynsi- ja spahoitola sekä vietnamilaista ruokaa mukaan ja matchaa Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, Pho, patongit, rullat ja 2-in-1-lahjakortit.",
+        "vi": "Tiệm hoa, phòng nail & spa cùng món Việt mang về và matcha ở Puistola, Helsinki. Hoa bó, cây cảnh, móng gel, chăm sóc chân, phở, bánh mì, gỏi cuốn và thẻ quà tặng 2 trong 1."
       },
       "nailsPageDescription": {
         "en": "Nail and spa looks from Aava Floristi & Spa in Puistola, Helsinki: gel nails, micro-French manicures, pedicures and massage, in the room behind our flower shop.",
@@ -2446,15 +2588,25 @@ window.AAVA_FALLBACK_CONTENT = {
         "fi": "Hei Aava Floristi & Spa! Olen kiinnostunut tuotteesta \"{title}\" myymälästä noudettavaksi. Toivottu päivä tai värisävy: ",
         "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn hỏi về \"{title}\", ghé tiệm lấy. Ngày muốn lấy hoặc màu mình thích: "
       },
+      "whatsappFoodDefault": {
+        "en": "Hi Aava Floristi & Spa! I'd like to order Vietnamese takeaway food or matcha for pickup. Dishes and pickup time: ",
+        "fi": "Hei Aava Floristi & Spa! Haluaisin tilata vietnamilaista ruokaa tai matchaa mukaan. Annokset ja noutoaika: ",
+        "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn đặt món Việt mang về hoặc matcha. Món muốn đặt và giờ ghé lấy: "
+      },
+      "whatsappFoodItem": {
+        "en": "Hi Aava Floristi & Spa! I'd like to order \"{title}\" for takeaway pickup. Details and pickup time: ",
+        "fi": "Hei Aava Floristi & Spa! Haluaisin tilata mukaan: \"{title}\". Lisätiedot ja noutoaika: ",
+        "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn đặt mang về món \"{title}\". Ghi chú và giờ ghé lấy: "
+      },
       "giftCardMessage": {
         "en": "2-in-1 Gift Card request: {bouquet} + {treatment} (Guide total: {total}€). Preferred store pickup day: ",
         "fi": "2-in-1-lahjakorttipyyntö: {bouquet} + {treatment} (Arvio: {total}€). Toivottu noutopäivä myymälästä: ",
         "vi": "Đặt thẻ quà tặng 2 trong 1: {bouquet} + {treatment} (Ước tính: {total}€). Ngày dự kiến ghé lấy tại tiệm: "
       },
       "giftCardMessageOffer": {
-        "en": "2-in-1 Gift Card request (-{pct}% 1 Year in Puistola & Christmas offer): {bouquet} + {treatment} ({total}€ -> {discounted}€). Preferred store pickup day: ",
-        "fi": "2-in-1-lahjakorttipyyntö (-{pct} % Puistola 1 v & joulu): {bouquet} + {treatment} ({total}€ -> {discounted}€). Toivottu noutopäivä myymälästä: ",
-        "vi": "Đặt thẻ quà tặng 2 trong 1 (ưu đãi -{pct}% 1 năm Puistola & Giáng sinh): {bouquet} + {treatment} ({total}€ -> {discounted}€). Ngày dự kiến ghé lấy tại tiệm: "
+        "en": "2-in-1 Gift Card request (-{pct}% offer): {bouquet} + {treatment} ({total}€ -> {discounted}€). Preferred store pickup day: ",
+        "fi": "2-in-1-lahjakorttipyyntö (-{pct} % tarjous): {bouquet} + {treatment} ({total}€ -> {discounted}€). Toivottu noutopäivä myymälästä: ",
+        "vi": "Đặt thẻ quà tặng 2 trong 1 (ưu đãi -{pct}%): {bouquet} + {treatment} ({total}€ -> {discounted}€). Ngày dự kiến ghé lấy tại tiệm: "
       },
       "discountHowTo": {
         "en": "Mention the offer at the counter, on WhatsApp or in your Timma booking note.",

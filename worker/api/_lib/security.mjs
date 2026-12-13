@@ -14,6 +14,7 @@ export const ALLOWED_JSON_FILES = new Set([
   "data/shop.json",
   "data/flowers.json",
   "data/spa.json",
+  "data/food.json",
   "data/gift-story.json",
   "data/texts.json",
   "data/campaign.json",

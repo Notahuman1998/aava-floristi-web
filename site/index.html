@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kukkakauppa sekä kynsi- ja spahoitola Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, jalkahoidot, hieronnat ja 2-in-1-lahjakortit (kukkakimppu + spa). Palvelemme vuodesta 2016.">
+  <meta name="description" content="Kukkakauppa, kynsi- ja spahoitola sekä vietnamilaista ruokaa mukaan ja matchaa Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, Pho, patongit, rullat ja 2-in-1-lahjakortit.">
   <title>Aava Floristi &amp; Spa | Kukat, kynnet &amp; spa Puistolassa</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/images/icons/favicon-192.png">
@@ -61,6 +61,7 @@
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#flowers" data-text="header.flowers">Kukat</a>
         <a href="./nails/" data-text="header.nails-and-spa">Kynnet &amp; Spa</a>
+        <a href="#food" data-text="header.food">Ruoka</a>
         <a href="#about" data-text="header.story">Tarina</a>
         <a href="#visit" data-text="header.visit">Käy &amp; Varaa</a>
       </nav>
@@ -68,7 +69,7 @@
       <div class="header-utility">
         <span id="header-hours-status" class="inline-hours-status tabular-nums">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="header-hours-text">Open today 09:00 - 19:00</span>
+          <span id="header-hours-text">Avoinna tänään 09:00 - 20:00</span>
         </span>
 
         <div class="lang-toggle" role="group" aria-label="Language switcher" translate="no">
@@ -98,6 +99,7 @@
         <a href="#flowers" data-text="mobile-drawer.flowers-and-plants">Kukat &amp; viherkasvit</a>
         <a href="./nails/" data-text="mobile-drawer.nails-and-spa-lookbook">Kynsi- &amp; Spa-galleria</a>
         <a href="#spa" data-text="mobile-drawer.service-menu-and-prices">Palveluhinnasto</a>
+        <a href="#food" data-text="mobile-drawer.food-and-matcha">Vietnamilainen ruoka &amp; matcha</a>
         <a href="#about" data-text="mobile-drawer.our-story">Tarinamme</a>
         <a href="#visit" data-text="mobile-drawer.visit-and-booking">Käy &amp; Varaa</a>
       </nav>
@@ -123,13 +125,13 @@
         <div class="campaign-hero-copy">
           <span class="campaign-hero-label">
             <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-gift"/></svg>
-            <strong id="campaign-hero-label">Christmas Campaign</strong>
+            <strong id="campaign-hero-label">1 vuosi Puistolassa &amp; joulu</strong>
           </span>
           <span id="campaign-hero-text" class="campaign-hero-text"></span>
         </div>
         <div class="campaign-hero-actions">
           <button type="button" id="campaign-hero-cta" class="campaign-hero-cta">
-            <span id="campaign-hero-cta-label">View Christmas Offer</span>
+            <span id="campaign-hero-cta-label">Katso joululahjat</span>
             <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
           </button>
           <button type="button" id="campaign-hero-dismiss" class="campaign-hero-dismiss" aria-label="Dismiss campaign banner">
@@ -373,8 +375,40 @@
       </div>
     </section>
 
-    <!-- SECTION 4: OUR STORY -->
-    <section id="about" class="folio-section folio-section-surface">
+    <!-- SECTION 4: VIETNAMESE TAKEAWAY & MATCHA -->
+    <section id="food" class="folio-section folio-section-surface">
+      <div class="container">
+        <div class="section-heading-row section-heading-split">
+          <div>
+            <h2 class="section-title" data-text="food.vietnamese-takeaway-and-matcha">Vietnamilainen ruoka mukaan &amp; matcha</h2>
+            <p class="section-lead" data-text="food.fresh-vietnamese-food-to-go">
+              Tuoretta vietnamilaista ruokaa ja matchaa mukaan myymälästämme Puistolantorilta. Nouda tiskiltä tai tilaa ennakkoon WhatsAppilla.
+            </p>
+          </div>
+          <a id="food-whatsapp-cta" href="https://wa.me/358413191686" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-whatsapp-logo"/></svg>
+            <span data-text="flowers.order-on-whatsapp">Tilaa WhatsAppilla</span>
+          </a>
+        </div>
+
+        <div class="food-spread">
+          <div class="food-menu-card">
+            <div class="food-menu-inner">
+              <div class="food-menu-head">
+                <h3 data-text="food.takeaway-menu">Mukaan myymälästä</h3>
+                <span class="food-takeaway-meta" data-text="food.takeaway-note">Vain mukaan · Nouto Puistolantori 1</span>
+              </div>
+              <ul id="food-menu-list" class="food-menu-list"></ul>
+            </div>
+          </div>
+
+          <div id="food-photo-gallery" class="food-photo-gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OUR STORY -->
+    <section id="about" class="folio-section folio-section-deep">
       <div class="container">
         <div class="story-frame">
           <div class="story-frame-media">
@@ -405,7 +439,7 @@
               Aava Floristi &amp; Spa (Tmi - Trian) on toiminut Suomessa kymmenen vuotta, ja Puistolassa olemme nyt olleet vuoden. Sisällä vastassa ovat seinän pinkki Floristi-valokyltti, tiskillä vilkuttava onnenkissa ja ämpärit täynnä ruusuja, tulppaaneja ja viherkasveja.
             </p>
             <p data-text="about.many-first-time-visitors">
-              Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.
+              Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Tiskiltä saa myös tuoretta vietnamilaista ruokaa mukaan ja matchaa. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.
             </p>
 
             <div class="story-pillars">
@@ -433,8 +467,8 @@
       </div>
     </section>
 
-    <!-- SECTION 5: VISIT, TIMMA BOOKING & FLOWER ORDERS -->
-    <section id="visit" class="folio-section folio-section-deep">
+    <!-- SECTION 6: VISIT, TIMMA BOOKING & FLOWER ORDERS -->
+    <section id="visit" class="folio-section folio-section-surface">
       <div class="container">
         <div class="section-heading-row">
           <h2 class="section-title" data-text="visit.visit-the-store-order">Poikkea myymälään, tilaa kukat tai varaa hoito</h2>
@@ -693,6 +727,7 @@
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#flowers" data-text="header.flowers">Kukat</a>
         <a href="./nails/" data-text="header.nails-and-spa">Kynnet &amp; Spa</a>
+        <a href="#food" data-text="header.food">Ruoka</a>
         <a href="#about" data-text="header.story">Tarina</a>
         <a href="#visit" data-text="header.visit">Käy &amp; Varaa</a>
         <button type="button" id="campaign-reopen-btn" class="campaign-reopen-btn">
@@ -717,14 +752,14 @@
           </button>
 
           <div style="display:flex;flex-direction:column;gap:0.85rem;">
-            <h2 id="campaign-title" class="campaign-title">1 vuosi Puistolassa &amp; joulu: -10 %</h2>
+            <h2 id="campaign-title" class="campaign-title">1 vuosi Puistolassa &amp; joulu</h2>
             <p id="campaign-body" class="campaign-body"></p>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:0.9rem;">
             <div class="campaign-actions">
               <button type="button" id="campaign-cta-btn" class="btn btn-primary">
-                <span id="campaign-cta-label">Order Flowers / Gift Card (-10%)</span>
+                <span id="campaign-cta-label">Tilaa kukat / lahjakortti</span>
                 <svg class="icon icon-sm" aria-hidden="true"><use href="#ph-arrow-right"/></svg>
               </button>
               <button type="button" id="campaign-dismiss-btn" class="btn btn-secondary btn-sm" data-text="campaign-backdrop.maybe-later">Ehkä myöhemmin</button>
