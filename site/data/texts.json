@@ -15,6 +15,11 @@
       "fi": "Kynnet & Spa",
       "vi": "Nail & Spa"
     },
+    "header.food": {
+      "en": "Food",
+      "fi": "Ruoka",
+      "vi": "Món Việt"
+    },
     "header.story": {
       "en": "Story",
       "fi": "Tarina",
@@ -39,6 +44,11 @@
       "en": "Service Menu & Prices",
       "fi": "Palveluhinnasto",
       "vi": "Bảng giá dịch vụ"
+    },
+    "mobile-drawer.food-and-matcha": {
+      "en": "Vietnamese Food & Matcha",
+      "fi": "Vietnamilainen ruoka & matcha",
+      "vi": "Món Việt mang về & Matcha"
     },
     "mobile-drawer.our-story": {
       "en": "Our Story",
@@ -195,6 +205,26 @@
       "fi": "Yhdistä mihin tahansa hoitolahjakorttiin kauden kukkakimppu syntymäpäiväksi tai äitienpäiväksi.",
       "vi": "Mua phiếu dịch vụ kèm một bó hoa theo mùa để tặng sinh nhật, Giáng sinh hay Ngày của Mẹ."
     },
+    "food.vietnamese-takeaway-and-matcha": {
+      "en": "Vietnamese Takeaway & Matcha",
+      "fi": "Vietnamilainen ruoka mukaan & matcha",
+      "vi": "Món Việt mang về & Matcha"
+    },
+    "food.fresh-vietnamese-food-to-go": {
+      "en": "Fresh Vietnamese food and matcha to go from our counter at Puistolantori 1. Pick up in store or pre-order on WhatsApp.",
+      "fi": "Tuoretta vietnamilaista ruokaa ja matchaa mukaan myymälästämme Puistolantorilta. Nouda tiskiltä tai tilaa ennakkoon WhatsAppilla.",
+      "vi": "Món Việt nấu mới mang về và matcha tại quầy Puistolantori 1. Bạn ghé lấy trực tiếp hoặc nhắn WhatsApp đặt trước."
+    },
+    "food.takeaway-menu": {
+      "en": "Takeaway Menu",
+      "fi": "Mukaan myymälästä",
+      "vi": "Thực đơn mang về"
+    },
+    "food.takeaway-note": {
+      "en": "Takeaway only · Pickup at Puistolantori 1",
+      "fi": "Vain mukaan · Nouto Puistolantori 1",
+      "vi": "Chỉ bán mang về · Lấy tại Puistolantori 1"
+    },
     "about.ten-years-in-finland": {
       "en": "Ten years in Finland, with Vietnamese roots",
       "fi": "Kymmenen vuotta Suomessa, vietnamilaisin juurin",
@@ -211,9 +241,9 @@
       "vi": "Aava Floristi & Spa (Tmi - Trian) đã mở ở Phần Lan được 10 năm, và đây là năm đầu tiên tiệm ở Puistola. Vào tiệm, bạn sẽ thấy tấm biển đèn Floristi màu hồng trên tường, chú mèo thần tài vẫy tay trên quầy, và mấy xô hoa hồng, tulip cạnh các chậu cây xanh."
     },
     "about.many-first-time-visitors": {
-      "en": "Many first-time visitors don't expect the room behind the flowers, where we do gel nails, pedicures and massage, with coffee on the side. Because we do both, our 2-in-1 Bouquet + Spa Gift Card is a popular gift here.",
-      "fi": "Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.",
-      "vi": "Khách lần đầu ghé thường bất ngờ khi thấy phía sau gian hoa còn có phòng làm móng gel, chăm sóc chân và massage, có cả cà phê. Vì tiệm làm cả hai nên thẻ quà tặng 2 trong 1 (hoa + spa) được khách ở đây mua tặng nhau nhiều."
+      "en": "Many first-time visitors don't expect the room behind the flowers, where we do gel nails, pedicures and massage, with coffee on the side. At the counter we also make fresh Vietnamese takeaway and matcha. Because we do both flowers and spa, our 2-in-1 Bouquet + Spa Gift Card is a popular gift here.",
+      "fi": "Moni ensikertalainen yllättyy, kun kukkien takaa löytyy hoitohuone geelikynsille, jalkahoidoille ja hieronnalle, ja kahvia saa siinä samalla. Tiskiltä saa myös tuoretta vietnamilaista ruokaa mukaan ja matchaa. Koska teemme molempia, 2-in-1-lahjakortti (kukkakimppu + spa) on täällä suosittu lahja.",
+      "vi": "Khách lần đầu ghé thường bất ngờ khi thấy phía sau gian hoa còn có phòng làm móng gel, chăm sóc chân và massage, có cả cà phê. Ở quầy phía trước, tiệm còn bán món Việt mang về và matcha. Vì tiệm làm cả hoa lẫn spa nên thẻ quà tặng 2 trong 1 (hoa + spa) được khách ở đây mua tặng nhau nhiều."
     },
     "about.fresh-flowers-and-plant": {
       "en": "Fresh Flowers & Plant Care",
@@ -543,9 +573,9 @@
       "vi": "Mẫu nail, chăm sóc chân & spa | Aava Floristi & Spa"
     },
     "pageDescription": {
-      "en": "Flower shop with a nail and spa room in Puistola, Helsinki. Bouquets, houseplants, gel nails, pedicures, massage and 2-in-1 bouquet + spa gift cards. Open since 2016.",
-      "fi": "Kukkakauppa sekä kynsi- ja spahoitola Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, jalkahoidot, hieronnat ja 2-in-1-lahjakortit (kukkakimppu + spa). Palvelemme vuodesta 2016.",
-      "vi": "Tiệm hoa có phòng làm nail và spa ở Puistola, Helsinki. Hoa bó, cây cảnh, móng gel, chăm sóc chân, massage và thẻ quà tặng 2 trong 1 (hoa + spa). Mở cửa từ năm 2016."
+      "en": "Flower shop with a nail and spa room plus Vietnamese takeaway and matcha in Puistola, Helsinki. Bouquets, houseplants, gel nails, pedicures, Pho, Bánh mì, rolls and 2-in-1 gift cards.",
+      "fi": "Kukkakauppa, kynsi- ja spahoitola sekä vietnamilaista ruokaa mukaan ja matchaa Puistolassa, Helsingissä. Kukkakimput, viherkasvit, geelikynnet, Pho, patongit, rullat ja 2-in-1-lahjakortit.",
+      "vi": "Tiệm hoa, phòng nail & spa cùng món Việt mang về và matcha ở Puistola, Helsinki. Hoa bó, cây cảnh, móng gel, chăm sóc chân, phở, bánh mì, gỏi cuốn và thẻ quà tặng 2 trong 1."
     },
     "nailsPageDescription": {
       "en": "Nail and spa looks from Aava Floristi & Spa in Puistola, Helsinki: gel nails, micro-French manicures, pedicures and massage, in the room behind our flower shop.",
@@ -687,15 +717,25 @@
       "fi": "Hei Aava Floristi & Spa! Olen kiinnostunut tuotteesta \"{title}\" myymälästä noudettavaksi. Toivottu päivä tai värisävy: ",
       "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn hỏi về \"{title}\", ghé tiệm lấy. Ngày muốn lấy hoặc màu mình thích: "
     },
+    "whatsappFoodDefault": {
+      "en": "Hi Aava Floristi & Spa! I'd like to order Vietnamese takeaway food or matcha for pickup. Dishes and pickup time: ",
+      "fi": "Hei Aava Floristi & Spa! Haluaisin tilata vietnamilaista ruokaa tai matchaa mukaan. Annokset ja noutoaika: ",
+      "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn đặt món Việt mang về hoặc matcha. Món muốn đặt và giờ ghé lấy: "
+    },
+    "whatsappFoodItem": {
+      "en": "Hi Aava Floristi & Spa! I'd like to order \"{title}\" for takeaway pickup. Details and pickup time: ",
+      "fi": "Hei Aava Floristi & Spa! Haluaisin tilata mukaan: \"{title}\". Lisätiedot ja noutoaika: ",
+      "vi": "Chào tiệm Aava Floristi & Spa! Mình muốn đặt mang về món \"{title}\". Ghi chú và giờ ghé lấy: "
+    },
     "giftCardMessage": {
       "en": "2-in-1 Gift Card request: {bouquet} + {treatment} (Guide total: {total}€). Preferred store pickup day: ",
       "fi": "2-in-1-lahjakorttipyyntö: {bouquet} + {treatment} (Arvio: {total}€). Toivottu noutopäivä myymälästä: ",
       "vi": "Đặt thẻ quà tặng 2 trong 1: {bouquet} + {treatment} (Ước tính: {total}€). Ngày dự kiến ghé lấy tại tiệm: "
     },
     "giftCardMessageOffer": {
-      "en": "2-in-1 Gift Card request (-{pct}% 1 Year in Puistola & Christmas offer): {bouquet} + {treatment} ({total}€ -> {discounted}€). Preferred store pickup day: ",
-      "fi": "2-in-1-lahjakorttipyyntö (-{pct} % Puistola 1 v & joulu): {bouquet} + {treatment} ({total}€ -> {discounted}€). Toivottu noutopäivä myymälästä: ",
-      "vi": "Đặt thẻ quà tặng 2 trong 1 (ưu đãi -{pct}% 1 năm Puistola & Giáng sinh): {bouquet} + {treatment} ({total}€ -> {discounted}€). Ngày dự kiến ghé lấy tại tiệm: "
+      "en": "2-in-1 Gift Card request (-{pct}% offer): {bouquet} + {treatment} ({total}€ -> {discounted}€). Preferred store pickup day: ",
+      "fi": "2-in-1-lahjakorttipyyntö (-{pct} % tarjous): {bouquet} + {treatment} ({total}€ -> {discounted}€). Toivottu noutopäivä myymälästä: ",
+      "vi": "Đặt thẻ quà tặng 2 trong 1 (ưu đãi -{pct}%): {bouquet} + {treatment} ({total}€ -> {discounted}€). Ngày dự kiến ghé lấy tại tiệm: "
     },
     "discountHowTo": {
       "en": "Mention the offer at the counter, on WhatsApp or in your Timma booking note.",

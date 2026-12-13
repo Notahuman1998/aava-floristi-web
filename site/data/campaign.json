@@ -4,28 +4,23 @@
     "christmas": {
       "enabled": true,
       "showDelayMs": 1400,
-      "discountPercent": 10,
-      "discountBadge": {
-        "en": "-10% · 1 Year in Puistola & Christmas",
-        "fi": "-10 % · 1 vuosi Puistolassa & joulu",
-        "vi": "-10% · 1 năm tại Puistola & Giáng sinh"
-      },
+      "discountPercent": 0,
       "heroBanner": {
         "enabled": true,
         "label": {
-          "en": "1 Year in Puistola & Christmas · -10%",
-          "fi": "1 vuosi Puistolassa & joulu · -10 %",
-          "vi": "1 năm tại Puistola & Giáng sinh · -10%"
+          "en": "1 Year in Puistola & Christmas",
+          "fi": "1 vuosi Puistolassa & joulu",
+          "vi": "1 năm tại Puistola & Giáng sinh"
         },
         "text": {
-          "en": "Our first year in Puistola, and Christmas: 10% off bouquets, houseplants, 2-in-1 gift cards and nail and spa treatments.",
-          "fi": "Ensimmäinen vuotemme Puistolassa ja joulu: -10 % kukkakimpuista, viherkasveista, 2-in-1-lahjakorteista sekä kynsi- ja spahoidoista.",
-          "vi": "Năm đầu tiên ở Puistola, lại đúng dịp Giáng sinh: giảm 10% cho hoa bó, cây xanh, thẻ quà tặng 2 trong 1 và dịch vụ nail, spa."
+          "en": "Christmas bouquets, houseplants and 2-in-1 bouquet + spa gift cards at Puistolantori 1. Pick up in store or pre-order on WhatsApp.",
+          "fi": "Joulukimput, viherkasvit ja 2-in-1-lahjakortit Puistolantori 1:stä. Osta myymälästä tai tilaa ennakkoon WhatsAppilla.",
+          "vi": "Hoa bó Giáng sinh, cây cảnh và thẻ quà tặng 2 trong 1 tại Puistolantori 1. Ghé mua trực tiếp hoặc nhắn WhatsApp đặt trước."
         },
         "ctaLabel": {
-          "en": "View Offer",
-          "fi": "Katso tarjous",
-          "vi": "Xem ưu đãi"
+          "en": "See Christmas Gifts",
+          "fi": "Katso joululahjat",
+          "vi": "Xem quà Giáng sinh"
         }
       },
       "popup": {
@@ -36,30 +31,30 @@
           "vi": "Bó hoa Giáng sinh gồm hoa hồng đỏ, hoa loa kèn đỏ và cành thông, thắt ruy băng lụa đỏ rượu, đặt cạnh phong bì thẻ quà tặng"
         },
         "title": {
-          "en": "1 Year in Puistola & Christmas: 10% Off",
-          "fi": "1 vuosi Puistolassa & joulu: -10 %",
-          "vi": "1 năm ở Puistola & Giáng sinh: giảm 10%"
+          "en": "1 Year in Puistola & Christmas",
+          "fi": "1 vuosi Puistolassa & joulu",
+          "vi": "1 năm ở Puistola & Giáng sinh"
         },
         "body": {
-          "en": "We opened 10 years ago, and this is our first Christmas in the Puistola shop. To celebrate, bouquets, houseplants, 2-in-1 gift cards and nail and spa treatments are 10% off.",
-          "fi": "Olemme palvelleet asiakkaitamme 10 vuotta, ja tämä on ensimmäinen joulumme Puistolan myymälässä. Sen kunniaksi kukkakimput, viherkasvit, 2-in-1-lahjakortit sekä kynsi- ja spahoidot ovat nyt 10 % edullisempia.",
-          "vi": "Tiệm đã mở được 10 năm, và đây là Giáng sinh đầu tiên ở cửa hàng Puistola. Nhân dịp này, hoa bó, cây cảnh, thẻ quà tặng 2 trong 1 và các dịch vụ nail, spa đều giảm 10%."
+          "en": "We opened 10 years ago, and this is our first Christmas in the Puistola shop. Pick up fresh Christmas bouquets, houseplants and 2-in-1 bouquet + spa gift cards at our counter, or pre-order ahead on WhatsApp.",
+          "fi": "Olemme palvelleet asiakkaitamme 10 vuotta, ja tämä on ensimmäinen joulumme Puistolan myymälässä. Nouda tuoreet joulukimput, viherkasvit ja 2-in-1-lahjakortit myymälästämme tai tilaa ennakkoon WhatsAppilla.",
+          "vi": "Tiệm đã mở được 10 năm, và đây là Giáng sinh đầu tiên ở cửa hàng Puistola. Bạn có thể ghé quầy chọn hoa bó Giáng sinh, cây cảnh và thẻ quà tặng 2 trong 1, hoặc nhắn WhatsApp đặt trước."
         },
         "note": {
-          "en": "How to claim: mention \"1 Year in Puistola -10%\" at our counter, on WhatsApp, or in your Timma booking note.",
-          "fi": "Näin lunastat: mainitse \"Puistola 1 v -10 %\" myymälässä, WhatsAppissa tai Timma-varauksen lisätiedoissa.",
-          "vi": "Cách nhận ưu đãi: nhắc câu \"1 năm Puistola -10%\" khi tới quầy, khi nhắn WhatsApp, hoặc ghi vào phần ghi chú lúc đặt lịch Timma."
+          "en": "Order early on WhatsApp if you want to pick up on Christmas week.",
+          "fi": "Tilaa ajoissa WhatsAppilla, jos haluat noutaa jouluviikolla.",
+          "vi": "Nếu bạn muốn ghé lấy hoa vào tuần Giáng sinh thì nên nhắn đặt sớm nhé."
         },
         "ctaLabel": {
-          "en": "Order Flowers / Gift Card (-10%)",
-          "fi": "Tilaa kukat / lahjakortti (-10 %)",
-          "vi": "Đặt hoa / thẻ quà tặng (-10%)"
+          "en": "Order Flowers / Gift Card",
+          "fi": "Tilaa kukat / lahjakortti",
+          "vi": "Đặt hoa / thẻ quà tặng"
         },
         "prefillService": "giftcard",
         "prefillNote": {
-          "en": "1 Year in Puistola & Christmas (-10% offer): Holiday Bouquet / 2-in-1 Gift Card. Preferred pickup day: ",
-          "fi": "1 vuosi Puistolassa & joulu (-10 %): joulukimppu / 2-in-1-lahjakortti. Toivottu noutopäivä: ",
-          "vi": "Ưu đãi 1 năm ở Puistola & Giáng sinh (-10%): bó hoa Giáng sinh / thẻ quà tặng 2 trong 1. Ngày muốn ghé lấy: "
+          "en": "Christmas order: Holiday Bouquet / 2-in-1 Gift Card. Preferred pickup day: ",
+          "fi": "Joulutilaus: joulukimppu / 2-in-1-lahjakortti. Toivottu noutopäivä: ",
+          "vi": "Đặt quà Giáng sinh: bó hoa Giáng sinh / thẻ quà tặng 2 trong 1. Ngày muốn ghé lấy: "
         }
       }
     },

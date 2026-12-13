@@ -1,0 +1,128 @@
+{
+  "photos": [
+    {
+      "id": "pho-soup",
+      "image": "/assets/images/food/pho-soup.jpg",
+      "imageAlt": {
+        "en": "Steaming bowl of Vietnamese Pho noodle soup with fresh herbs, bean sprouts and lime",
+        "fi": "Höyryävä kulho vietnamilaista Pho-keittoa tuoreiden yrttien, itujen ja limen kera",
+        "vi": "Tô phở nóng hổi với bánh phở, rau thơm, giá đỗ và chanh tươi"
+      }
+    },
+    {
+      "id": "rolls-banh-mi",
+      "image": "/assets/images/food/rolls-banh-mi.jpg",
+      "imageAlt": {
+        "en": "Fresh Vietnamese summer rolls, crispy spring rolls and a bánh mì baguette with dipping sauces",
+        "fi": "Tuoreita kesärullia, rapeita kevätrullia ja vietnamilainen bánh mì -patonki kastikkeineen",
+        "vi": "Gỏi cuốn tươi, nem rán giòn và bánh mì Việt Nam kèm nước chấm"
+      }
+    },
+    {
+      "id": "matcha-salad",
+      "image": "/assets/images/food/matcha-salad.jpg",
+      "imageAlt": {
+        "en": "Iced and warm ceremonial matcha beside a fresh Vietnamese herb and tofu salad bowl",
+        "fi": "Kylmä ja lämmin matcha tuoreen vietnamilaisen yrttisalaatin vieressä",
+        "vi": "Matcha đá và matcha nóng đặt cạnh tô gỏi rau thơm và đậu phụ"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "pho",
+      "title": {
+        "en": "Pho Soup",
+        "fi": "Pho-keitto",
+        "vi": "Phở"
+      },
+      "description": {
+        "en": "Warm Vietnamese Pho noodle soup packed fresh for takeaway, with aromatic broth and fresh herbs.",
+        "fi": "Lämmin vietnamilainen Pho-nuudelikeitto mukaan, täyteläinen liemi ja tuoreet yrtit.",
+        "vi": "Phở nóng hổi đóng hộp mang về, nước dùng thơm ngọt cùng rau thơm tươi."
+      },
+      "options": {
+        "en": "",
+        "fi": "",
+        "vi": ""
+      },
+      "price": ""
+    },
+    {
+      "id": "banh-mi",
+      "title": {
+        "en": "Vietnamese Baguette (Bánh mì)",
+        "fi": "Vietnamilainen patonki (Bánh mì)",
+        "vi": "Bánh mì Việt Nam"
+      },
+      "description": {
+        "en": "Crisp baguette filled to order with pickled vegetables, cucumber, fresh herbs and savory toppings.",
+        "fi": "Rapea patonki täytettynä pikkelöidyillä kasviksilla, kurkulla ja tuoreilla yrteillä.",
+        "vi": "Bánh mì giòn làm mới khi đặt, kèm đồ chua, dưa leo và rau thơm."
+      },
+      "options": {
+        "en": "",
+        "fi": "",
+        "vi": ""
+      },
+      "price": ""
+    },
+    {
+      "id": "rolls",
+      "title": {
+        "en": "Summer Rolls & Spring Rolls",
+        "fi": "Kesärullat & kevätrullat",
+        "vi": "Gỏi cuốn & nem rán"
+      },
+      "description": {
+        "en": "Fresh rice-paper summer rolls and crisp fried spring rolls, served with dipping sauce to go.",
+        "fi": "Raikkaita kesärullia riisipaperissa ja rapeita kevätrullia dippikastikkeella mukaan.",
+        "vi": "Gỏi cuốn tươi thanh mát và nem rán giòn rụm kèm nước chấm mang về."
+      },
+      "options": {
+        "en": "Choices: Tofu · Shrimp · Vegan",
+        "fi": "Vaihtoehdot: Tofu · Katkarapu · Vegaaninen",
+        "vi": "Lựa chọn: Đậu phụ · Tôm · Chay"
+      },
+      "price": ""
+    },
+    {
+      "id": "salads",
+      "title": {
+        "en": "Vietnamese Salads",
+        "fi": "Vietnamilaiset salaatit",
+        "vi": "Gỏi & salad Việt"
+      },
+      "description": {
+        "en": "Fresh herb and crisp vegetable salads with Vietnamese dressing, ready to take away.",
+        "fi": "Raikkaita vietnamilaisia salaatteja tuoreilla yrteillä ja kastikkeella mukaan.",
+        "vi": "Các món gỏi và salad rau thơm tươi mát, trộn nước sốt kiểu Việt mang về."
+      },
+      "options": {
+        "en": "",
+        "fi": "",
+        "vi": ""
+      },
+      "price": ""
+    },
+    {
+      "id": "matcha",
+      "title": {
+        "en": "Matcha",
+        "fi": "Matcha",
+        "vi": "Matcha"
+      },
+      "description": {
+        "en": "Freshly made matcha to enjoy on the go or while you pick up flowers or takeaway.",
+        "fi": "Tuoretta matchaa mukaan tai nautittavaksi kukkien ja ruoan noudon yhteydessä.",
+        "vi": "Matcha pha mới mang đi, hoặc thưởng thức khi bạn ghé lấy hoa và đồ ăn."
+      },
+      "options": {
+        "en": "",
+        "fi": "",
+        "vi": ""
+      },
+      "price": ""
+    }
+  ]
+}

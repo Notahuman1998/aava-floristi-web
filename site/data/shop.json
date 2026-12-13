@@ -27,7 +27,7 @@
     {
       "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
       "open": "09:00",
-      "close": "19:00",
+      "close": "20:00",
       "day": {
         "en": "Monday - Friday",
         "fi": "Maanantai-perjantai",
@@ -35,23 +35,13 @@
       }
     },
     {
-      "days": ["Sat"],
+      "days": ["Sat", "Sun"],
       "open": "09:00",
-      "close": "16:00",
+      "close": "21:00",
       "day": {
-        "en": "Saturday",
-        "fi": "Lauantai",
-        "vi": "Thứ Bảy"
-      }
-    },
-    {
-      "days": ["Sun"],
-      "open": "09:00",
-      "close": "16:00",
-      "day": {
-        "en": "Sunday",
-        "fi": "Sunnuntai",
-        "vi": "Chủ Nhật"
+        "en": "Saturday - Sunday",
+        "fi": "Lauantai-sunnuntai",
+        "vi": "Thứ Bảy - Chủ Nhật"
       }
     }
   ]
